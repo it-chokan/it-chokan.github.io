@@ -1,0 +1,98 @@
+<!--meta {"date":"2026-11-30","title":"ピーチ944万件など漏えい5件／レンタルサーバーKAGOYAが停止／T:ChatGPT旧音声 12/11終了","summary":"ピーチ最大944万件など漏えい5件。KAGOYAが電源の障害で停止。地図ソフトGeoServerの穴が悪用され、マイナアプリは更新を。","window":"11/27 05:30 〜 11/30 05:30 JST","sns":{"hook":"ピーチ944万件など漏えい5件","items":[{"voice":"ピーチや日経に登録してたけど、大丈夫…？","fix":"各社を名乗る連絡のリンクは押さない","say":"ピーチや日経などで情報漏えい。各社を名乗るメールや電話のリンクは押さないで。"},{"voice":"会社のサイトもメールも急に見られない…！","fix":"サーバーとアプリの動作を確かめる","say":"レンタルサーバーのカゴヤで電源設備の障害。利用者はサイトとメールの動きを確かめて。"},{"voice":"いつもの音声モード、使えなくなるの？","fix":"12/11からは新しいLive音声に","say":"チャットジーピーティーの古い音声は12月11日で終了。新しいライブ音声に変わります。"}]},"scores":[{"id":"peach-nikkei-lolipop-leak","P":15,"F":0,"S":35,"U":10,"bonus":10,"total":70},{"id":"kagoya-power-outage","P":15,"F":24,"S":18,"U":5,"bonus":0,"total":62},{"id":"geoserver-kev","P":10,"F":0,"S":35,"U":0,"bonus":0,"total":45},{"id":"myna-app-vuln","P":15,"F":0,"S":8,"U":10,"bonus":10,"total":43},{"id":"chatgpt-voice-retire","P":10,"F":0,"S":18,"U":5,"bonus":0,"total":33}],"score_max":70} -->
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>
+
+<article class="topic" data-id="peach-nikkei-lolipop-leak" data-sev="high" data-tag="漏洩" data-short="【続報】漏えいまとめ 5件">
+<header><span class="sev">ヤバい</span><h3>【続報】KARTE経由でピーチ最大944万件、日経も約540万件。ロリポップではパスワードも。個人情報の漏えい公表まとめ（5件）</h3></header>
+<p class="what">格安航空の<span class="pn">ピーチ</span>で最大約944万件、日経IDで約540万件など、5件の漏えいが公表されました。レンタルサーバーの<span class="pn">ロリポップ！</span>では、一部のパスワードも漏れています。</p>
+<p class="what">ピーチと日経の入口は、顧客分析ツールKARTEへの不正アクセスです。ピーチの分は利用を終えた後も消されずに残っていたデータで、運営の<span class="pn">プレイド</span>は管理の不備を認めました。</p>
+<ul class="leaks">
+<li><b>【続報】ピーチ・アビエーション（格安航空会社）</b><span class="n">最大約944万件</span>氏名・生年月日・住所・電話など。利用終了後も残っていたKARTEのデータ（11/26公表） → 該当したら: 不審な連絡に注意</li>
+<li><b>【続報】日本経済新聞社（日経電子版などの日経ID）</b><span class="n">539万9,986件</span>メール・電話（別の文字列に変換済み）・性別・生年月。KARTE経由 → 該当したら: 日経を装う連絡に注意</li>
+<li><b>ロリポップ！（レンタルサーバー、GMOペパボ）</b><span class="n">51万6,564件</span>氏名・メール・生年月日、一部のパスワード（無効化済み）。不正アクセス → 該当したら: 案内に従いパスワード変更</li>
+<li><b>フェリシモ（通販）</b><span class="n">最大約167万件</span>主にメール。2005〜08年の一部利用者は期限切れのカード情報も（11/28公表） → 該当したら: カード明細を確認</li>
+<li><b>みんかぶ（投資情報・資産管理アプリ）</b><span class="n">約15万3,000件</span>メール。資産管理アプリの口座連携先と金額も約1.9万件 → 該当したら: 投資勧誘の連絡に注意</li>
+</ul>
+<p class="ex"><b>たとえると</b>解約したはずの貸し倉庫に昔の荷物が置きっぱなしで、そこごと盗まれたような話です。</p>
+<p class="act"><b>やること</b>利用者: 各社を名乗るメール・SMS・電話のリンクは押さず、パスワードも入れない。ロリポップ！の契約者は、個別の連絡が届いていればその手順でパスワードを変える。管理者: 【計画】外部サービスとの契約を終えたら、預けた顧客データの削除証明をもらう。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>ピーチ、日経ID、ロリポップ！、フェリシモ、みんかぶの利用者が対象になり得ます。ピーチは2019年8月〜2025年8月にKARTEを使っていた期間の顧客情報です。</p>
+<ul class="todo"><li>各社の公表ページ（出典欄）で、対象の期間とサービスに自分が入るかを確かめる</li><li>フェリシモで2005〜2008年に「@Bookport」などを使った人は、カード明細に身に覚えのない請求がないか見る</li><li>みんかぶと同じパスワードを銀行や証券会社でも使っているなら、そちらを先に変える</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="kagoya-power-outage" data-sev="mid" data-tag="広域" data-short="KAGOYAで大規模障害">
+<header><span class="sev">注意</span><h3>レンタルサーバーKAGOYAが電源の障害で停止。11/28午後から、11/29夜も一部で接続できず</h3></header>
+<p class="what">レンタルサーバーの<span class="pn">KAGOYA</span>（カゴヤ・ジャパン）で、11/28午後3時20分ごろ、データセンターの電源設備に障害が起き、サーバーが停止しました。11/29午後6時45分の時点でも、一部のサーバーに接続できない状態が残っています。</p>
+<p class="what">電源は復旧し、多くのサーバーは動き出しました。ただ、起動後もSSH接続やデータベースにつながらない例があります。障害中に届いたメールは消えず、遅れて届くとしています。</p>
+<p class="ex"><b>たとえると</b>停電が直っても、一部の部屋のドアだけ開かないままのマンションのような話です。</p>
+<p class="act"><b>やること</b>利用者: 特になし（サービス側の対応を待つ）。管理者: 【今日中】KAGOYAで動かすサイトとメールが使えるか確かめ、止まったままのアプリやデータベースを起動する。</p>
+</article>
+
+<article class="topic" data-id="geoserver-kev" data-sev="high" data-tag="重大" data-short="地図ソフトの穴が悪用">
+<header><span class="sev">ヤバい</span><h3>地図データを配信するGeoServerの穴2件、悪用を確認。ログインなしでファイルを読まれる</h3></header>
+<p class="what">地図データをネットで配信するソフト<span class="pn">GeoServer</span>の穴2件が攻撃に悪用され、米政府の「悪用確認済みリスト」KEVに載りました。ログインなしでサーバー内のファイルを読まれたり、守られた機能を使われたりします。</p>
+<p class="what">別の穴と組み合わせると、乗っ取りまでできる手順が公表されています。直った版は2.27.7・2.28.6・3.0.2です。</p>
+<p class="ex"><b>たとえると</b>書庫の扉に「職員専用」の札があるのに、名前の前に1文字足すと誰でも入れてしまうような話です。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-120705（CVSS 8.6、ファイルの読み出し）、CVE-2026-129243（CVSS 8.8、利用制限のすり抜け）</dd>
+<dt>直った版</dt><dd>GeoServer 2.27.7 / 2.28.6 / 3.0.2</dd>
+<dt>米政府の対応期限</dt><dd>11/30</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（サービス側の対応を待つ）。管理者: 【今日中】GeoServerを上の直った版に更新する。すぐに更新できなければ外からつながらないよう絞り、管理者パスワードを変える。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>GeoServerで地図や位置情報をネットに公開している自治体・企業・研究機関が対象です。</p>
+<ul class="todo"><li>管理画面かサーバーの記録で、GeoServerの版番号を確かめる</li><li>記録に「x/WFS」のような、見覚えのない名前への要求がないか確かめる</li><li>管理者パスワードの情報が読まれた恐れがあれば、漏れたものとして扱い変更する（開発元の呼びかけ）</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="myna-app-vuln" data-sev="mid" data-tag="警戒" data-short="マイナアプリを更新">
+<header><span class="sev">注意</span><h3>スマホの「マイナアプリ」に穴3件。偽のリンクでカード情報を盗まれる恐れ、2026.11.0に更新を</h3></header>
+<p class="what"><span class="pn">デジタル庁</span>のスマホアプリ「<span class="pn">マイナアプリ</span>」（旧マイナポータルアプリ）に、穴が3件見つかりました。偽のリンクを開くと偽サイトに誘導され、マイナンバーカードの情報を盗まれる恐れがあります。最新版の2026.11.0に更新してください。</p>
+<p class="what">原因は、アプリが受け付けるリンクの確認が不十分だったことです。国の脆弱性情報サイトJVNが11/27に公表しました。</p>
+<p class="ex"><b>たとえると</b>本物の役所の窓口にいたのに、偽の案内係に別の窓口へ連れて行かれるような話です。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-130398 / 130399 / 130400（CVSS 4.0で5.3）</dd>
+<dt>直った版</dt><dd>Android版・iOS版とも 2026.11.0</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: App StoreかGoogle Playで、マイナアプリを2026.11.0以上に更新する。メールやSMSのリンクからアプリを開かない。</p>
+</article>
+
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>
+
+<article class="topic" data-id="chatgpt-voice-retire" data-sev="low" data-tag="期限" data-short="ChatGPT旧音声12/11終了">
+<header><span class="sev">注目</span><h3>ChatGPTの旧音声モード、12/11で終了。あと11日で新しい「Live」音声に一本化</h3></header>
+<p class="what">対話型AIの<span class="pn">ChatGPT</span>で、旧音声モードの「Advanced」と「Standard」が12/11で終了します。開発元の<span class="pn">OpenAI</span>によると、その後は新しい「Live」音声に自動で切り替わります。</p>
+<p class="what">Liveは、聞きながら同時に話せるAIモデルGPT-Liveで動きます。過去の会話は履歴に残り、続きも話せます。ビデオと画面共有の音声は、Liveが対応するまで旧方式のままです。</p>
+<p class="ex"><b>たとえると</b>トランシーバーの交互の会話が、ふつうの電話のおしゃべりに変わるような話です。</p>
+<p class="act"><b>やること</b>利用者: 特になし（12/11に自動で切り替わる）。管理者: 【今週中】ChatGPTの音声を業務の手順に使っている会社は、Liveで同じように動くか確かめる。</p>
+</article>
+
+<script type="application/json" id="post-terms">[{"term":"ロリポップ！","aliases":["ロリポップ"],"full":"","short":"GMOペパボのレンタルサーバー","long":"GMOペパボが運営する個人・小規模向けのレンタルサーバー。契約者の情報やサイト更新用のパスワードが漏れると、サイトを書き換えられるなどの二次被害につながる恐れがある。"},{"term":"日経ID","aliases":[],"full":"","short":"日経のサービス共通のアカウント","long":"日経電子版など日本経済新聞社のサービスで共通に使うアカウント。登録したメールや電話の情報がまとめて扱われるため、漏れると日経を装う詐欺の連絡に使われる恐れがある。"},{"term":"削除証明","aliases":["削除証明書"],"full":"","short":"データを消したことを示す書面","long":"委託先や外部サービスが、預かったデータを確かに消したことを示す書面。契約を終えても消されずに残ったデータが盗まれる例があるため、終了時に求めることが大切になる。"},{"term":"データセンター","aliases":[],"full":"Data center","short":"サーバーを集めて動かす建物","long":"たくさんのサーバーを電源や冷房、通信回線と一緒に置いて動かす専用の建物。電源設備が止まると、そこで動く多くのサイトやメールが一度に使えなくなる。"},{"term":"GeoServer","aliases":[],"full":"","short":"地図データを配信する無料ソフト","long":"地図や位置情報のデータをネットで配信するための無料のソフト。自治体や研究機関でも使われ、外から接続できる状態で穴が残ると、サーバー内の情報を読まれたり乗っ取られたりする。"},{"term":"WFS","aliases":[],"full":"Web Feature Service","short":"地図データをやり取りする決まり","long":"地図の図形や属性のデータをネットでやり取りするための国際的な決まり。GeoServerはこの仕組みで地図データを配信しており、今回の穴はこの入口を狙って悪用された。"},{"term":"マイナアプリ","aliases":["マイナポータルアプリ"],"full":"","short":"デジタル庁の行政手続きアプリ","long":"デジタル庁が提供する、マイナンバーカードを使って行政の手続きや情報の確認ができるスマホアプリ。カードの情報を扱うため、穴を突かれると本人になりすました悪用につながる恐れがある。"},{"term":"GPT-Live","aliases":[],"full":"","short":"OpenAIの同時に話せる音声AI","long":"OpenAIが開発した、聞きながら同時に話せる音声用のAIモデル。相手の話をさえぎったり相づちを打ったりと、人どうしの会話に近いやり取りができるのが特徴とされる。"}]</script>
+
+<section class="words">
+<h2>今日のキーワード</h2>
+<p><b>削除証明：</b>外部のサービスや委託先との契約を終えるとき、預けたデータを確かに消したことを示してもらう書面です。今日のピーチのように、使い終わったはずのデータが残ったまま盗まれる例が続いています。契約を始めるときに「終わったら消して証明を出す」と決めておくと、後から確かめやすくなります。</p>
+</section>
+
+<section class="src">
+<h2>出典</h2>
+<ul>
+<li><a href="https://www.itmedia.co.jp/news/article/2611/27/2000003517/">ITmedia NEWS: 止まらないKARTE漏えい 契約終了後「削除されたはず」のデータ流出相次ぐ（11/27）</a></li>
+<li><a href="https://www.yomiuri.co.jp/economy/20261126-GYT1T00198/">読売新聞: ピーチ・アビエーション、最大944万件の個人情報漏えい（11/26）</a></li>
+<li><a href="https://www.aviationwire.jp/archives/355193">Aviation Wire: ピーチ、「KARTE」不正アクセスで最大約944万件漏えい</a></li>
+<li><a href="https://smartscope.blog/blog/nikkei-inc-nikkei-electronic-edition-potential-personal-information-2026/">SmartScope: 日本経済新聞社（日経ID）で539万9,986件の個人情報が漏洩（11/27第2報）</a></li>
+<li><a href="https://lolipop.jp/info/news/8280/">ロリポップ！: 当社サービスに対する不正アクセスによるお客様情報の漏えいについて（11/27）</a></li>
+<li><a href="https://news.yahoo.co.jp/articles/6c15c08b3d163c6a4a510333d48858e4e02ca37b">CNET Japan（Yahoo!ニュース）: GMOペパボ、パスワード11万件超が平文のまま流出</a></li>
+<li><a href="https://www.felissimo.co.jp/company/contents/press/news/hotline261128/">フェリシモ: 当社システムへの不正アクセスによる個人情報漏えいのおそれに関するお詫びとお知らせ（11/28）</a></li>
+<li><a href="https://www.issoh.co.jp/tech/details/20387/">issoh: ミンカブ不正アクセス、メール約15.3万件とアセプラの口座連携先・金額約1.9万件（11/27）</a></li>
+<li><a href="https://news.yahoo.co.jp/articles/6f7f2b45689859828bb4e5f971150df5ac2f2294">時事通信（Yahoo!ニュース）: ミンカブで個人情報流出</a></li>
+<li><a href="https://www.kagoya.jp/news/2026112837637/">KAGOYA: データセンター電源設備障害による一部サービス障害のお知らせ（11/29 18:45更新）</a></li>
+<li><a href="https://search.yahoo.co.jp/realtime/search/matome/d0bc10e52bdf4ac79bebcb5758f246a4-1795857600?rkf=1&amp;ifr=tl_matometl">Yahoo!リアルタイム検索: KAGOYAサーバー障害で多数サイトが閲覧不可（11/28）</a></li>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog">CISA: CISA Adds Three Known Exploited Vulnerabilities to Catalog（11/27）</a></li>
+<li><a href="https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html">The Hacker News: Hackers Exploit Two GeoServer Flaws（11/25）</a></li>
+<li><a href="https://securityaffairs.com/204185/hacking/u-s-cisa-adds-drupal-core-and-geoserver-flaws-to-its-known-exploited-vulnerabilities-catalog.html">Security Affairs: U.S. CISA adds Drupal Core and GeoServer flaws to its KEV catalog（11/28）</a></li>
+<li><a href="https://jvn.jp/jp/JVN19729125/">JVN: JVN#19729125 マイナアプリにおける複数の脆弱性（11/27）</a></li>
+<li><a href="https://forest.watch.impress.co.jp/docs/news/2160150.html">窓の杜: スマホの「マイナアプリ」に脆弱性、不正リンクからマイナンバーカード情報窃取のおそれ</a></li>
+<li><a href="https://help.openai.com/en/articles/20001638">OpenAI Help Center: Advanced and Standard voice retirement（12/11終了）</a></li>
+</ul>
+</section>
