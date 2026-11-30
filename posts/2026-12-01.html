@@ -1,0 +1,63 @@
+<!--meta {"date":"2026-12-01","title":"ZOZO594万人など漏えい3件／WindowsのPIN、40時間で突破／T:新ブラウザLadybird試験版","summary":"ZOZO最大約594万人分、NHK文化センター約121万人分など漏えい3件。WindowsのPINを40時間で突破する研究。新ブラウザLadybirdが試験版に。","window":"11/30 05:30 〜 12/1 05:30 JST","sns":{"hook":"ZOZO594万人分など漏えい","items":[{"voice":"ZOZOで買い物してたけど、大丈夫…？","fix":"各社を名乗る連絡のリンクは押さない","say":"ゾゾタウンやNHK文化センターで情報漏えい。各社を名乗るメールや電話に注意して。"},{"voice":"パソコンの暗証番号、破られちゃうの…？","fix":"PCの紛失時の手順を確かめる","say":"ウィンドウズのピンを40時間で破る研究が発表。PCを分解する攻撃なので、紛失に注意。"},{"voice":"Chrome以外の新しいブラウザ、使える？","fix":"ゼロから作ったブラウザを試せる","say":"ゼロから作った新しいブラウザ、レディバードが試験版に。マックとリナックスで使えます。"}]},"scores":[{"id":"zozo-nhk-tabechoku-leak","P":10,"F":0,"S":35,"U":10,"bonus":10,"total":65},{"id":"windows-hello-pin-bruteforce","P":10,"F":16,"S":8,"U":5,"bonus":0,"total":39},{"id":"ladybird-alpha","P":0,"F":16,"S":24,"U":0,"bonus":0,"total":40}],"score_max":65} -->
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>
+
+<article class="topic" data-id="zozo-nhk-tabechoku-leak" data-sev="high" data-tag="漏洩" data-short="【続報】漏えいまとめ 3件">
+<header><span class="sev">ヤバい</span><h3>【続報】ZOZO最大約594万人分、NHK文化センター約121万人分。食べチョクではパスワードも。個人情報の漏えい公表まとめ（3件）</h3></header>
+<p class="what">ファッション通販の<span class="pn">ZOZO</span>で最大約594万人分、カルチャー教室の<span class="pn">NHK文化センター</span>で約121万人分など、3件の漏えいが公表されました。産直通販の<span class="pn">食べチョク</span>では、変換済みのパスワードも漏れています。</p>
+<p class="what">ZOZOは11/23号のKARTE経由とは別の事案で、試験用の開発環境の穴から本番環境まで入られました。食べチョクも使っていたソフトの穴を突かれており、ソフトの穴が入口になる例が続いています。</p>
+<ul class="leaks">
+<li><b>【続報】ZOZOTOWN（ファッション通販、ZOZO）</b><span class="n">最大約594万人</span>注文内容・金額・ポイント履歴など。氏名や住所は伏せ字済み。開発環境の穴から（11/27公表） → 該当したら: ZOZOを装う連絡に注意</li>
+<li><b>食べチョク（産直通販、ビビッドガーデン）</b><span class="n">人数は精査中</span>氏名・住所・変換済みパスワード、生産者の振込口座など。ソフトの穴 → 該当したら: 同じパスワードを変更</li>
+<li><b>NHK文化センター（カルチャー教室）</b><span class="n">約121万人</span>氏名・住所・電話・生年月日・メールなど。不正アクセス（11/29公表） → 該当したら: 不審な電話・郵便に注意</li>
+</ul>
+<p class="ex"><b>たとえると</b>練習用に作った店の模型から、本物の店の合鍵が見つかってしまったような話です。</p>
+<p class="act"><b>やること</b>利用者: 各社を名乗るメール・SMS・電話のリンクは押さず、パスワードやカード番号も伝えない。食べチョクと同じパスワードをほかで使っていれば、そちらを変える。管理者: 【計画】開発環境に本番のデータや認証情報を置いていないか確かめる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>ZOZOTOWNとWEARの利用者（退会者を含む）、過去5年にNHK文化センターへ申し込んだ人、食べチョクの購入者・生産者・ふるさと納税の利用者が対象になり得ます。</p>
+<ul class="todo"><li>ZOZOの対象者には「mag@zozo.jp」から個別の連絡が届くので、届いていないかメールを確かめる</li><li>食べチョクのカード払いや後払いatoneを使った人は、明細に身に覚えのない請求がないか見る</li><li>食べチョクの生産者は、管理画面で振込先口座が勝手に変わっていないか確かめる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="windows-hello-pin-bruteforce" data-sev="low" data-tag="広域" data-short="WindowsのPINを40時間で">
+<header><span class="sev">注目</span><h3>パソコンのログイン用PIN、分解すれば40時間で破れる。独の大学がWindows Helloの弱点を発表</h3></header>
+<p class="what"><span class="pn">Windows</span>のログインに使う4桁のPINを、最悪でも40時間で突破できる攻撃を、独<span class="pn">ベルリン工科大学</span>などの研究者が発表しました。PCを分解して基板に自作の機器をつなぐ必要があり、遠くから勝手に破られる話ではありません。</p>
+<p class="what">顔や指紋でログインするWindows Helloは、PINの試行回数を制限しています。研究では制限の数え方の弱点を突き、これまで最悪69日かかった4桁PINの総当たりを40時間に縮めました。ディスクを暗号化するBitLockerの6桁PINも、最悪19年から26日になったとしています。</p>
+<p class="ex"><b>たとえると</b>「3回まちがえたら鍵がかかる」金庫の回数カウンターを、こっそり巻き戻せたような話です。</p>
+<dl class="facts">
+<dt>発表</dt><dd>国際学会ACM CCS '26の論文「Hello Again」</dd>
+<dt>対象</dt><dd>AMD搭載機、Winbond製フラッシュメモリを使うIntel搭載機の一部</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（PCを分解する攻撃のため）。PCをなくしたり盗まれたりしたら、すぐ勤務先に知らせる。管理者: 【計画】社用PCの紛失・盗難時の手順（届け出と遠隔での無効化）を確かめる。</p>
+</article>
+
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>
+
+<article class="topic" data-id="ladybird-alpha" data-sev="low" data-tag="注目" data-short="新ブラウザLadybird試験版">
+<header><span class="sev">注目</span><h3>ゼロから作った新ブラウザLadybird、試験版に到達。MacとLinuxで使える</h3></header>
+<p class="what">ChromeやSafariの中身を使わず、ゼロから作られた新ブラウザ<span class="pn">Ladybird</span>が、試験版（アルファ版）になりました。MacとLinuxで使えて、Windows版も計画中です。</p>
+<p class="what">画面を描く仕組みLibWebとJavaScriptエンジンLibJSを自前で開発しています。多くのサイトは表示できますが、動かないサイトや強制終了もあり、不具合の報告を募っています。開発は非営利団体の<span class="pn">Ladybird Browser Initiative</span>です。</p>
+<p class="ex"><b>たとえると</b>どの車もほぼ同じ会社のエンジンを積む中で、エンジンから自作した新しい車が試乗会を始めたような話です。</p>
+<p class="act"><b>やること</b>利用者: 特になし（試験版なので、ふだんのブラウザはそのまま）。管理者: 【計画】Web制作の担当者は、自社サイトがLadybirdで表示できるか試す。</p>
+</article>
+
+<script type="application/json" id="post-terms">[{"term":"本番環境","aliases":["本番"],"full":"","short":"お客が実際に使う稼働中の環境","long":"利用者が実際に使っているサービスが動くシステム。試験用の開発環境から本番環境へ入るための鍵が見つかると、本物の顧客データまで盗まれる恐れがある。"},{"term":"Windows Hello","aliases":[],"full":"","short":"顔・指紋・PINのWindowsログイン","long":"顔や指紋、PINでWindowsにログインする仕組み。パスワードより手軽で安全とされるが、PINの試行回数の制限が破られると、盗まれたPCに入られる恐れがある。"},{"term":"PIN","aliases":["暗証番号"],"full":"Personal Identification Number","short":"ログインなどに使う暗証番号","long":"本人確認に使う数字の暗証番号。PCでは端末の中だけで使われ、まちがえられる回数を制限して守る。桁数が少ないと、制限を破られたときに総当たりで当てられやすい。"},{"term":"BitLocker","aliases":[],"full":"","short":"Windowsのディスク暗号化機能","long":"Windowsに付いている、ディスクの中身を丸ごと暗号化する機能。PCを盗まれてもデータを読まれにくくするが、起動時のPINが破られると中身を読まれる恐れがある。"},{"term":"フラッシュメモリ","aliases":[],"full":"","short":"電源を切っても消えない記憶部品","long":"電源を切ってもデータが消えない記憶用の部品。PCの基板ではセキュリティ用の情報の保存にも使われ、ここへの読み書きを横取りされると守りの仕組みを破られることがある。"},{"term":"JavaScriptエンジン","aliases":[],"full":"","short":"Webページのプログラムを動かす部品","long":"ブラウザの中で、Webページに書かれたJavaScriptのプログラムを動かす部品。速さや安全性を左右し、穴があるとページを開いただけで攻撃される原因になる。"},{"term":"LibWeb","aliases":[],"full":"","short":"Ladybirdの画面を描く仕組み","long":"新ブラウザLadybirdが自前で開発している、Webページを読み込んで画面に描く仕組み。ChromeやSafariの仕組みを使わない、数少ない独立した実装として注目されている。"},{"term":"LibJS","aliases":[],"full":"","short":"LadybirdのJavaScriptエンジン","long":"新ブラウザLadybirdが自前で開発しているJavaScriptエンジン。大手ブラウザの部品に頼らずに作られており、さまざまなサイトで正しく動くかを試験版で確かめている段階にある。"},{"term":"アルファ版","aliases":["試験版"],"full":"Alpha","short":"開発途中の初期の試験版","long":"開発の早い段階で、一部の人に試してもらうために出す版。不具合や強制終了が残っていることが多く、大事な作業には使わずに、問題を見つけて報告するために使う。"},{"term":"atone","aliases":["後払いatone"],"full":"","short":"ネット通販の後払い決済サービス","long":"商品を受け取った後に代金を払えるネット通販向けの後払い決済サービス。認証情報が漏れると、なりすまして勝手に買い物される恐れがあるため、請求に身に覚えがないか確かめる。"},{"term":"伏せ字","aliases":["マスク"],"full":"","short":"データの一部を記号で隠すこと","long":"氏名や電話番号などの一部を記号に置き換えて、本人を特定しにくくすること。試験用にデータを複製するときに使うが、隠していない項目からでも悪用される恐れは残る。"},{"term":"ACM CCS","aliases":[],"full":"ACM Conference on Computer and Communications Security","short":"世界有数のセキュリティ学会","long":"米国の計算機学会ACMが毎年開く、コンピューターセキュリティ分野で世界有数の国際学会。新しい攻撃手法や防御の研究が発表され、製品の弱点の公表の場にもなっている。"}]</script>
+
+<section class="words">
+<h2>今日のキーワード</h2>
+<p><b>本番環境：</b>利用者が実際に使っているサービスが動くシステムのことです。試験用の開発環境とは分けて守りますが、今日のZOZOのように、開発環境に置いた鍵から本番環境へ入られる例があります。開発環境にも本番と同じ用心が必要です。</p>
+</section>
+
+<section class="src">
+<h2>出典</h2>
+<ul>
+<li><a href="https://corp.zozo.com/information/20261127-029115/">ZOZO: 不正アクセスによる個人情報漏えいに関するお知らせ（11/27）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2611/30/2000003547/">ITmedia NEWS: 「ZOZOTOWN」開発環境に不正アクセス、最大約594万人分の注文情報など漏えい（11/30）</a></li>
+<li><a href="https://vivid-garden.co.jp/news/20261130-security-incident">ビビッドガーデン: 不正アクセスによる個人情報の漏えいに関するお知らせとお詫び（11/30）</a></li>
+<li><a href="https://twitter.com/nhkcul/status/2126995705348956495">NHK文化センター（X）: 不正アクセスに関するお知らせ（11/29）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2611/30/2000003549/">ITmedia NEWS: NHK文化センター、受講者約121万人分の個人情報漏えい（11/30）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2611/30/2000003459/">ITmedia NEWS: Windows Helloの4桁PIN総当たり攻撃、40時間以内に短縮（11/30）</a></li>
+<li><a href="https://doi.org/10.1145/3830454.3846631">ACM CCS '26: Hello Again: Exploiting Replay Protected Monotonic Counters to Brute-Force Windows Hello PINs</a></li>
+<li><a href="https://www.publickey1.jp/blog/26/javascriptwebladybirdmaclinux.html">Publickey: Webブラウザ「Ladybird」がアルファ版に到達。MacやLinuxで利用可能に（11/30）</a></li>
+<li><a href="https://ladybird.org/posts/alpha/">Ladybird: Alpha</a></li>
+</ul>
+</section>
