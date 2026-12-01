@@ -1,0 +1,121 @@
+<!--meta {"date":"2026-12-02","title":"Movable Typeの穴が悪用中／ISPメール31万件など漏えい4件／T:Amazon、AIモデルErgo公開","summary":"Movable Typeの穴が悪用中で今日中に更新を。ISP向けメール最大31万件など漏えい4件。AmazonがAIモデルErgoを公開。","window":"12/1 05:30 〜 12/2 05:30 JST","sns":{"hook":"Movable Typeの穴が悪用中","hook_yomi":"ムーバブルタイプの穴が悪用中","items":[{"voice":"うちのブログ、Movable Typeで作ってる…！","fix":"Movable Typeを今日中に更新","say":"ムーバブルタイプの穴が悪用されています。サイトの運営者は今日中に最新版へ更新を。"},{"voice":"プロバイダーのメール、パスワード漏れたの？","fix":"案内が来たらメールのパスワード変更","say":"プロバイダー向けのメールで最大31万件が漏えいの恐れ。案内が来たらパスワードを変えて。"},{"voice":"AmazonのAI、プログラムも書いてくれる？","fix":"プログラムづくりをAIに任せられる","say":"アマゾンがエーアイモデルのエルゴを公開。中身を誰でも入手でき、プログラムづくりに使えます。"}]},"scores":[{"id":"movabletype-wizard-rce","P":10,"F":16,"S":35,"U":0,"bonus":20,"total":81},{"id":"iij-daimaru-nikkei-leak","P":10,"F":0,"S":35,"U":10,"bonus":0,"total":55},{"id":"rejetto-hfs-kev","P":0,"F":8,"S":35,"U":0,"bonus":0,"total":43},{"id":"typo3-form-kev","P":0,"F":8,"S":35,"U":0,"bonus":0,"total":43},{"id":"amazon-ergo-open-weight","P":10,"F":30,"S":35,"U":0,"bonus":0,"total":75},{"id":"anthropic-lattice-papers","P":25,"F":16,"S":10,"U":0,"bonus":0,"total":51}],"score_max":81,"tag":"脆弱性","candidates":[{"id":"openai-aws-cyber","title":"OpenAIとAWSがセキュリティAIで提携拡大","P":10,"F":30,"S":24,"U":0,"bonus":0,"total":64,"why":"重複"},{"id":"struts2-nine-vulns","title":"Apache Struts 2に穴9件","P":0,"F":16,"S":8,"U":0,"bonus":10,"total":34,"why":"足切り"},{"id":"kanken-unauthorized-access","title":"漢検のWebサービスに不正アクセス","P":10,"F":0,"S":18,"U":5,"bonus":0,"total":33,"why":"足切り"}]} -->
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>
+
+<article class="topic" data-id="movabletype-wizard-rce" data-sev="high" data-tag="重大" data-short="Movable Typeの穴が悪用中">
+<header><span class="sev">ヤバい</span><h3>Movable Typeの穴が悪用中。外からサーバーを操られる恐れ、9.3.2などに今日中に更新を</h3></header>
+<p class="what">サイトやブログを作るソフト<span class="pn">Movable Type</span>の穴が悪用中だと、開発元の<span class="pn">シックス・アパート</span>が12/1に公表しました。サーバーを外から操られる恐れがあり、国内の調整機関<span class="pn">JPCERT/CC</span>と国の機関<span class="pn">IPA</span>が注意喚起しています。</p>
+<p class="what">穴は初期設定用のmt-wizard.cgiにあるOSコマンドインジェクションです。サポートが終わった3.3以降の版も対象で、クラウド版は12/1に修正済みです。</p>
+<p class="ex"><b>たとえると</b>開店準備に使った裏口が開いたままで、誰でも入って店員に指示を出せたような話です。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-125615（CVSS 9.8、IPAの評価は「緊急」）</dd>
+<dt>直った版</dt><dd>Movable Type 9.3.2 / 9.0.12 / 8.8.8、Premium 9.3.2 / 9.0.12 / 2.20</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（サイト運営者の対応を待つ）。管理者: 【今日中】ソフトウェア版を直った版に更新する。すぐ更新できなければmt-wizard.cgiを消し、アクセスログでこのファイルへの不審な要求を探す。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>自社や団体のサイトを、自分のサーバーに入れたMovable Type（ソフトウェア版・AWS版）で動かしている運営者が対象です。サポートが終わった古い版も含まれます。</p>
+<ul class="todo"><li>管理画面の表示で、使っている版番号を確かめる</li><li>サーバーにmt-wizard.cgiが残っていないか、ファイルの一覧で確かめる</li><li>アクセスログでmt-wizard.cgiへの要求がないか、開発元が公開した確認方法に沿って調べる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="iij-daimaru-nikkei-leak" data-sev="high" data-tag="漏洩" data-short="漏えいまとめ 4件">
+<header><span class="sev">ヤバい</span><h3>ISP向けメールで最大約31万件、パスワードも。大丸松坂屋は88万件。個人情報の漏えい公表まとめ（4件）</h3></header>
+<p class="what">ネット接続事業者（ISP）向けのメールで最大約31万件、百貨店の<span class="pn">大丸松坂屋</span>で約88万件など、4件の漏えいが公表されました。ISP向けメールでは、メールのパスワードも漏れた恐れがあります。</p>
+<p class="what">ISP向けメールはネット大手<span class="pn">IIJ</span>が最大13社に提供する仕組みです。日経とWHIは社員のアカウントが入口でした。</p>
+<ul class="leaks">
+<li><b>ISP・ケーブルテレビのメール（IIJが提供）</b><span class="n">最大30万9,342件</span>メールアドレスとパスワード。不正アクセス（11/30公表） → 該当したら: メールのパスワード変更</li>
+<li><b>WHIホールディングス（人事システム「COMPANY」関連）</b><span class="n">顧客10社・2,222ファイル</span>顧客企業の従業員情報、一部のID・パスワード → 該当したら: 振込先変更の連絡を疑う</li>
+<li><b>大丸松坂屋百貨店（オンラインストア）</b><span class="n">88万2,519件</span>アドレス帳の氏名・住所・電話など（11/30開示） → 該当したら: 便乗詐欺の連絡に注意</li>
+<li><b>日本経済新聞社（社員のMicrosoft 365）</b><span class="n">6,353件</span>取引先や社員の氏名・メールなど。KARTE経由とは別件（11/30公表） → 該当したら: 日経を装うメールに注意</li>
+</ul>
+<p class="ex"><b>たとえると</b>マンションの集合ポストの合鍵がまとめて盗まれ、住人のポストを開けられる恐れがあるような話です。</p>
+<p class="act"><b>やること</b>利用者: プロバイダーからパスワード変更の案内が届いたら、その手順で変える。同じパスワードをほかでも使っていれば変える。各社を名乗る連絡のリンクは押さない。管理者: 【今週中】社外のクラウドストレージも含め、多要素認証の設定漏れがないか確かめる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>ISPやケーブルテレビのメールを使う人（対象13社の名前は非公表）、大丸松坂屋のオンラインストアで贈り物を送った人・受け取った人、日経の取引先などが対象になり得ます。IIJmioなどIIJのほかのサービスでは被害は確認されていません。</p>
+<ul class="todo"><li>契約しているプロバイダー・ケーブルテレビ会社のお知らせ欄に、パスワード変更の案内がないか見る</li><li>大丸松坂屋の専用窓口は12/25まで。心当たりがあれば公表ページ（出典欄）で対象を確かめる</li><li>勤務先で人事システム「COMPANY」を使っていれば、人事・総務にWHIからの連絡がないか聞く</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="rejetto-hfs-kev" data-sev="high" data-tag="重大" data-short="ファイル共有HFSが悪用">
+<header><span class="sev">ヤバい</span><h3>ファイルを配る無料ソフトHFSの穴が悪用され、米政府リスト入り。管理者になりすまして乗っ取られる</h3></header>
+<p class="what">ファイルを手軽に配れる無料ソフト<span class="pn">HFS</span>（伊<span class="pn">Rejetto</span>製）の穴が攻撃に悪用され、米政府の「悪用確認済みリスト」KEVに載りました。ログインなしで管理者になりすまされ、サーバーを乗っ取られます。</p>
+<p class="what">ログイン用クッキーの署名に、予測できる乱数を使っていたのが原因です。10月には日本のHFSを探る通信も観測されました。</p>
+<p class="ex"><b>たとえると</b>合鍵の型が、ドアの横に貼られたヒントから作れてしまうような話です。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-61500</dd>
+<dt>対象</dt><dd>HFS 3.0.0〜3.2.0</dd>
+<dt>直った版</dt><dd>3.2.1以降（最新の安定版は3.3.4）</dd>
+<dt>米政府の対応期限</dt><dd>12/3</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（HFSを使っていなければ関係なし）。管理者: 【今日中】HFSを3.3.4に更新する。使っていなければ止めて、ネットから見えないようにする。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>HFSの3.0.0〜3.2.0で、PCやサーバーのファイルをネットに公開している人・会社が対象です。</p>
+<ul class="todo"><li>HFSの管理画面で版番号を確かめる</li><li>管理者の設定に、見覚えのない変更がないか確かめる</li><li>ルーターの設定で、HFSを外から使えるようにしていないか確かめる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="typo3-form-kev" data-sev="mid" data-tag="重大" data-short="TYPO3の穴も悪用">
+<header><span class="sev">注意</span><h3>サイト管理ソフトTYPO3の穴も悪用。フォームに上げたファイルの置き場所が漏れる</h3></header>
+<p class="what">海外で多く使われるサイト管理ソフト<span class="pn">TYPO3</span>の穴も悪用され、KEVに載りました。ファイルを送れるフォームがあるサイトで、隠した保存先の名前が見えてしまう穴です。</p>
+<p class="ex"><b>たとえると</b>鍵付き保管庫の場所を、エラーの張り紙にうっかり書いてしまったような話です。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-125160（CVSS 4.0で6.3）</dd>
+<dt>直った版</dt><dd>14.3.12 / 13.4.40 / 12.4.52 / 11.5.57 / 10.4.63</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（サービス側の対応を待つ）。管理者: 【今日中】TYPO3を直った版に更新し、フォームで受け付けるファイルの種類を絞る。</p>
+</article>
+
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>
+
+<article class="topic" data-id="amazon-ergo-open-weight" data-sev="low" data-tag="最新" data-short="AmazonがAIモデルErgo公開">
+<header><span class="sev">注目</span><h3>Amazon、AIモデル「Ergo」を公開。中身を誰でも入手でき、プログラムづくり向けで今日から使える</h3></header>
+<p class="what"><span class="pn">Amazon</span>のクラウド<span class="pn">AWS</span>が、AIモデル<span class="pn">Ergo</span>を公開しました。中身（重み）を誰でも入手でき、商用利用もできます。プログラムづくりを任せるAIエージェント向けです。</p>
+<p class="what">年次イベントre:Inventで日本時間12/2未明に発表され、AIサービスAmazon Bedrockでは入力100万トークンあたり1ドルです。<span class="pn">OpenAI</span>との提携拡大も発表しました。</p>
+<p class="ex"><b>たとえると</b>人気店がレシピを丸ごと公開し、自分の台所でも同じ料理を作れるようにしたような話です。</p>
+<dl class="facts">
+<dt>規模</dt><dd>パラメータ約1.1兆（1回に使うのは約550億）</dd>
+<dt>入手先</dt><dd>Amazon Bedrock、Hugging Face</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（開発者向けのAI）。管理者: 【計画】社外に出せないコードを自社の環境のAIで扱う選択肢として、開発チームで試す。</p>
+</article>
+
+<article class="topic" data-id="anthropic-lattice-papers" data-sev="low" data-tag="話題" data-short="「AIが暗号を破った」の真相">
+<header><span class="sev">注目</span><h3>「AIが暗号を破った」の噂、実際は理論の研究。Anthropicが格子暗号の論文4本を公開</h3></header>
+<p class="what">「AIが暗号RSAを破った」という噂がXで広まりましたが、根拠は出ていません。米AI企業の<span class="pn">Anthropic</span>が12/1朝に公表したのは、次世代の暗号に使う格子暗号の理論の論文4本で、今の通信に実害はないとしています。</p>
+<p class="what">未公開の対話型AI<span class="pn">Claude</span>が見つけた、量子コンピューターを使う攻撃法です。実際の鍵の長さでは既存の方法より遅く、暗号学者の団体CIRGも今の標準への脅威には遠いと評価しました。</p>
+<p class="ex"><b>たとえると</b>「金庫が開いた」という噂の正体が、「設計図の上で、巨大な金庫なら少し早く開けられそう」という研究だったような話です。</p>
+<p class="act"><b>やること</b>利用者: 特になし。「暗号が破られた」を口実にした暗号資産の投稿には乗らない。管理者: 【計画】耐量子暗号への移行は止めず、暗号の方式を差し替えやすい作りにしておく。</p>
+</article>
+
+<script type="application/json" id="post-terms">[{"term":"Movable Type","aliases":["Movable Type Premium"],"full":"","short":"国産のサイト・ブログ作成ソフト","long":"シックス・アパートが開発する、Webサイトやブログを作って管理するためのソフト。企業や自治体のサイトでも使われ、穴を突かれるとサイトの改ざんやサーバーの乗っ取りにつながる。"},{"term":"OSコマンドインジェクション","aliases":[],"full":"OS Command Injection","short":"OSへの命令を混ぜて実行させる攻撃","long":"Webサイトに送るデータにサーバーのOSへの命令を混ぜ、そのまま実行させる攻撃。成功するとファイルを盗まれたり書き換えられたりして、サーバーを丸ごと乗っ取られる恐れがある。"},{"term":"mt-wizard.cgi","aliases":[],"full":"","short":"Movable Typeの初期設定用プログラム","long":"Movable Typeを最初に設置するときに使う設定用のプログラム。設置後は使わないことが多いが、残っていると今回のように攻撃の入口になるため、回避策として削除が案内されている。"},{"term":"アクセスログ","aliases":[],"full":"","short":"サーバーへの接続の記録","long":"Webサーバーに、いつ・どこから・どのページへ要求が来たかを残す記録。攻撃を受けたかどうかを後から調べる手がかりになるため、一定期間は消さずに保存しておくことが大切になる。"},{"term":"ISP","aliases":["プロバイダー","インターネットサービスプロバイダー"],"full":"Internet Service Provider","short":"ネット接続を提供する事業者","long":"家庭や会社にインターネットへの接続を提供する事業者。メールアドレスも一緒に提供することが多く、メールのパスワードが漏れると、なりすましや迷惑メールの送信に悪用される恐れがある。"},{"term":"クラウドストレージ","aliases":[],"full":"","short":"ネット上のファイル置き場","long":"インターネット上のサーバーにファイルを預けて、どこからでも読み書きできるサービス。IDとパスワードだけで入れる設定だと、パスワードが盗まれたときに中のファイルをまとめて持ち出される。"},{"term":"COMPANY","aliases":[],"full":"","short":"大企業向けの人事システム","long":"WHIホールディングスのグループが提供する、大企業向けの人事・給与のシステム。従業員の個人情報を扱うため、導入作業で預かったデータが漏れると多くの会社の従業員に影響が出る。"},{"term":"IIJmio","aliases":[],"full":"","short":"IIJの個人向け通信サービス","long":"IIJが個人向けに提供する格安SIMやネット接続のサービス。今回の不正アクセスを受けたISP向けのメールとは別の仕組みで動いており、被害は確認されていないとされている。"},{"term":"HFS","aliases":["HTTP File Server"],"full":"HTTP File Server","short":"ファイルを配る無料のWebサーバー","long":"伊Rejettoが公開する、PCのファイルをブラウザ経由で配れる無料のソフト。手軽に使えるため個人や小さな会社でも使われ、ネットに公開したまま穴が残ると乗っ取りの入口になる。"},{"term":"乱数","aliases":[],"full":"","short":"予測できない数","long":"でたらめに選ばれた数のこと。暗号やログイン用の鍵づくりには予測できない乱数が欠かせず、予測しやすい作り方の乱数を使うと、鍵を当てられてなりすましを許してしまう。"},{"term":"安定版","aliases":[],"full":"","short":"一般利用向けの完成した版","long":"開発中の試験版ではなく、一般の利用者向けに動作を確かめて公開された版。脆弱性の修正もまずこの版に入るため、業務で使うときは最新の安定版に更新しておくのが基本になる。"},{"term":"TYPO3","aliases":[],"full":"","short":"欧州で多いサイト管理ソフト","long":"ドイツ語圏など欧州で広く使われる、無料のWebサイト管理ソフト（CMS）。企業や大学のサイトで使われ、穴を突かれるとサイトに置いたファイルや情報を読まれる恐れがある。"},{"term":"re:Invent","aliases":[],"full":"","short":"AWSの年次の技術イベント","long":"AWSが毎年12月に米ラスベガスで開く、最大級のクラウドの技術イベント。新しいサービスやAIモデルの発表が集中し、その後1年のクラウドの流れを知る手がかりになる。"},{"term":"Amazon Bedrock","aliases":["Bedrock"],"full":"","short":"AWSの生成AI利用サービス","long":"AWSで、さまざまな会社のAIモデルをまとめて呼び出して使えるサービス。自社のシステムにAIを組み込むときの窓口になり、使った量（トークン）に応じて料金がかかる。"},{"term":"Hugging Face","aliases":[],"full":"","short":"AIモデルの共有サイト","long":"世界中の企業や研究者がAIモデルやデータを公開・共有するサイト。中身が公開されたモデルをここから入手し、自社の環境で動かしたり、自社のデータで調整したりできる。"},{"term":"重み","aliases":[],"full":"Weights","short":"AIモデルの中身にあたる数値","long":"AIモデルが学習で身につけた知識を表す、大量の数値の集まり。これが公開されると、誰でも自分の環境でモデルを動かせるため、社外にデータを出さずにAIを使えるようになる。"},{"term":"パラメータ","aliases":[],"full":"Parameter","short":"AIモデルの規模を表す数","long":"AIモデルの中にある調整可能な数値の個数で、モデルの規模の目安になる。多いほど賢くなりやすいが、動かすのに必要な計算機や費用も増えるため、一部だけを使う工夫が広がっている。"},{"term":"格子暗号","aliases":["格子"],"full":"Lattice-based cryptography","short":"量子計算機に強いとされる暗号","long":"多次元の点の並び（格子）の難しい問題を土台にした暗号。量子コンピューターでも破りにくいとされ、次世代の標準に選ばれたため、弱点の研究が安全性の評価に直結する。"},{"term":"RSA","aliases":["RSA-2048"],"full":"Rivest-Shamir-Adleman","short":"ネットで広く使われる暗号方式","long":"大きな数の素因数分解の難しさを土台にした暗号方式で、通信の暗号化や電子署名に広く使われる。将来の量子コンピューターで破られる恐れがあり、新しい方式への移行が進んでいる。"},{"term":"量子コンピューター","aliases":["量子計算機"],"full":"","short":"量子の性質で計算する計算機","long":"量子の性質を使って、一部の問題を今の計算機よりはるかに速く解く計算機。実用的な規模になると今の暗号の一部が破られるとされ、その前に暗号を入れ替える準備が進められている。"},{"term":"耐量子暗号","aliases":["ポスト量子暗号"],"full":"Post-Quantum Cryptography","short":"量子計算機でも破りにくい暗号","long":"量子コンピューターが実用化されても破られにくいように作られた新しい暗号。米国では標準化が終わり移行が始まっていて、早めに切り替えるほど盗聴したデータの後からの解読を防げる。"},{"term":"CIRG","aliases":[],"full":"","short":"暗号学者の独立した団体","long":"暗号の研究者が集まった独立した団体。AIが見つけた暗号の弱点の主張について専門家として評価を出し、今の標準への影響や、利用者が取るべき対策を示している。"}]</script>
+
+<section class="words">
+<h2>今日のキーワード</h2>
+<p><b>OSコマンドインジェクション：</b>Webサイトに送るデータの中に、サーバーを動かすOSへの命令をこっそり混ぜて実行させる攻撃です。成功すると、ファイルを盗む・書き換える・別の攻撃の踏み台にするなど、サーバーを丸ごと操られます。今日のMovable Typeのように悪用が確認された穴は、その日のうちの更新が基本です。</p>
+</section>
+
+<section class="src">
+<h2>出典</h2>
+<ul>
+<li><a href="https://www.jpcert.or.jp/at/2026/at260036.html">JPCERT/CC: Movable TypeにおけるOSコマンドインジェクションの脆弱性（CVE-2026-125615）に関する注意喚起（12/1）</a></li>
+<li><a href="https://www.ipa.go.jp/security/security-alert/2026/20261201-jvn.html">IPA: 「Movable Type」におけるOSコマンドインジェクションの脆弱性について（JVN#73624238）（12/1）</a></li>
+<li><a href="https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html">シックス・アパート: Movable Typeの脆弱性と修正版の公開に関するお知らせ（12/1 11:00）</a></li>
+<li><a href="https://jvn.jp/jp/JVN73624238/">JVN: JVN#73624238 Movable TypeにおけるOSコマンドインジェクションの脆弱性</a></li>
+<li><a href="https://www.iij.ad.jp/news/pressrelease/2026/1130.html">IIJ: ISP向けMailSaaSソリューションへの不正アクセスに関する発表（11/30）</a></li>
+<li><a href="https://cybersecurity-jp.com/news/119191">サイバーセキュリティ.com: IIJのISP向けメール基盤に不正アクセス、最大30万9,342件（12/1）</a></li>
+<li><a href="https://www.whi-holdings.co.jp/ja/news/news-20261201.html">WHIホールディングス: 不正アクセスによる情報漏洩に関するお知らせ（第2報）（12/1）</a></li>
+<li><a href="https://www.release.tdnet.info/inbs/140120261130588278.pdf">J.フロント リテイリング: 大丸松坂屋百貨店オンラインストアの不正アクセスに関する開示（11/30）</a></li>
+<li><a href="https://cybersecurity-jp.com/news/119193">サイバーセキュリティ.com: 大丸松坂屋百貨店のオンラインストアで不正アクセス アドレス帳88万件超（12/1）</a></li>
+<li><a href="https://www.nikkei.co.jp/nikkeiinfo/news/information/1593.html">日本経済新聞社: 社員アカウントへの不正アクセスに関するお知らせ（第2報、11/30）</a></li>
+<li><a href="https://cybersecurity-jp.com/news/119195">サイバーセキュリティ.com: 日本経済新聞社のMicrosoft 365に不正ログイン 個人情報6,353件漏えいか（12/1）</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/rejetto-hfs-servers-now-actively-scanned-for-critical-rce-flaw/">BleepingComputer: Rejetto HFS servers now actively scanned for critical RCE flaw（10/5）</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-61500">NVD: CVE-2026-61500</a></li>
+<li><a href="https://securityonline.info/typo3-vulnerability-cve-2026-125160-exploited/">SecurityOnline: TYPO3 CVE-2026-125160 exploited, added to KEV（12/1更新）</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA: Known Exploited Vulnerabilities Catalog（11/30追加分）</a></li>
+<li><a href="https://aws.amazon.com/products/ergo/">AWS: Amazon Ergo</a></li>
+<li><a href="https://siliconangle.com/2026/12/01/aws-adds-open-weight-ai-model-ergo-for-agentic-coding-and-complex-workloads/">SiliconANGLE: AWS adds open-weight AI model Ergo（12/1）</a></li>
+<li><a href="https://openai.com/index/openai-aws-reinvent-2026/">OpenAI: OpenAI and AWS expand partnership at re:Invent（12/1）</a></li>
+<li><a href="https://piyolog.hatenadiary.jp/entry/2026/12/01/141605">piyolog: RSA-2048がAIで破られたとする噂についてまとめてみた（12/1）</a></li>
+<li><a href="https://cirg.org/statements/1/">CIRG: Initial Assessment of Anthropic's Findings on Lattice Cryptography（11/30）</a></li>
+<li><a href="https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/">Fortune: After Musk's RSA rumor, Anthropic says unreleased Claude found a theoretical post-quantum attack（12/1）</a></li>
+</ul>
+</section>
