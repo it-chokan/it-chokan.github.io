@@ -1,0 +1,88 @@
+<!--meta {"date":"2026-12-04","title":"Acronisの穴が悪用中／偽の対策アプリへ誘うメール／T:NSAが耐量子暗号へ移行を勧告","summary":"Acronisの穴が悪用中。偽の対策アプリへ誘うメールに注意。安楽亭の約56万件など漏えい6件。NSAが耐量子暗号への移行を勧告。","window":"12/3 05:30 〜 12/4 05:30 JST","sns":{"hook":"Acronisの穴が悪用中","hook_yomi":"アクロニスの穴が悪用中","items":[{"voice":"うちのサーバーのバックアップ、大丈夫？","fix":"プラグインを今日中に更新","say":"アクロニスのバックアップ用プラグインの穴が悪用中。サーバーの管理者は今日中に更新を。"},{"voice":"対策アプリって書いてあるけど、偽物なの？","fix":"メールのアプリは入れない","say":"フィッシング対策協議会を名乗る偽メールに注意。リンクは開かず、アプリも入れないで。"},{"voice":"量子コンピューターで暗号が破られるの？","fix":"社内の暗号を洗い出す","say":"アメリカのエヌエスエーが、耐量子暗号への移行を急ぐよう勧告。企業は暗号の洗い出しから。"}]},"scores":[{"id":"acronis-backup-kev","P":10,"F":24,"S":35,"U":0,"bonus":0,"total":69},{"id":"antiphishing-fake-app","P":10,"F":16,"S":8,"U":10,"bonus":20,"total":64},{"id":"anrakutei-mizuno-leak","P":10,"F":8,"S":35,"U":10,"bonus":0,"total":63},{"id":"nsa-pqc-advisory","P":25,"F":24,"S":18,"U":0,"bonus":0,"total":67}],"score_max":69,"tag":"脆弱性","candidates":[{"id":"cinema109-leak-90k","title":"109シネマズ、個人情報9万件漏えいか","P":10,"F":16,"S":26,"U":10,"bonus":0,"total":62,"why":"既出"},{"id":"cloudflare-pq-2027","title":"Cloudflare、2027年に全面耐量子化","P":10,"F":30,"S":10,"U":0,"bonus":0,"total":50,"why":"重複"},{"id":"shirasagi-ssrf","title":"自治体向けCMSのSHIRASAGIに穴","P":0,"F":16,"S":8,"U":0,"bonus":10,"total":34,"why":"足切り"}]} -->
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>
+
+<article class="topic" data-id="acronis-backup-kev" data-sev="high" data-tag="重大" data-short="Acronisの穴が悪用中">
+<header><span class="sev">ヤバい</span><h3>バックアップ製品Acronisの穴が悪用中、米政府リスト入り。レンタルサーバー向けプラグインを今日中に更新</h3></header>
+<p class="what">バックアップ製品の<span class="pn">Acronis</span>で、レンタルサーバーの管理画面cPanel・Plesk向けプラグインの穴が悪用中です。米政府の「悪用確認済みリスト」KEVに、12/3（米国時間）に載りました。</p>
+<p class="what">ログインしなくても外から、守られているはずの情報を読み出せる穴です。開発元は、cPanel向けで的を絞った攻撃を確認したとしています。</p>
+<p class="ex"><b>たとえると</b>預かり品の倉庫の扉の鍵が壊れていて、合鍵なしで台帳を見られるような話です。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-87887（CVSS 7.5、認可の不備）</dd>
+<dt>直った版</dt><dd>cPanel &amp; WHM用 1.9.3.1031、Plesk用 1.8.12.659（cPanel用1.9.4系は修正版の準備中）</dd>
+<dt>米政府機関の対応期限</dt><dd>2026-12-17</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（レンタルサーバー事業者の対応を待つ）。管理者: 【今日中】プラグインを直った版に更新する。cPanel用1.9.4系は、修正版が出るまで1.9.3.1031に戻す。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>LinuxのcPanel &amp; WHMやPleskのサーバーに、Acronis Backupのプラグインを入れている運営者が対象です。レンタルサーバーの利用者は、事業者のお知らせを確かめてください。</p>
+<ul class="todo"><li>管理画面のプラグイン一覧で、Acronis Backupの版番号を確かめる</li><li>バックアップの保護計画が、覚えのないうちに変えられていないか見る</li><li>バックアップの前後に動く命令の設定に、覚えのないものがないか見る</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="antiphishing-fake-app" data-sev="mid" data-tag="身近" data-short="対策協議会かたる偽メール">
+<header><span class="sev">注意</span><h3>「フィッシング対策協議会」を名乗る偽メールに注意。偽の対策アプリをスマホに入れさせる手口</h3></header>
+<p class="what">詐欺を防ぐとうたって、偽の対策アプリへ誘うメールが出回っています。名前を使われた、詐欺サイトの情報を集める団体の<span class="pn">フィッシング対策協議会</span>が12/3に注意を呼びかけました。</p>
+<p class="what">協議会はアプリを配っていません。入れるよう案内することもありません。</p>
+<p class="ex"><b>たとえると</b>「防犯協会です」と名乗る人が、新しい鍵を付けてあげると言って家に上がり込むような話です。</p>
+<p class="act"><b>やること</b>利用者: メールのリンクは開かず、アプリも入れない。届いたら、協議会のフィッシング報告窓口に知らせる。管理者: 【計画】団体や公的機関を名乗る「対策アプリ」の案内は疑うよう、社内に知らせる。</p>
+</article>
+
+<article class="topic" data-id="anrakutei-mizuno-leak" data-sev="high" data-tag="漏洩" data-short="漏えいまとめ 6件">
+<header><span class="sev">ヤバい</span><h3>安楽亭で約56万件、ミズノの施設管理で約5.5万件。京都銀行は免許証などの画像も。個人情報の漏えい公表まとめ（6件）</h3></header>
+<p class="what">焼肉チェーンの<span class="pn">安楽亭</span>で約56万件、<span class="pn">ミズノ</span>で最大約5.5万件など、6件の漏えいが公表されました。<span class="pn">京都銀行</span>では、ローン申込者26人分の運転免許証などの画像も漏れました。</p>
+<p class="what">6件とも不正アクセスです。うち3件は、委託先や外部のシステムが入口でした。</p>
+<ul class="leaks">
+<li><b>安楽亭（焼肉チェーン）</b><span class="n">約56万件</span>客と従業員の氏名・電話・メールなど。サーバーに侵入（12/2公表） → 該当したら: 不審なメールに注意</li>
+<li><b>ミズノ（スポーツ施設の管理システム）</b><span class="n">最大約5.5万件</span>施設利用者の氏名・電話番号など。不正アクセス → 該当したら: なりすましの電話に注意</li>
+<li><b>京都銀行（ローンのWeb申込）</b><span class="n">1万638人</span>氏名・住所・電話など、26人は免許証などの画像も。NTTデータのシステムに侵入（12/2公表） → 該当したら: 京都銀行を名乗る連絡に注意</li>
+<li><b>厚生労働省の委託事業（共働き・共育ての「共育プロジェクト」）</b><span class="n">6,508人</span>メールアドレス・電話番号など。再委託先のサイトに侵入 → 該当したら: 不審なメールは開かず削除</li>
+<li><b>トイザらス（公式アプリ）</b><span class="n">件数は調査中</span>氏名・住所、子どもの名前・生年月日など。接続用の認証情報を悪用（12/2公表） → 該当したら: 不審な電話・SMSに注意</li>
+<li><b>AOKI・ORIHICAのネット通販、FDA（地域航空会社）の会員</b><span class="n">件数は調査中</span>会員ID・メールなど。委託先アクルの不正ログイン対策サービスに侵入 → 該当したら: 不審なメールに注意</li>
+</ul>
+<p class="ex"><b>たとえると</b>店の帳簿を預けた倉庫が、店ごとではなく倉庫ごと荒らされたような日です。</p>
+<p class="act"><b>やること</b>利用者: 各社や銀行を名乗るメール・SMS・電話のリンクは押さない。京都銀行は、URLから個人情報の入力を求めることはないとしています。管理者: 【今週中】委託先や外部サービスに預けた顧客情報について、アクセスの記録が残る設定か確かめる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>安楽亭で予約・テイクアウト・問い合わせをした人、ミズノが管理するスポーツ施設の利用者、6/1以降に京都銀行のローンをWebで申し込んだ人が対象になり得ます。トイザらスのアプリ会員、AOKI・ORIHICAのネット通販とFDAの会員も対象になり得ます。</p>
+<ul class="todo"><li>安楽亭と京都銀行は、対象者にメールで連絡する。届いたら、公表ページ（出典欄）と照らして本物か確かめる</li><li>京都銀行のマイカーローン・教育ローン・フリーローンのWeb受付は止まっている</li><li>トイザらスのアプリのポイント機能は使えない。ポイントはECサイトにログインして確かめる</li></ul>
+</section>
+</article>
+
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>
+
+<article class="topic" data-id="nsa-pqc-advisory" data-sev="low" data-tag="話題" data-short="NSAが耐量子暗号を勧告">
+<header><span class="sev">注目</span><h3>米NSAが耐量子暗号への移行を急ぐよう勧告。AIによる暗号研究の進展を受け、米大手8社も支持</h3></header>
+<p class="what">米国の情報機関<span class="pn">NSA</span>（国家安全保障局）が、量子コンピューターでも破られにくい耐量子暗号への移行を急ぐよう勧告しました。AIを使った研究で、今の暗号の安全性に関わる成果が出たためです。</p>
+<p class="what">米政府の3機関は、今の暗号に直ちに広い脅威が出るわけではないとしています。AI開発の<span class="pn">Anthropic</span>や<span class="pn">OpenAI</span>など米大手8社も、勧告を強く支持すると表明しました。</p>
+<p class="ex"><b>たとえると</b>今の金庫はまだ破られていなくても、将来の万能ドリルに備えて扉の素材を替え始めるような話です。</p>
+<dl class="facts">
+<dt>勧告の対象</dt><dd>米国の国家安全保障システムの所有者・運用者・ベンダー</dd>
+<dt>主な推奨</dt><dd>CNSA 2.0の導入を優先、使っている暗号の洗い出し、調達要件の見直し、ファームウェア署名の耐量子化を優先</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（製品やサービス側の対応を待つ）。管理者: 【計画】社内のシステムで使っている暗号の方式を洗い出し、後から更新しにくい機器から耐量子化を検討する。</p>
+</article>
+
+<script type="application/json" id="post-terms">[{"term":"Acronis","aliases":["Acronis Backup","アクロニス"],"full":"","short":"バックアップ製品の会社・製品名","long":"サーバーやパソコンのデータを複製して守るバックアップ製品。レンタルサーバーの管理画面に組み込むプラグインもあり、穴を突かれると多くの利用者のデータや設定が読み出される恐れがある。"},{"term":"cPanel","aliases":["cPanel & WHM","WHM"],"full":"","short":"レンタルサーバーの管理画面","long":"レンタルサーバーで、サイトやメール、バックアップを画面から管理するためのソフト。1台のサーバーで多くの利用者のサイトを扱うため、ここに入れた部品に穴があると被害が広がりやすい。"},{"term":"Plesk","aliases":[],"full":"","short":"サーバー管理画面のソフト","long":"レンタルサーバーなどで、サイト・メール・データベースを画面から管理するソフト。cPanelと並んで広く使われ、追加した部品の穴がサーバー全体の情報漏えいにつながる恐れがある。"},{"term":"プラグイン","aliases":["拡張機能"],"full":"Plug-in","short":"ソフトに後から足す追加部品","long":"元のソフトに機能を足すために後から入れる部品。本体とは別に更新が必要で忘れやすい。本体の権限で動くことが多く、その穴がサーバー全体の乗っ取りにつながる恐れがある。"},{"term":"保護計画","aliases":[],"full":"Protection Plan","short":"バックアップの設定のまとまり","long":"バックアップ製品で、何を・いつ・どこへ複製するかをまとめた設定。書き換えられるとバックアップが取られなくなったり、不正な命令を動かされたりする恐れがある。"},{"term":"フィッシング対策協議会","aliases":["Council of Anti-Phishing Japan"],"full":"Council of Anti-Phishing Japan","short":"詐欺サイトの情報を集める団体","long":"フィッシング詐欺の報告を受け付け、偽サイトや偽メールの情報を集めて注意を呼びかける国内の団体。この団体の名前をかたる偽メールも出回るため、名乗りだけで信用しないことが大切。"},{"term":"NSA","aliases":["国家安全保障局"],"full":"National Security Agency","short":"米国の情報機関・国家安全保障局","long":"米国の通信の傍受や暗号の研究を担う情報機関で、政府の暗号の基準づくりにも関わる。NSAが暗号の移行を急ぐよう求めると、米政府の取引先や世界の製品の暗号方式にも影響が広がる。"},{"term":"耐量子暗号","aliases":["ポスト量子暗号","PQC"],"full":"Post-Quantum Cryptography","short":"量子計算でも破られにくい暗号","long":"将来の量子コンピューターでも解読されにくいように作られた新しい暗号方式。今の暗号で守ったデータを先に盗んでおき、後で解読する攻撃が心配されるため、早めの切り替えが求められている。"},{"term":"量子コンピューター","aliases":["量子コンピュータ"],"full":"Quantum Computer","short":"量子の性質で計算する新型計算機","long":"量子の性質を使い、特定の計算を今のコンピューターより大幅に速く解ける可能性がある計算機。実用化すると、今広く使われている暗号の一部が解読される恐れがある。"},{"term":"CNSA 2.0","aliases":["CNSA"],"full":"Commercial National Security Algorithm Suite 2.0","short":"米政府向けの耐量子暗号の規格群","long":"NSAが定めた、米国の国家安全保障システム向けの暗号方式のまとまり。耐量子暗号を含み、米政府に製品を納める会社はこれに合わせる必要があるため、民間の製品の暗号にも影響する。"},{"term":"勧告","aliases":["セキュリティ勧告","アドバイザリ"],"full":"Security Advisory","short":"機関や開発元が出す対応の呼びかけ","long":"政府機関や製品の開発元が、危険や対策をまとめて知らせる文書。対象・理由・やるべきことが書かれ、管理者はこれを見て自社が対象かを確かめ、対応の順番を決める。"}]</script>
+
+<section class="words">
+<h2>今日のキーワード</h2>
+<p><b>耐量子暗号：</b>将来の量子コンピューターでも解読されにくいように作られた、新しい暗号の方式です。今の暗号で守ったデータを先に盗んでおき、量子コンピューターができてから解読する攻撃が心配されています。今日のNSAの勧告のように、ネットの通信や機器の署名を早めに切り替える動きが世界で進んでいます。</p>
+</section>
+
+<section class="src">
+<h2>出典</h2>
+<ul>
+<li><a href="https://securityonline.info/acronis-backup-plugin-cve-2026-87887-exploited/">SecurityOnline: Acronis Backup plugin CVE-2026-87887 exploited（12/3）</a></li>
+<li><a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">CISA: Known Exploited Vulnerabilities Catalog（2026.12.03版）</a></li>
+<li><a href="https://www.antiphishing.jp/news/info/alert_apcphish.html">フィッシング対策協議会: フィッシング対策協議会をかたるメール（12/3）</a></li>
+<li><a href="https://internet.watch.impress.co.jp/docs/news/2161697.html">INTERNET Watch: フィッシング対策協議会をかたる偽メールに注意（12/3）</a></li>
+<li><a href="https://www.security-next.com/193696">Security NEXT: 飲食チェーンの顧客や従業員の個人情報流出 - 安楽亭（12/3）</a></li>
+<li><a href="https://news.yahoo.co.jp/articles/a450c38afce4d06afae1e99ae06420273c046e30">ビジネス＋IT（Yahoo!ニュース）: 安楽亭、サーバへの不正アクセスで顧客と従業員の情報が外部へ</a></li>
+<li><a href="https://news.web.nhk/newsweb/na/nd-20261203de85571">NHK: ミズノ 顧客氏名など最大約5万5000件の個人情報漏えいの可能性（12/3）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/03/2000003658/">ITmedia NEWS: 京都銀行、ローン申込者情報1万人分漏えい（12/3）</a></li>
+<li><a href="https://www.mhlw.go.jp/stf/newpage_77767.html">厚生労働省: 委託事業に係る不正アクセスによる個人情報の漏えいのおそれについて（12/3）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/03/2000003672/">ITmedia NEWS: 「トイザらス」公式アプリに不正アクセス（12/3）</a></li>
+<li><a href="https://akuru-inc.com/news/2026-12-3/">アクル: 当社システムへの不正アクセスによる個人情報の漏えいのおそれに関するお知らせ（12/3）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/03/2000003677/">ITmedia NEWS: 不正ログイン対策サービスに不正アクセス AOKIのネット通販で個人情報漏えいか（12/3）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/03/2000003670/">ITmedia NEWS: 米国家安全保障局（NSA）、耐量子暗号への移行を急ぐよう勧告（12/3）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/03/2000003702/">ITmedia NEWS: 「耐量子暗号へ移行を」米政府勧告、Anthropic・OpenAIなど米大手8社が「強く支持」（12/3）</a></li>
+</ul>
+</section>
