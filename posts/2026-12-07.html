@@ -1,0 +1,117 @@
+<!--meta {"date":"2026-12-07","title":"アララ8204万件など漏えい7件／TP-Linkルーターに穴、更新を／T:AIが暗号の弱点を発見","summary":"アララの漏えいは約8204万件で確定、ベアーズなど漏えい7件。TP-Linkのルーターに穴で更新を。TeamCityとVeeamの穴に攻撃。AIが暗号の弱点を発見。","window":"12/4 05:30 〜 12/7 05:30 JST","sns":{"hook":"アララ8204万件漏えい確定","hook_yomi":"アララ8204万件漏えい確定","items":[{"voice":"メール配信の会社から、私のアドレスも？","fix":"身に覚えのない確認メールは削除","say":"アララの漏えいは約8204万件で確定。ダイソーなども公表。不審なメールは開かず削除を。"},{"voice":"家のWi-Fiルーター、乗っ取られるの？","fix":"ルーターを最新版に更新","say":"ティーピーリンクのメッシュルーター、デコに穴。最新のファームウェアに更新を。"},{"voice":"AIが暗号を破るって、ネットは大丈夫？","fix":"社内の暗号の移行計画を見直す","say":"アンソロピックとオープンエーアイが、エーアイで暗号の弱点を発見。今すぐの危険はなし。"}]},"scores":[{"id":"arara-bears-daiso-leak","P":10,"F":0,"S":35,"U":10,"bonus":10,"total":65},{"id":"tplink-deco-be68","P":10,"F":0,"S":18,"U":10,"bonus":10,"total":48},{"id":"teamcity-agent-hijack","P":10,"F":0,"S":35,"U":0,"bonus":0,"total":45},{"id":"veeam-vspc-exploited","P":10,"F":0,"S":35,"U":0,"bonus":0,"total":45},{"id":"ai-crypto-joint-statement","P":20,"F":8,"S":18,"U":0,"bonus":0,"total":46}],"score_max":65,"tag":"情報漏えい","candidates":[{"id":"azure-apim-kev","title":"Azure APIMの穴、米政府リスト入り","P":0,"F":0,"S":35,"U":0,"bonus":0,"total":35,"why":"既出"},{"id":"pingidm-kev","title":"ID管理PingIDMの穴が悪用","P":0,"F":0,"S":35,"U":0,"bonus":0,"total":35,"why":"足切り"},{"id":"chrome-p256-distrust","title":"Chrome、P-256の認証局を信頼停止へ","P":15,"F":0,"S":18,"U":0,"bonus":0,"total":33,"why":"重複"},{"id":"macnica-leak-survey","title":"今年の漏えい5億8000万件超、調査","P":10,"F":0,"S":18,"U":0,"bonus":0,"total":28,"why":"足切り"}]} -->
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>
+
+<article class="topic" data-id="arara-bears-daiso-leak" data-sev="high" data-tag="漏洩" data-short="漏えいまとめ 7件">
+<header><span class="sev">ヤバい</span><h3>アララの漏えいは約8204万件で確定。ベアーズは鍵の管理情報も。個人情報の漏えい公表まとめ（7件）</h3></header>
+<p class="what">メール配信サービスの<span class="pn">アララ</span>が最終報告を出し、漏えいは約8204万件で確定しました。家事代行の<span class="pn">ベアーズ</span>では口座や鍵の管理情報を含む約18万人分が漏れるなど、7件の漏えいが公表されました。</p>
+<p class="what">アララとネット証券の<span class="pn">楽天証券</span>は、どちらもSQLインジェクションが入口でした。楽天証券とファッション通販の<span class="pn">ZOZO</span>は、テスト用の環境に本物のデータを置いていました。</p>
+<ul class="leaks">
+<li><b>【続報】アララ（メール配信サービス）</b><span class="n">約8204万件で確定</span>369社の会員のメールアドレスなど。SQLインジェクションで侵入 → 該当したら: 偽の確認メールは削除</li>
+<li><b>【続報】楽天証券（ネット証券）</b><span class="n">最大1125万口座</span>原因を公表。テスト用環境の防御設定に漏れ → 該当したら: 補償をかたる連絡に注意</li>
+<li><b>【続報】ZOZO（ファッション通販）</b><span class="n">取引先3,324社</span>うち1,506社は振込口座も。開発用のデータで取引先分を伏せていなかった → 該当したら: ZOZOを名乗る連絡に注意</li>
+<li><b>ダイソー（店頭の取り寄せ注文）</b><span class="n">約26.6万件</span>氏名・電話番号など。カード情報は含まない。管理者の権限を奪われた → 該当したら: 不審なSMS・電話に注意</li>
+<li><b>ベアーズ（家事代行）</b><span class="n">18万3,886人</span>客と従業員の住所・口座・鍵の管理情報など。基幹システムに侵入 → 該当したら: ベアーズを名乗る連絡に注意</li>
+<li><b>共立美容外科（美容クリニック）</b><span class="n">2,736人</span>Webフォームの氏名や相談内容。サイトのサーバーに侵入 → 該当したら: 不審なメールに注意</li>
+<li><b>三菱自動車（工場見学の予約）</b><span class="n">2,062件</span>予約者の氏名・電話・メール。予約システムに不正アクセス → 該当したら: 不審なメールに注意</li>
+</ul>
+<p class="ex"><b>たとえると</b>預けた名簿だけでなく、合鍵の預かり記録まで持ち出されたような週末です。</p>
+<p class="act"><b>やること</b>利用者: 各社を名乗るメール・SMS・電話のリンクは押さない。管理者: 【計画】開発やテスト用の環境に、本物の顧客・取引先のデータを置いていないか確かめる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>ダイソーで2021/2/18〜2026/11/30に取り寄せ注文をした人、ベアーズの利用者と従業員が対象になり得ます。アララ経由の漏えいは、登録したサービス側からの連絡で確かめます。</p>
+<ul class="todo"><li>ダイソーの取り寄せ注文は全店で受付を停止中。注文済みの品は受け取れる</li><li>ベアーズと共立美容外科は、対象者にメールで個別に連絡する。届いたら出典欄の公表ページと照らす</li><li>アララは12/8にメール送信の一部を再開。止まっていた間の予約配信は削除される</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="tplink-deco-be68" data-sev="mid" data-tag="身近" data-short="TP-Linkルーターに穴">
+<header><span class="sev">注意</span><h3>家庭用のTP-Linkルーター「Deco BE68」に穴。最新のファームウェアに更新を</h3></header>
+<p class="what">家庭向けのメッシュWi-Fiルーター、<span class="pn">TP-Link</span>の<span class="pn">Deco BE68</span>に穴が見つかりました。国内の脆弱性情報サイトの<span class="pn">JVN</span>が12/4に公表し、最新のファームウェアに更新すれば直ります。</p>
+<p class="what">悪用できるのは、管理用の接続方法SSHでルーターにログインできる人だけです。悪用されると、ルーターの上で好きな命令を動かされます。</p>
+<p class="ex"><b>たとえると</b>管理人室に入れる人なら、建物の設備を勝手に操作できてしまうような穴です。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-85785（CVSS v4 8.5、OSコマンドインジェクション）</dd>
+<dt>対象</dt><dd>Deco BE68 v1 ファームウェア 1.3.11 Build 26110312 より前</dd>
+<dt>直った版</dt><dd>1.3.11 Build 26110312 以降</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 管理用のアプリなどで、ファームウェアを最新版に更新する。管理者: 【計画】社内や店舗で使うDecoの版を確かめて更新する。</p>
+</article>
+
+<article class="topic" data-id="teamcity-agent-hijack" data-sev="high" data-tag="重大" data-short="TeamCityの穴に攻撃">
+<header><span class="sev">ヤバい</span><h3>開発ツールTeamCityの穴に攻撃。ビルド用の端末になりすまされる恐れ、今日中に更新を</h3></header>
+<p class="what">ソフトを自動で組み立てる開発ツールの<span class="pn">TeamCity</span>で、自社サーバーに置く版の重大な穴が狙われています。公表の翌日に、セキュリティ会社の<span class="pn">watchTowr</span>が攻撃の試みを確認しました。</p>
+<p class="what">ログインなしで、ビルドを担う端末になりすませる穴です。渡される認証情報を盗まれたり、作った成果物に悪いコードを混ぜられたりする恐れがあります。</p>
+<p class="ex"><b>たとえると</b>下請け工場を名乗る偽業者が、材料と合鍵を受け取り、細工した部品を納めるような話です。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-136858（認証の回避、深刻度Critical）</dd>
+<dt>直った版</dt><dd>2026.1.7 / 2026.2.3 / 2026.3（2021.2以降は再起動なしで入るパッチ用プラグインあり）</dd>
+<dt>対象外</dt><dd>TeamCity Cloud（修正済み）</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（開発会社側の対応を待つ）。管理者: 【今日中】直った版に更新するか、パッチ用のプラグインを入れる。すぐできなければ、/app/agents への接続を正規の端末のIPアドレスだけに絞る。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>TeamCityを自社のサーバーに置いて使っている開発チームが対象です。クラウド版のTeamCity Cloudは修正済みです。</p>
+<ul class="todo"><li>teamcity-server.log で「different authorization token」の記録を探す</li><li>見つかれば、その端末の接続元IPアドレスと、前後のビルドを確かめる</li><li>疑わしいビルドに渡した認証情報を変え、成果物は確認が済むまで使わない</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="veeam-vspc-exploited" data-sev="high" data-tag="重大" data-short="Veeam管理製品が悪用">
+<header><span class="sev">ヤバい</span><h3>バックアップ大手Veeamの運用代行向け管理製品、8月に直した穴が悪用。今日中に更新を</h3></header>
+<p class="what">バックアップ製品大手の<span class="pn">Veeam</span>で、運用代行の事業者向け管理製品<span class="pn">Veeam Service Provider Console</span>の重大な穴2件が悪用されています。カナダ政府の<span class="pn">サイバーセキュリティセンター</span>が警告しました。</p>
+<p class="what">穴は8月に修正済みです。1件はログインなしで管理先の端末になりすまし、認証情報を得られます。もう1件は管理サーバーで好きなプログラムを動かされます。</p>
+<p class="ex"><b>たとえると</b>管理会社の合鍵の保管庫が、出入り業者を名乗るだけで開けられる状態だったような話です。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-58072 / CVE-2026-58073（いずれも深刻度Critical）</dd>
+<dt>対象</dt><dd>9.2.1.33875 以前の9系</dd>
+<dt>直った版</dt><dd>9.3.0.35057</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（委託先の対応を待つ）。管理者: 【今日中】9.3.0.35057 に更新する。バックアップの運用を外部に任せている会社は、委託先に更新済みか確かめる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>Veeam Service Provider Consoleで顧客のバックアップを管理している運用代行の事業者が対象です。バックアップの運用を任せている会社も間接的に関係します。</p>
+<ul class="todo"><li>管理画面のバージョン表示で、9.3.0.35057 以降か確かめる</li><li>委託している会社は、委託先に更新の済んだ日を問い合わせる</li></ul>
+</section>
+</article>
+
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>
+
+<article class="topic" data-id="ai-crypto-joint-statement" data-sev="low" data-tag="話題" data-short="AIが暗号の弱点を発見">
+<header><span class="sev">注目</span><h3>AnthropicとOpenAI、開発中のAIで暗号の弱点を発見と共同発表。自社の耐量子暗号への移行を2027年前半に前倒し</h3></header>
+<p class="what">AI開発の<span class="pn">Anthropic</span>と<span class="pn">OpenAI</span>が12/5（米国時間）、開発中のAIを試す中で、ネットを守る暗号の弱点を発見したと共同で発表しました。今すぐ一般の人に危険が及ぶものではないとしています。</p>
+<p class="what">弱点は実装のミスではなく、暗号の数学そのものにあります。米国の標準化機関<span class="pn">NIST</span>の耐量子暗号は対象外です。</p>
+<p class="ex"><b>たとえると</b>錠前メーカー2社が試作の道具で今の錠前の弱点に気づき、警察に知らせたうえで自社の錠前から替え始めたような話です。</p>
+<dl class="facts">
+<dt>両社の対応</dt><dd>自社システムの耐量子暗号への移行を2027年前半までに完了（重要なシステムはさらに早く）。最も高性能なモデルへのアクセスを制限。米政府に報告済みで、手法は非公表</dd>
+<dt>関連</dt><dd>Chromeは2027-03-15から、ECDSA P-256の鍵を使う認証局の証明書を信頼しない予定（Google、12/3発表）</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（サービス側の対応を待つ）。管理者: 【計画】自社サイトの証明書がP-256の認証局から出ていないか確かめ、暗号の移行計画を見直す。</p>
+</article>
+
+<script type="application/json" id="post-terms">[{"term":"TeamCity","aliases":["TeamCity On-Premises","TeamCity Cloud"],"full":"","short":"ソフトを自動で組み立てる開発ツール","long":"プログラムの組み立て（ビルド）やテストを自動で回す開発ツール。社内の認証情報や配布前のソフトが集まるため、乗っ取られると出荷するソフトに悪いコードを混ぜられる恐れがある。"},{"term":"Veeam","aliases":["Veeam Service Provider Console","VSPC"],"full":"","short":"バックアップ製品の大手","long":"サーバーやクラウドのデータを複製して守るバックアップ製品の大手。運用代行の事業者向けの管理製品は多くの顧客の環境をまとめて操作できるため、穴を突かれると被害が顧客全体に広がる恐れがある。"},{"term":"メッシュWi-Fi","aliases":["メッシュルーター","メッシュWi-Fiルーター"],"full":"Mesh Wi-Fi","short":"複数台で家中をつなぐWi-Fi","long":"複数の機器が網の目のように連携して、家や店の隅々まで電波を届けるWi-Fiの仕組み。家庭のネットの入口になる機器なので、ファームウェアの更新を忘れると穴が残り続ける。"},{"term":"P-256","aliases":["ECDSA P-256"],"full":"NIST P-256 (secp256r1)","short":"広く使われる電子署名の暗号方式","long":"Webサイトの証明書などの電子署名に広く使われている暗号方式の一つ。将来の解読に備えて、Chromeはこの方式の鍵を使う認証局を2027年3月から信頼しない予定で、サイト運営者は証明書の確認が必要になる。"}]</script>
+
+<section class="words">
+<h2>今日のキーワード</h2>
+<p><b>SQLインジェクション：</b>Webサイトの入力欄などに、データベースへの命令を紛れ込ませて送りつける攻撃です。入力のチェックが甘いと、本来見られないデータを丸ごと引き出されます。今日のアララや楽天証券の漏えいも、この攻撃が入口でした。古くからある手口ですが、今も大きな漏えいの原因になり続けています。</p>
+</section>
+
+<section class="src">
+<h2>出典</h2>
+<ul>
+<li><a href="https://www.release.tdnet.info/inbs/140120261204592173.pdf">アララ: 不正アクセスに関する最終報告（12/4）</a></li>
+<li><a href="https://am.arara.com/info/news/">アララ: お知らせ一覧</a></li>
+<li><a href="https://news.web.nhk/newsweb/na/nd-20261205de86801">NHK: アララが調査結果公表 情報流出は約8200万件で確定（12/5）</a></li>
+<li><a href="https://www.issoh.co.jp/tech/details/19213/">issoh: アララの不正アクセス、原因はSQLインジェクション、8,203万件・369社で確定</a></li>
+<li><a href="https://internet.watch.impress.co.jp/docs/news/2162186.html">INTERNET Watch: 楽天証券、不正アクセスで第3報。原因はWAFの設定不備とデータの管理不備（12/4）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/04/2000003745/">ITmedia NEWS: ZOZO、取引先1506社の振込口座情報も漏えい（12/4）</a></li>
+<li><a href="https://www.daiso-sangyo.co.jp/wp-content/uploads/2026/12/cebb524ac5ae51e506d5a38c002c45b7.pdf">大創産業: 不正アクセスに関するお知らせ（12/4）</a></li>
+<li><a href="https://news.web.nhk/newsweb/na/nd-20261204de86374">NHK: ダイソー 不正アクセスで26万件あまり漏えい（12/4）</a></li>
+<li><a href="https://www.sbbit.jp/article/cont1/189062">ビジネス＋IT: 家事代行のベアーズ、18万3886人の情報漏えい 口座や鍵管理情報も（12/6）</a></li>
+<li><a href="https://www.security-next.com/193449">Security NEXT: フォーム入力された顧客の個人情報が流出 - 共立美容外科（12/4）</a></li>
+<li><a href="https://www.security-next.com/193636">Security NEXT: 工場見学予約システムで予約者情報流出の可能性 - 三菱自動車（12/4）</a></li>
+<li><a href="https://jvn.jp/vu/JVNVU93684101/">JVN: TP-Link製Deco BE68におけるOSコマンドインジェクションの脆弱性（12/4）</a></li>
+<li><a href="https://internet.watch.impress.co.jp/docs/news/2161985.html">INTERNET Watch: TP-Linkのメッシュルーター「Deco BE68」に脆弱性、最新ファームウェアに更新を（12/4）</a></li>
+<li><a href="https://bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents">BleepingComputer: Critical JetBrains TeamCity flaw exploited to hijack build agents（12/4）</a></li>
+<li><a href="https://www.helpnetsecurity.com/?p=393139">Help Net Security: Critical TeamCity flaw lets unauthenticated attackers pose as build agents（CVE-2026-136858）</a></li>
+<li><a href="https://bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august">BleepingComputer: Hackers now exploiting critical Veeam flaws patched in August（12/4）</a></li>
+<li><a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic: Joint statement on cryptography（12/5）</a></li>
+<li><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">OpenAI: Joint statement on recent advances in cryptography（12/5）</a></li>
+<li><a href="https://gigazine.net/news/20261206-anthropic-openai-statement-on-cryptography/">GIGAZINE: AnthropicとOpenAIが「既存の暗号技術の弱点」を発見と共同声明（12/6）</a></li>
+<li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Google: Keeping HTTPS connections safe in Chrome（12/3）</a></li>
+</ul>
+</section>
