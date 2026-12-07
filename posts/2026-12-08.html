@@ -1,0 +1,111 @@
+<!--meta {"date":"2026-12-08","title":"西武286万人など漏えい5件／Exchangeの穴に攻撃、修正なし／T:文字起こしAI、無償で公開","summary":"西武の会員約286万人分など漏えい5件、法人向けメールなどではパスワードも。Exchangeの穴に攻撃。偽アプリの乗っ取りに注意。文字起こしAIが無償で公開。","window":"12/7 05:30 〜 12/8 05:30 JST","sns":{"hook":"西武286万人分の情報漏えい","hook_yomi":"西武286万人分の情報漏えい","items":[{"voice":"西武のポイント会員、私の住所も漏れたの？","fix":"西武を名乗る連絡のリンクは押さない","say":"西武の会員約286万人分などが漏えい。西武を名乗るメールのリンクは押さないで。"},{"voice":"会社のメール、開くだけで乗っ取られるの？","fix":"緩和策の適用を今日中に確認","say":"エクスチェンジのウェブメールに穴、攻撃も確認。管理者は今日中に緩和策を確かめて。"},{"voice":"会議の録音、AIが日本語で書き起こしてくれる？","fix":"会議の文字起こしを社内のAIで","say":"コヒアが文字起こしエーアイを無償で公開。日本語を含む14の言語に対応します。"}]},"scores":[{"id":"seibu-applog-alphamail-leak","P":15,"F":24,"S":35,"U":10,"bonus":0,"total":84},{"id":"exchange-owa-zero-day","P":15,"F":16,"S":35,"U":0,"bonus":15,"total":81},{"id":"npa-malicious-app-takeover","P":10,"F":0,"S":8,"U":10,"bonus":20,"total":48},{"id":"cohere-transcribe-2","P":10,"F":24,"S":35,"U":0,"bonus":0,"total":69},{"id":"office-online-server-eol","P":0,"F":0,"S":18,"U":0,"bonus":0,"total":18}],"score_max":84,"tag":"情報漏えい","candidates":[{"id":"cinema109-member-170man","title":"109シネマズ170万件、パスワードも","P":15,"F":0,"S":35,"U":10,"bonus":0,"total":60,"why":"既出"},{"id":"veeam-br-20vulns","title":"Veeamのバックアップ製品に穴20件","P":10,"F":0,"S":26,"U":0,"bonus":15,"total":51,"why":"期間外"},{"id":"shibboleth-sp-saml","title":"認証基盤Shibboleth SPに重大な穴","P":10,"F":0,"S":26,"U":0,"bonus":0,"total":36,"why":"期間外"},{"id":"kagoya-data-loss","title":"KAGOYA、一部サーバーのデータ消失","P":10,"F":0,"S":18,"U":5,"bonus":0,"total":33,"why":"既出"},{"id":"soumu-kaikei-xss","title":"総務省の会計帳簿ソフトに穴","P":0,"F":16,"S":8,"U":0,"bonus":0,"total":24,"why":"足切り"}]} -->
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>
+
+<article class="topic" data-id="seibu-applog-alphamail-leak" data-sev="high" data-tag="漏洩" data-short="漏えいまとめ 5件">
+<header><span class="sev">ヤバい</span><h3>西武の会員約286万人分、法人メールや業務ツールではパスワードも。個人情報の漏えい公表まとめ（5件）</h3></header>
+<p class="what">西武グループの会員組織<span class="pn">SEIBU PRINCE CLUB</span>で約286万人分の漏えいが分かるなど、5件が公表されました。法人向けメールの<span class="pn">アルファメール2</span>と、会社で使うクラウドサービスの管理ツール<span class="pn">applog</span>では、パスワードも漏れた恐れがあります。</p>
+<p class="what">applogと同種のツールの<span class="pn">ジョーシス</span>では、外部サービスに入るためのキーが盗まれました。1か所の侵入で、利用企業の別のサービスまで危なくなります。</p>
+<ul class="leaks">
+<li><b>applog（オロ、クラウドサービスの管理ツール）</b><span class="n">件数は確認中</span>連携先サービスのID・パスワード・APIキーなど。12/4から侵入されていた → 該当したら: 連携先の認証情報を変更</li>
+<li><b>アルファメール2（大塚商会の法人向けメール）</b><span class="n">一部の顧客</span>メールアカウントのパスワードを見られた恐れ。不正アクセス → 該当したら: 12/14までにパスワード変更</li>
+<li><b>ジョーシス（クラウドサービスの管理ツール）</b><span class="n">件数は調査中</span>外部サービスとつなぐアクセスキー（12/4公表） → 該当したら: キーを無効化し再発行</li>
+<li><b>SEIBU PRINCE CLUB（西武グループの会員組織）</b><span class="n">約286万人</span>氏名・住所・生年月日・PASMO番号など。カード番号とパスワードは含まない。照会の仕組みに繰り返しアクセス → 該当したら: 西武を名乗る連絡に注意</li>
+<li><b>オートバックス「オートスタイル」（カー用品の通販）</b><span class="n">会員3万8,510人</span>氏名・住所・電話など、配送先も延べ11万7,170件。サイトの穴を悪用（12/4公表） → 該当したら: 身に覚えのないメールは削除</li>
+</ul>
+<p class="ex"><b>たとえると</b>合鍵をまとめて預かる管理人室が荒らされ、各部屋の鍵まで持ち出されたような日です。</p>
+<p class="act"><b>やること</b>利用者: 西武などを名乗るメール・SMS・電話のリンクは押さない。アルファメール2の利用者はパスワードを変える。管理者: 【今日中】applogやジョーシスに登録した外部サービスのパスワードとキーを無効にして作り直し、各サービスの操作記録を確かめる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>SEIBU PRINCE CLUBの会員（家族会員を含む）、アルファメール2の利用者、applog・ジョーシスを使う企業、オートスタイルの会員が対象になり得ます。</p>
+<ul class="todo"><li>西武は対象者に登録メールアドレスなどで順次連絡する。パスワードやカード番号をメール・SMS・電話で尋ねることはないとしている</li><li>アルファメール2の管理者は、通知メールが届いていれば至急変更する。12/14までに変えないと強制的に変更され、古いパスワードでは使えなくなる（アルファメールプレミアは対象外）</li><li>applog・ジョーシスを使う企業は、連携していた外部サービスのアクセス記録に、覚えのない操作がないか確かめる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="exchange-owa-zero-day" data-sev="high" data-tag="重大" data-short="Exchangeの穴に攻撃">
+<header><span class="sev">ヤバい</span><h3>企業向けメールExchangeのWebメールに穴、攻撃を確認。修正版はまだ、緩和策の適用を今日中に確かめる</h3></header>
+<p class="what">企業向けメールサーバーの<span class="pn">Exchange</span>で、Webメール画面の穴が攻撃に使われています。開発元の<span class="pn">Microsoft</span>が12/6（米国時間）に公表し、修正版はまだありません。</p>
+<p class="what">細工したメールを開くと悪いプログラムが動き、メールを読まれたり送られたりします。米政府の「悪用確認済みリスト」KEVにも12/7（米国時間）に載りました。</p>
+<p class="ex"><b>たとえると</b>届いた手紙の封を切っただけで、中から合鍵を作る道具が飛び出すような穴です。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-145693（CVSS 9.3、クロスサイトスクリプティング）</dd>
+<dt>対象</dt><dd>Exchange Server Subscription Edition（更新状況を問わず）、サポートが終わった2016・2019</dd>
+<dt>対象外</dt><dd>Exchange Online</dd>
+<dt>修正版</dt><dd>準備中（公開日は未定）</dd>
+<dt>緩和策</dt><dd>5月のCVE-2026-42897と同じもの。2026年6月以降の更新を入れたSubscription Editionは緊急緩和サービスで自動適用。それ以外はEOMTで手動適用</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（会社のIT担当の対応を待つ）。管理者: 【今日中】緩和策が入っているか確かめ、入っていなければ公式の適用ツールEOMTで当てる。2016・2019には修正版が出ないため、移行を急ぐ。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>Exchangeを自社のサーバーに置き、Webメール（Outlook on the web）を使っている会社が対象です。クラウドのExchange Onlineだけを使う会社は対象外です。</p>
+<ul class="todo"><li>緊急緩和サービスの記録で、CVE-2026-42897の緩和策が適用済みか確かめる</li><li>緩和策を当てると、予定表の印刷やメール内の画像表示などに不具合が出る。利用者に先に知らせる</li><li>Internet ExplorerやEdgeのIEモードでは緩和策が効かないため、Webメールをこれらで開かないよう周知する</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="npa-malicious-app-takeover" data-sev="mid" data-tag="警戒" data-short="偽アプリでスマホ乗っ取り">
+<header><span class="sev">注意</span><h3>偽アプリでスマホを乗っ取り、不正送金も。警察庁が注意喚起、アプリは公式ストアから</h3></header>
+<p class="what">メールやSMS、SNSの広告から偽アプリを入れさせ、スマホを遠隔操作する手口が出回っています。<span class="pn">警察庁</span>が12/4に注意を呼びかけ、銀行口座からの不正送金やキャッシュレス決済の被害も出ています。</p>
+<p class="what">偽アプリは、確定申告の<span class="pn">e-Tax</span>や警察庁がすすめるアプリ、ポイントサービスなどを装います。公式のアプリストアの外から入れさせ、操作の権限を求めるのが特徴です。</p>
+<p class="ex"><b>たとえると</b>「鍵の点検です」と来た業者に合鍵を渡したら、留守中に家に上がられていたような話です。</p>
+<p class="act"><b>やること</b>利用者: アプリは公式ストアからだけ入れ、提供元を確かめる。必要以上の権限は許可しない。管理者: 【計画】社用スマホで、公式ストア以外からのアプリの導入を止める設定にする。</p>
+</article>
+
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>
+
+<article class="topic" data-id="cohere-transcribe-2" data-sev="low" data-tag="世界" data-short="文字起こしAIを無償公開">
+<header><span class="sev">注目</span><h3>Cohere、文字起こしAI「Transcribe 2」を無償で公開。日本語を含む14言語、手元で動く小型版も</h3></header>
+<p class="what">企業向けAIの<span class="pn">Cohere</span>が12/7（米国時間）、文字起こしAIの<span class="pn">Transcribe 2</span>を無償で公開しました。日本語を含む14言語に対応し、誰でもダウンロードして自社のサーバーなどで動かせます。</p>
+<p class="what">小型版のNanoは手元の機器でも動く大きさです。利用条件は、商用でも使えるApache 2.0です。</p>
+<p class="ex"><b>たとえると</b>会議の速記係を、外に頼まず社内に1人置けるようになったような話です。</p>
+<dl class="facts">
+<dt>モデル</dt><dd>Transcribe 2（約20億パラメータ）、Transcribe 2 Nano（約4.5億パラメータ）</dd>
+<dt>対応言語</dt><dd>日本語・英語・中国語・韓国語など14言語</dd>
+<dt>入手先</dt><dd>Hugging Face（Apache 2.0）、CohereのAPI</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（サービス側の対応を待つ）。管理者: 【計画】録音を社外に出せない会議の文字起こしに使えるか、手元の環境で精度を試す。</p>
+</article>
+
+<article class="topic" data-id="office-online-server-eol" data-sev="low" data-tag="期限" data-short="Office Online Server あと24日">
+<header><span class="sev">注目</span><h3>社内でOfficeファイルを開くOffice Online Server、12/31でサポート終了。あと24日</h3></header>
+<p class="what">社内のサーバーでWordやExcelのファイルをブラウザ表示する<span class="pn">Office Online Server</span>のサポートが、12/31で終わります。あと24日で、その後はセキュリティの修正が出ません。</p>
+<p class="what">社内に置く<span class="pn">SharePoint Server</span>などとの連携も使えなくなります。後継の社内向け製品はなく、開発元の<span class="pn">Microsoft</span>はクラウドの<span class="pn">Microsoft 365</span>をすすめています。</p>
+<p class="ex"><b>たとえると</b>長年使った社内の閲覧室が年末で閉まり、代わりの部屋は外の建物にしかないような話です。</p>
+<dl class="facts">
+<dt>終了日</dt><dd>2026-12-31</dd>
+<dt>影響</dt><dd>SharePoint Server Subscription Edition・Exchange Server Subscription Editionとの連携、Skype for Businessの会議でのスライド表示など</dd>
+<dt>移行先</dt><dd>Microsoft 365（Office for the web）、Microsoft 365 Apps for enterprise、Office LTSC 2024</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（会社のIT担当の対応を待つ）。管理者: 【計画】社内でOffice Online Serverが動いているかを洗い出し、年内に止めるか移行先を決める。</p>
+</article>
+
+<script type="application/json" id="post-terms">[{"term":"Webメール","aliases":["Outlook on the web","OWA"],"full":"Web mail","short":"ブラウザで読み書きするメール","long":"専用ソフトを入れず、ブラウザでメールを読み書きする仕組み。社外からも使えて便利な反面、画面の穴を突かれると、届いたメールを開いただけで中身を読まれる恐れがある。"},{"term":"緩和策","aliases":["回避策","暫定対策"],"full":"Mitigation","short":"修正版までの応急処置","long":"修正版が出るまでの間、設定変更などで穴を突かれにくくする応急の対策。完全には防げないことや、一部の機能が使えなくなる副作用があるため、修正版が出たら必ず更新する。"},{"term":"緊急緩和サービス","aliases":["Exchange Emergency Mitigation Service","EM Service"],"full":"Exchange Emergency Mitigation Service","short":"Exchangeの応急処置を自動で当てる機能","long":"Microsoftが配る応急の対策を、Exchangeサーバーが自動で取り込んで適用する機能。止めていたり古い版だったりすると届かないため、適用されたかを管理者が確かめる必要がある。"},{"term":"EOMT","aliases":["Exchange On-premises Mitigation Tool"],"full":"Exchange On-premises Mitigation Tool","short":"Exchangeの応急処置を手で当てる公式ツール","long":"Microsoftが配る、Exchangeサーバーに応急の対策を手作業で当てるためのツール。自動で当てる機能が使えない古い版や、外部とつながらないサーバーで使う。"},{"term":"IEモード","aliases":["Internet Explorer"],"full":"Internet Explorer mode","short":"Edgeで古いIEの動きを再現する機能","long":"ブラウザのEdgeの中で、サポートが終わったInternet Explorerの動きを再現する機能。古い社内システムのために残されているが、新しい防御が効かない場面があり、使う範囲は絞るべき。"},{"term":"アルファメール2","aliases":["アルファメール"],"full":"","short":"大塚商会の法人向けメールサービス","long":"大塚商会が企業向けに提供する、独自ドメインで使えるメールサービス。管理者のパスワードが漏れると、社員全員のメールの設定を勝手に変えられる恐れがあるため、早めの変更が要る。"},{"term":"applog","aliases":[],"full":"","short":"会社のクラウドサービスの管理ツール","long":"会社が契約する多数のクラウドサービスの利用状況やアカウントを、まとめて管理するツール。各サービスにつなぐための認証情報を預けるため、侵入されると連携先までまとめて危なくなる。"},{"term":"不正アプリ","aliases":["偽アプリ"],"full":"","short":"正規を装った悪意のあるアプリ","long":"公的機関や有名サービスのアプリを装い、スマホに入れさせる悪意のあるアプリ。入れてしまうと遠隔操作や情報の抜き取りに使われ、銀行の不正送金などの被害につながる。"},{"term":"遠隔操作","aliases":["リモート操作"],"full":"Remote control","short":"離れた場所から端末を操作すること","long":"ネット越しに、離れた場所からパソコンやスマホを操作すること。サポートに使われる正規の仕組みもあるが、犯人に許してしまうと、本人になりすまして送金や決済をされる。"},{"term":"不正送金","aliases":[],"full":"","short":"他人の口座から勝手にお金を送ること","long":"盗んだログイン情報や乗っ取った端末を使い、他人の銀行口座から勝手にお金を送ること。気づくのが遅れると取り戻しにくいため、身に覚えのない取引はすぐ銀行に連絡する。"},{"term":"e-Tax","aliases":["イータックス"],"full":"","short":"国税庁のネット申告サービス","long":"国税庁が運営する、確定申告などをネットで行うサービス。誰もが使う公的サービスのため、名前をかたった偽メールや偽アプリが作られやすく、公式の入口から使うことが大切。"},{"term":"SNS","aliases":["ソーシャルメディア"],"full":"Social Networking Service","short":"人とつながる投稿サービス","long":"X、Instagram、LINEなど、人とつながって投稿や会話をするサービス。広告や知人を装った投稿から偽サイトや偽アプリへ誘う手口が多く、リンク先をよく確かめることが大切。"},{"term":"Transcribe 2","aliases":["Transcribe 2 Nano","Cohere Transcribe"],"full":"","short":"Cohereの文字起こしAI","long":"カナダのAI企業Cohereが公開した、音声を文字にするAI。日本語を含む14言語に対応し、自社のサーバーで動かせるため、録音を社外に出さずに文字起こしができる。"},{"term":"Apache 2.0","aliases":["Apacheライセンス"],"full":"Apache License 2.0","short":"商用でも使える利用条件の一つ","long":"ソフトやAIモデルの利用条件の一つで、商用でも無料で使い、改変や再配布もできる。条件が緩いため企業で採用しやすいが、著作権表示を残すなどの決まりは守る必要がある。"},{"term":"Office Online Server","aliases":["OOS"],"full":"Office Online Server","short":"社内でOfficeをブラウザ表示する製品","long":"社内のサーバーで、WordやExcelのファイルをブラウザで表示・編集できるようにする製品。2026年末でサポートが終わり、その後は穴が見つかっても修正されない。"},{"term":"Skype for Business","aliases":[],"full":"","short":"企業向けの古いWeb会議・チャット","long":"Microsoftの企業向けWeb会議・チャットの製品。後継のTeamsへの移行が進んでおり、関連する製品のサポート終了で、会議の一部の機能が使えなくなる。"},{"term":"Office LTSC","aliases":["Office LTSC 2024"],"full":"Office Long Term Servicing Channel","short":"買い切りで長く使う企業向けOffice","long":"機能の追加を止める代わりに、長期間同じ版を使い続けられる企業向けのOffice。クラウドにつなげない環境向けで、新しい機能はMicrosoft 365側にしか入らない。"}]</script>
+
+<section class="words">
+<h2>今日のキーワード</h2>
+<p><b>ゼロデイ：</b>穴が見つかったのに、まだ修正版がない状態で狙われる攻撃のことです。修正までの「日数がゼロ」という意味でこう呼ばれます。今日のExchangeの穴がまさにこれで、守る側は修正版を待つ間、応急の緩和策で時間を稼ぐしかありません。緩和策が本当に効いているかを確かめることが、何より大事になります。</p>
+</section>
+
+<section class="src">
+<h2>出典</h2>
+<ul>
+<li><a href="https://www.sbbit.jp/article/cont1/189098">ビジネス＋IT: 西武HD、会員約286万人分の情報が流出（12/7）</a></li>
+<li><a href="https://news.web.nhk/newsweb/na/nd-20261207de88006">NHK: 西武HD 会員サイトに不正アクセス 個人情報約286万人分漏えい（12/7）</a></li>
+<li><a href="https://mediadogs.jp/2026/12/08/seibu-prince-club-data-leak/">MediaDogs: SEIBU PRINCE CLUBに不正アクセス、パスワード・カード番号は含まれず</a></li>
+<li><a href="https://www.otsuka-shokai.co.jp/news/customer/2026/261207a.html">大塚商会: アルファメール2への不正アクセスについて（12/7）</a></li>
+<li><a href="https://internet.watch.impress.co.jp/docs/news/2162645.html">INTERNET Watch: 大塚商会、「アルファメール2」に不正アクセス（12/7）</a></li>
+<li><a href="https://www.oro.com/ja/pressrelease/2026/20261207.html">オロ: applogへの不正アクセスについて（12/7）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/07/2000003798/">ITmedia NEWS: SaaS管理ツール「applog」に不正アクセス（12/7）</a></li>
+<li><a href="https://www.josys.com/jp/news/notice-unauthorized-access-20261204">ジョーシス: 不正アクセスに関するお知らせ（12/4）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/07/2000003751/">ITmedia NEWS: ジョーシスに不正アクセス、アクセスキー窃取の可能性（12/7）</a></li>
+<li><a href="https://news.web.nhk/newsweb/na/nd-20261204de86388">NHK: 「オートバックスセブン」不正アクセスで個人情報漏えいおそれ（12/4）</a></li>
+<li><a href="https://www.security-next.com/193813">Security NEXT: 通販サイトで個人情報流出か、メールの不正配信も - オートバックス（12/7）</a></li>
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693">Microsoft: CVE-2026-145693 Security Update Guide</a></li>
+<li><a href="https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/">SecurityWeek: Microsoft Warns of Exploited Exchange Zero-Day（12/7）</a></li>
+<li><a href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html">The Hacker News: New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack（12/7）</a></li>
+<li><a href="https://www.security-next.com/193839">Security NEXT: 「Exchange Server」にゼロデイ脆弱性 - 修正プログラムを準備（12/7）</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA: Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.npa.go.jp/bureau/cyber/pdf/R8_Vol.24cpal.pdf">警察庁: サイバー警察局便り 2026 Vol.24</a></li>
+<li><a href="https://internet.watch.impress.co.jp/docs/news/2161984.html">INTERNET Watch: 不正アプリによるスマートフォンの乗っ取り・不正送金に警察庁が注意喚起（12/7）</a></li>
+<li><a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano">Hugging Face: CohereLabs/cohere-transcribe-2.0-nano</a></li>
+<li><a href="https://superpowerdaily.com/posts/cohere-releases-transcribe-2-with-a-smaller-version-for-on-device-speech-recognition">Superpower Daily: Cohere releases Transcribe 2 with a smaller version（12/7）</a></li>
+<li><a href="https://techcommunity.microsoft.com/blog/officeeos/announcing-the-retirement-for-office-online-server/4462402">Microsoft: Announcing the retirement for Office Online Server</a></li>
+<li><a href="https://www.theregister.com/2025/10/22/microsoft_office_online_server/">The Register: Microsoft puts Office Online Server on the chopping block</a></li>
+</ul>
+</section>
