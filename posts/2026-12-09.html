@@ -1,0 +1,95 @@
+<!--meta {"date":"2026-12-09","title":"Windows月例更新、悪用の穴も／PAL CLOSETで960万件漏えい／T:Googleの画像AI新版","summary":"Microsoftの月例更新でWindowsなど1,300件超の穴を修正、悪用の穴も。PAL CLOSETで960万件など漏えい4件。医療のWebORCAに穴。Googleの画像AI新版。","window":"12/8 05:30 〜 12/9 05:30 JST","sns":{"hook":"Windows更新、悪用の穴も","hook_yomi":"ウィンドウズ更新、悪用の穴も","items":[{"voice":"パソコンの更新、今日やらないとダメ？","fix":"Windowsを今日中に更新・再起動","say":"マイクロソフトが月例更新を公開、悪用された穴も修正。パソコンは今日中に更新して再起動を。"},{"voice":"3COINSの通販、私のパスワードも？","fix":"同じパスワードを今すぐ変更","say":"スリーコインズの通販などで960万件が漏えい。同じパスワードを使い回しているなら変更を。"},{"voice":"写真の一部だけ、AIで直せるの？","fix":"画像の一部だけをAIで直す","say":"グーグルが画像エーアイの新版を公開。画像の一部だけを直したり、背景を透明にできます。"}]},"scores":[{"id":"ms-patch-2026-12","P":20,"F":30,"S":35,"U":10,"bonus":15,"total":110},{"id":"pal-fukoku-leak","P":20,"F":24,"S":35,"U":10,"bonus":0,"total":89},{"id":"weborca-onprem-jvn","P":0,"F":16,"S":18,"U":0,"bonus":10,"total":44},{"id":"nano-banana-3","P":15,"F":30,"S":35,"U":5,"bonus":0,"total":85}],"score_max":110,"tag":"Windows","candidates":[{"id":"teraterm-jvn-8vulns","title":"Tera Termに穴8件、5.7.2へ更新","P":0,"F":16,"S":8,"U":0,"bonus":10,"total":34,"why":"足切り"},{"id":"lenovo-tablet-avb-testkey","title":"Lenovo製タブレットの起動検証にテスト用の鍵","P":0,"F":16,"S":8,"U":0,"bonus":0,"total":24,"why":"足切り"}],"yomi":{"Windows":"ウィンドウズ","Microsoft":"マイクロソフト","PAL CLOSET":"パルクローゼット","COINS":"コインズ","WebORCA":"ウェブオルカ","Google":"グーグル","AI":"エーアイ","Nano Banana":"ナノバナナ"}} -->
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>
+
+<article class="topic" data-id="ms-patch-2026-12" data-sev="high" data-tag="重大" data-short="MS月例更新 悪用の穴も">
+<header><span class="sev">ヤバい</span><h3>Windowsなどの月例更新、1,300件超の穴を修正し悪用の穴も。パソコンは今日中に更新を</h3></header>
+<p class="what"><span class="pn">Microsoft</span>が12/8（米国時間）に月例更新を公開し、Windowsなど1,300件を超える穴を直しました。悪用が確認された穴も含まれるため、パソコンは今日中に更新して再起動してください。</p>
+<p class="what">悪用されたのは、クラウドでAPIの窓口を管理する<span class="pn">Azure API Management</span>の穴です。12/8号で伝えた企業向けメール<span class="pn">Exchange</span>の穴は、今回の更新でも直っていません。</p>
+<p class="ex"><b>たとえると</b>家じゅうの鍵を一斉に替える日に、まだ替えの鍵が届かない扉が1つ残っているような状態です。</p>
+<dl class="facts">
+<dt>修正数</dt><dd>1,300件超（集計により1,323〜1,329件）、うちCritical 100件超</dd>
+<dt>悪用あり</dt><dd>CVE-2026-139934（Azure API Management、CVSS 9.8。サービス側は11月に修正済み、預けた鍵の作り直しが必要）、CVE-2026-145693（Exchange、修正版なし・緩和策で対応）</dd>
+<dt>事前に公開</dt><dd>CVE-2026-20961（Entra Connect、CVSS 7.2）、CVE-2026-135312（Windowsのナレーター、CVSS 6.8）</dd>
+<dt>Exchange</dt><dd>12月の更新で別の13件を修正。Windows Serverと.NETの更新もあわせて必要</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: Windowsの更新を入れて再起動する。管理者: 【今日中】Azure API Managementの旧プランを使う場合は、預けたキーやパスワードを作り直す。Exchangeは緩和策が効いているか確かめ、12月の更新も入れる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>Windowsのパソコン・サーバーを使う人と会社すべてが対象です。Azure API Managementの旧プラン（Classic）、社内のExchange、Entra Connectを使う会社は追加の作業があります。</p>
+<ul class="todo"><li>「設定」→「Windows Update」で12月の更新が入り、再起動まで済んでいるか確かめる</li><li>Entra ConnectはWindows Updateでは更新されないため、同期サーバーが最新の版か個別に確かめる</li><li>Exchangeは12月の更新を入れた後、サービスが起動しているかと、緩和策の適用記録を確かめる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="pal-fukoku-leak" data-sev="high" data-tag="漏洩" data-short="漏えいまとめ 4件">
+<header><span class="sev">ヤバい</span><h3>3COINSの通販で会員960万件、パスワードも。富国生命は口座情報。個人情報の漏えい公表まとめ（4件）</h3></header>
+<p class="what">パルグループの通販<span class="pn">PAL CLOSET</span>で会員約960万件の漏えいが分かるなど、4件が公表されました。3COINSなどを扱うサイトで、変換済みのパスワードも漏れました。同じパスワードを使い回している人は変更が必要です。</p>
+<p class="what">調査会社の<span class="pn">MM総研</span>によると、今年の国内の漏えいは11月末までに約6.7億件です。前年の13倍を超えています。</p>
+<ul class="leaks">
+<li><b>PAL CLOSET（3COINSなどの通販、パルグループ）</b><span class="n">会員約960万件</span>氏名・住所・生年月日・変換済みのパスワードなど、注文約408万件も。サイトの穴を悪用 → 該当したら: 同じパスワードを変更</li>
+<li><b>富国生命（生命保険）</b><span class="n">最大約52万人</span>氏名・住所・口座情報など。12/8に学資保険などの預かり金残高も判明。マイページに不正アクセス → 該当したら: 偽の電話・SMSに注意</li>
+<li><b>i-entry（スカラコミュニケーションズのアンケートシステム）</b><span class="n">ジャックス最大4万8,521件</span>ローンの審査書類など。損保ジャパンのアンケートも対象（12/7公表） → 該当したら: 個別の連絡を確認</li>
+<li><b>アステリア（企業向けソフト）</b><span class="n">最大2万635件</span>取引先の企業名・氏名・メールアドレス・電話番号など。社内システムに不正アクセス → 該当したら: なりすましメールに注意</li>
+</ul>
+<p class="ex"><b>たとえると</b>合鍵の型を取られたので、同じ形の鍵を使う家の鍵も全部替えたほうがいい、という日です。</p>
+<p class="act"><b>やること</b>利用者: PAL CLOSETと同じパスワードを使うサービスは変更する。富国生命などを名乗る電話・SMSでは、暗証番号やワンタイムパスワードを教えない。管理者: 【計画】アンケートなどを外部のサービスに任せている場合、預けている個人情報の範囲を見直す。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>PAL CLOSETの会員（退会者を含む）、富国生命の個人契約者、ジャックスの教育・ブライダルローンなどの申込者、アステリア製品の利用企業と販売代理店が対象になり得ます。</p>
+<ul class="todo"><li>パルと富国生命は、対象者に順次連絡するとしている。届いたメールのリンクではなく、公式サイトから内容を確かめる</li><li>富国生命は、会社を装ったメール・SMS・電話でパスワードや暗証番号を聞かれても応じないよう呼びかけている（問い合わせ: お客さまセンター 0120-177-259）</li><li>ジャックスのi-entryは停止中。ローンの書類は、案内された別のフォーム・メール・FAXで出す</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="weborca-onprem-jvn" data-sev="mid" data-tag="日本" data-short="医療のWebORCAに穴">
+<header><span class="sev">注意</span><h3>医療機関のレセプトソフトWebORCAオンプレ版に穴3件。11月25日版以降へ更新を</h3></header>
+<p class="what">医療機関が診療報酬の請求に使う<span class="pn">日医標準レセプトソフト</span>の<span class="pn">WebORCA</span>オンプレ版に、穴が3件見つかりました。国内の脆弱性情報サイトJVNが12/8に公表し、11月25日版より前が対象です。</p>
+<p class="what">ログインできる利用者が、命令を実行したり管理者と同じ権限を得たりできます。深刻度は最大8.8です。</p>
+<p class="ex"><b>たとえると</b>受付の職員証で、院長室の金庫まで開けられてしまうような穴です。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-137167・CVE-2026-141676（CVSS 8.8、命令の実行）、CVE-2026-140859（CVSS 6.5、権限の取得）</dd>
+<dt>対象</dt><dd>WebORCAオンプレ版の11月25日版より前</dd>
+<dt>直った版</dt><dd>11月25日版以降</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（医療機関の対応を待つ）。管理者: 【計画】オンプレ版を11月25日版以降に更新し、使っていない利用者アカウントを止める。</p>
+</article>
+
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>
+
+<article class="topic" data-id="nano-banana-3" data-sev="low" data-tag="最新" data-short="Googleの画像AI新版">
+<header><span class="sev">注目</span><h3>Googleの画像AI新版「Nano Banana 3」公開。画像の一部だけ直せて、背景の透明化も</h3></header>
+<p class="what"><span class="pn">Google</span>が12/8（米国時間）、画像AIの新版<span class="pn">Nano Banana 3</span>を公開しました。対話型AIの<span class="pn">Gemini</span>のアプリやGoogle検索で、18歳以上なら使えます。</p>
+<p class="what">写真の中の物だけを直したり、背景を透明にしてシールのような素材を作れます。作った画像には、AI製と分かる見えない透かしSynthIDが入ります。</p>
+<p class="ex"><b>たとえると</b>写真を切り抜いて貼り直す作業を、言葉だけで頼めるような話です。</p>
+<dl class="facts">
+<dt>使える場所</dt><dd>Geminiアプリ（18歳以上）、Google検索のAIモード、Google Flowなど。有料のAI Pro・UltraはDocs・Slides・Driveでも</dd>
+<dt>API</dt><dd>有料プロジェクトのみ。1K画像1枚 $0.0336（4K $0.113）</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（サービス側の対応を待つ）。管理者: 【計画】社内資料の画像づくりに使う場合、AIで作った画像の扱いのルールを決める。</p>
+</article>
+
+<script type="application/json" id="post-terms">[{"term": "Azure API Management", "aliases": ["APIM"], "full": "Azure API Management", "short": "クラウドでAPIの窓口をまとめる機能", "long": "MicrosoftのクラウドAzureで、外部に公開するAPIの入口をまとめて管理する機能。接続用の鍵やパスワードを預けるため、穴を突かれると預けた鍵を盗まれ、つながる先のシステムまで危なくなる。"}, {"term": "Entra Connect", "aliases": ["Microsoft Entra Connect", "Entra Connect Sync"], "full": "Microsoft Entra Connect", "short": "社内とクラウドのアカウントをつなぐソフト", "long": "社内のActive Directoryのアカウントを、Microsoftのクラウドのアカウントと同期させるソフト。強い権限で動くため、穴を突かれるとクラウドの管理者アカウントを乗っ取られる恐れがある。"}, {"term": "ナレーター", "aliases": ["Narrator"], "full": "Windows Narrator", "short": "Windowsの画面読み上げ機能", "long": "Windowsに入っている、画面の文字を声で読み上げる機能。ロック画面からも使えるため、穴があると、手元でパソコンを触れる人にサインインの制限をすり抜けられる恐れがある。"}, {"term": "緩和策", "aliases": ["回避策", "暫定対策"], "full": "Mitigation", "short": "修正版までの応急処置", "long": "修正版が出るまでの間、設定変更などで穴を突かれにくくする応急の対策。完全には防げないことや、一部の機能が使えなくなる副作用があるため、修正版が出たら必ず更新する。"}, {"term": "使い回し", "aliases": ["パスワードの使い回し"], "full": "", "short": "同じパスワードを複数で使うこと", "long": "同じパスワードを複数のサービスで使うこと。1つのサービスから漏れると、他のサービスにも次々にログインされる「リスト型攻撃」の被害につながるため、サービスごとに変えることが大切。"}, {"term": "漏えい", "aliases": ["流出", "情報漏えい"], "full": "", "short": "情報が外部に漏れること", "long": "個人情報や社内の情報が、不正アクセスや設定ミスなどで外部に漏れること。漏れた情報は詐欺の連絡やなりすましに使われるため、対象になったら不審な連絡やログインに注意する。"}, {"term": "i-entry", "aliases": [], "full": "", "short": "企業向けのアンケート・申込システム", "long": "スカラコミュニケーションズが提供する、アンケートや申込みの受付システム。多くの企業が顧客の回答や書類の受け取りに使うため、1か所の侵入で複数の企業の顧客情報が危なくなる。"}, {"term": "口座情報", "aliases": ["口座振替"], "full": "", "short": "銀行の口座番号などの情報", "long": "金融機関名・支店・口座番号など、お金のやり取りに使う情報。単独では引き出せないが、本物らしい詐欺の連絡に使われやすいため、暗証番号などを聞く電話やSMSには応じない。"}, {"term": "マイページ", "aliases": [], "full": "", "short": "契約者専用のネットの画面", "long": "会員や契約者がログインして、契約内容や手続きを確かめるための専用ページ。個人情報がまとまっているため、照会の仕組みに穴があると、大量の情報を一度に抜き取られる。"}, {"term": "WebORCA", "aliases": ["日医標準レセプトソフト", "ORCA"], "full": "", "short": "日本医師会系の医療事務ソフト", "long": "日本医師会ORCA管理機構が提供する、医療機関向けの診療報酬の請求（レセプト）ソフト。患者の情報を扱うため、穴を突かれると診療情報の漏えいや業務の停止につながる。"}, {"term": "レセプト", "aliases": ["診療報酬明細書"], "full": "", "short": "医療費を請求する明細書", "long": "医療機関が健康保険の運営者に医療費を請求するための明細書。患者の病名や治療の内容を含む大事な情報で、作るソフトが止まると病院の会計業務に影響が出る。"}, {"term": "権限", "aliases": ["管理者権限"], "full": "", "short": "システムでできることの範囲", "long": "利用者がシステムの中でできることの範囲。管理者の権限を奪われると、設定の変更やデータの持ち出しまで何でもできてしまうため、必要最小限にしておくことが大切。"}, {"term": "Nano Banana 3", "aliases": ["Nano Banana"], "full": "", "short": "Googleの画像生成AI", "long": "Googleが提供する、言葉の指示で画像を作ったり直したりするAIの新版。画像の一部だけの修正や背景の透明化ができる。作った画像には、AI製と分かる見えない印が付く。"}, {"term": "SynthID", "aliases": ["透かし", "電子透かし"], "full": "", "short": "AI製と分かる見えない印", "long": "Googleが開発した、AIで作った画像などに人の目には見えない印を埋め込む技術。偽の写真による誤情報を見分けるのに役立ち、専用の確認ツールで印の有無を調べられる。"}, {"term": "AIモード", "aliases": ["AI Mode"], "full": "AI Mode", "short": "Google検索のAI回答画面", "long": "Google検索で、AIが複数の情報をまとめて会話形式で答える機能。調べものが速くなる一方、AIの答えが間違うこともあるため、大事なことは元の情報も確かめる。"}, {"term": "Windows Update", "aliases": [], "full": "", "short": "Windowsの更新を入れる仕組み", "long": "Windowsに修正や新機能を届ける標準の仕組み。更新を入れても再起動するまで直らないことが多いため、更新後は必ず再起動まで済ませることが大切。"}, {"term": "Windows Server", "aliases": [], "full": "", "short": "会社のサーバー向けのWindows", "long": "会社のサーバーで動かすための版のWindows。メールやファイル共有など多くの業務システムの土台になるため、穴を放置すると社内全体に被害が広がる恐れがある。"}, {"term": ".NET", "aliases": [".NET Framework"], "full": ".NET Framework", "short": "Windowsのアプリを動かす土台", "long": "Microsoftが提供する、Windows向けアプリを作って動かすための土台のソフト。多くの業務アプリが使うため、穴が見つかると土台ごと更新する必要がある。"}, {"term": "ワンタイムパスワード", "aliases": ["OTP"], "full": "One-Time Password", "short": "1回だけ使える使い捨ての暗証番号", "long": "ログインや送金のたびに発行される、1回だけ有効な暗証番号。他人に教えると本人になりすまして手続きされるため、電話やSMSで聞かれても絶対に答えない。"}, {"term": "パスワード管理アプリ", "aliases": ["パスワードマネージャー"], "full": "Password manager", "short": "パスワードをまとめて覚えるアプリ", "long": "サービスごとの長く複雑なパスワードを作って保存し、自動で入力してくれるアプリ。使い回しを防げる一方、アプリ自体のパスワードは強くし、2段階認証も付ける。"}, {"term": "診療報酬", "aliases": [], "full": "", "short": "医療行為に対して支払われる料金", "long": "医療機関が行った診察や治療に対して、健康保険から支払われる料金。請求の仕組みが止まると病院の収入や会計に直結するため、関連するシステムの安全がとても重要。"}, {"term": "Google Flow", "aliases": ["Flow"], "full": "", "short": "Googleの動画・画像づくりの道具", "long": "GoogleのAIを使って動画や画像を作るためのサービス。生成AIの新しいモデルが先に入ることが多く、高度な機能は有料プランの利用者向けになっている。"}, {"term": "Google AI Pro", "aliases": ["AI Pro", "AI Ultra", "Google AI Ultra"], "full": "", "short": "GoogleのAIの有料プラン", "long": "Googleの対話型AI Geminiなどを、より多く・高い性能で使える有料プラン。上位にAI Ultraがあり、新機能やDocs・Driveなど他のサービスでのAI機能が先に使える。"}]</script>
+
+<section class="words">
+<h2>今日のキーワード</h2>
+<p><b>パスワードの使い回し：</b>同じパスワードを複数のサービスで使うことです。今日の通販のように、パスワードが変換済みで漏れても、簡単なものは元に戻されることがあります。使い回していると、漏れた1か所から別のサービスにも次々にログインされます。サービスごとに違うパスワードにし、覚えきれなければパスワード管理アプリに任せるのが近道です。</p>
+</section>
+
+<section class="src">
+<h2>出典</h2>
+<ul>
+<li><a href="https://securityboulevard.com/2026/12/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693/">Security Boulevard: Microsoft's December 2026 Patch Tuesday addresses 1323 CVEs（12/8）</a></li>
+<li><a href="https://securityonline.info/december-2026-patch-tuesday/">SecurityOnline: Microsoft December 2026 Patch Tuesday Fixes 1,329 Flaws（12/8）</a></li>
+<li><a href="https://cybersecuritynews.com/microsoft-december-2026-patch-tuesday/">Cyber Security News: Microsoft December 2026 Patch Tuesday（12/8）</a></li>
+<li><a href="https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442">Microsoft: Released: December 2026 Exchange Server Security Updates（12/8）</a></li>
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693">Microsoft: CVE-2026-145693 Security Update Guide</a></li>
+<li><a href="https://www.nikkei.com/nkd/disclosure/tdnr/20261208593063/">パルグループHD: システムへの不正アクセスによる個人情報漏えいに関するお詫びとお知らせ（12/8、適時開示）</a></li>
+<li><a href="https://www.watch.impress.co.jp/docs/news/2162925.html">Impress Watch: 「3COINS」展開のパル、約960万件の個人情報漏えい（12/8）</a></li>
+<li><a href="https://news.web.nhk/newsweb/na/nd-20261208de88680">NHK: 富国生命 学資保険などの預かり金残高の漏えいも明らかに（12/8）</a></li>
+<li><a href="https://news.web.nhk/newsweb/na/nd-20261202de85174">NHK: 富国生命 契約者の情報漏えい 最大52万人分の可能性（12/2）</a></li>
+<li><a href="https://www.jaccs.co.jp/information/emerge/page_01228.html">ジャックス: 委託先への不正アクセスについて（12/7）</a></li>
+<li><a href="https://www.sompo-japan.co.jp/-/media/SJNK/files/news/2026/20261207_1.pdf">損害保険ジャパン: 委託先への不正アクセスについて（12/7）</a></li>
+<li><a href="https://jp.asteria.com/news/2026120846869/">アステリア: 不正アクセスによる個人情報等の漏えいの可能性に関するお詫びとお知らせ（12/8）</a></li>
+<li><a href="https://www.sbbit.jp/article/cont1/189121">ビジネス＋IT: 国内の情報漏えい6.7億件、前年の13倍超に MM総研調査（12/8）</a></li>
+<li><a href="https://jvn.jp/jp/JVN41107759/">JVN: 日医標準レセプトソフトWebORCAオンプレ版における複数の脆弱性（12/8）</a></li>
+<li><a href="https://www.engadget.com/2339490/google-nano-banana-3-can-generate-transparent-images/">Engadget: Google's Nano Banana 3 can generate transparent images（12/8）</a></li>
+<li><a href="https://www.datastudios.org/post/google-nano-banana-3-layer-editing-api-0-034-per-image">Data Studios: Nano Banana 3, plans, availability and API pricing</a></li>
+<li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Google: Nano Banana 3 brings precise creative control to your images</a></li>
+</ul>
+</section>
