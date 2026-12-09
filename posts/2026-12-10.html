@@ -1,0 +1,119 @@
+<!--meta {"date": "2026-12-10", "title": ".NETの穴に悪用、更新を／モンベル439万件など漏えい／T:Metaの小型AI、3割安", "summary": ".NETの穴に悪用、JPCERT/CCはAdobeとあわせ注意喚起。モンベル439万件など漏えい4件。JAL・ANAで搭乗障害。CiscoとF5に悪用。Metaの小型AI新版。", "window": "12/9 05:30 〜 12/10 05:30 JST", "sns": {"hook": ".NETの穴に悪用、即更新", "hook_yomi": "ドットネットの穴に悪用、即更新", "items": [{"voice": "Windowsの更新、まだ入れてないかも…", "fix": "Windowsを更新して再起動", "say": "ウィンドウズのアプリの土台に、悪用された穴。ウィンドウズを更新して再起動を。"}, {"voice": "モンベル会員だけど、私の情報も？", "fix": "同じパスワードを今すぐ変更", "say": "モンベルで延べ439万件が漏えい。同じパスワードを使い回しているなら変更を。"}, {"voice": "AIの料金、もっと安くなる？", "fix": "定型作業を安いAIに任せる", "say": "メタが小型エーアイの新版を公開。料金を約3割下げ、会社の定型作業が得意に。"}]}, "scores": [{"id": "nemesiis-net-kev", "P": 15, "F": 30, "S": 35, "U": 10, "bonus": 20, "total": 110}, {"id": "montbell-jfa-leak", "P": 20, "F": 24, "S": 35, "U": 10, "bonus": 0, "total": 89}, {"id": "jal-ana-amadeus-outage", "P": 20, "F": 24, "S": 35, "U": 10, "bonus": 0, "total": 89}, {"id": "cisco-seg-f5-kev", "P": 10, "F": 30, "S": 35, "U": 0, "bonus": 0, "total": 75}, {"id": "meta-muse-ember-1-1", "P": 10, "F": 8, "S": 35, "U": 0, "bonus": 0, "total": 53}], "score_max": 110, "tag": "脆弱性", "candidates": [{"id": "wp-rocket-exploit", "title": "WordPressの高速化プラグインWP Rocketの穴に悪用の試み", "P": 0, "F": 16, "S": 35, "U": 0, "bonus": 0, "total": 51, "why": "期間外"}, {"id": "powercms-jvn", "title": "国産CMSのPowerCMSにOSコマンド実行の穴", "P": 0, "F": 16, "S": 8, "U": 0, "bonus": 10, "total": 34, "why": "足切り"}], "yomi": {"NET": "ドットネット", "Windows": "ウィンドウズ", "JPCERT": "ジェーピーサート", "CC": "シーシー", "Adobe": "アドビ", "Adobe Acrobat": "アドビアクロバット", "Framework": "フレームワーク", "NET Framework": "ドットネットフレームワーク", "JFA": "ジェーエフエー", "JAL": "ジャル", "ANA": "エーエヌエー", "Cisco Secure Email Gateway": "シスコセキュアイーメールゲートウェイ", "F5 BIG-IP": "エフファイブビッグアイピー", "CISA": "シサ", "KEV": "ケブ", "Meta": "メタ", "Muse Ember": "ミューズエンバー", "AI": "エーアイ", "Ember": "エンバー", "Muse": "ミューズ"}} -->
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>
+
+<article class="topic" data-id="nemesiis-net-kev" data-sev="high" data-tag="重大" data-short=".NETの穴に悪用">
+<header><span class="sev">ヤバい</span><h3>.NETの穴「NemesIIS」が悪用。JPCERT/CCは12月の更新とAdobe Acrobatで注意喚起</h3></header>
+<p class="what">12/9号で伝えた月例更新で直った、Windowsのアプリの土台<span class="pn">.NET Framework</span>の穴に悪用が見つかりました。国内の対応機関<span class="pn">JPCERT/CC</span>は、PDFソフト<span class="pn">Adobe Acrobat</span>の更新とあわせて注意喚起を出しています。パソコンは今日中に更新して再起動してください。</p>
+<p class="what">Webサーバー<span class="pn">IIS</span>で動く<span class="pn">ASP.NET</span>のアプリに細工したURLを送るだけで、ログインなしで乗っ取れる穴です。米政府の悪用確認済みリストKEVに12/9に載りました。</p>
+<p class="ex"><b>たとえると</b>配られた新しい鍵に替えていない家だけを狙って、泥棒が回り始めたような状態です。</p>
+<dl class="facts">
+<dt>悪用あり</dt><dd>CVE-2026-142748（ASP.NET on .NET Framework 3.5・4.6.2〜4.8.1、CVSS 9.8）。12/8（米国時間）の.NET Frameworkの更新で修正。Windows 10/11、Windows Server 2016〜2025が対象</dd>
+<dt>Adobe</dt><dd>APSB26-204（Acrobat・Readerの穴36件、最大CVSS 8.6、悪用は未確認）。直った版はContinuous 26.003.22210、Classic 2024 24.001.30529</dd>
+<dt>注意喚起</dt><dd>JPCERT/CC（12/9、Microsoftの12月更新とAdobe Acrobat・Reader）</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: Windowsの更新を入れて再起動し、Acrobat Readerも最新にする。管理者: 【今日中】IISでASP.NETを動かすサーバー（ExchangeやSharePointを含む）に12月の.NET Frameworkの更新を入れて再起動し、不審なファイルが置かれていないか確かめる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>Windowsのパソコンを使う人と、IISでWebアプリを公開している会社が対象です。AcrobatやReaderでPDFを開く人も対象です。</p>
+<ul class="todo"><li>IISとASP.NETが入っているサーバーを洗い出し、更新の履歴で12月の.NET Frameworkの更新が入っているか確かめる</li><li>Webサーバーのフォルダーに、最近作られた見覚えのないファイルがないか確かめる</li><li>Acrobat Readerは「ヘルプ」→「Acrobat Readerについて」で、26.003.22210以降か確かめる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="montbell-jfa-leak" data-sev="high" data-tag="漏洩" data-short="漏えいまとめ 4件">
+<header><span class="sev">ヤバい</span><h3>モンベルで延べ439万件、パスワードも。サッカー協会は約250万件。個人情報の漏えい公表まとめ（4件）</h3></header>
+<p class="what">アウトドア用品の<span class="pn">モンベル</span>で延べ約439万件、<span class="pn">日本サッカー協会</span>（JFA）で約250万件など、漏えいの公表が4件ありました。モンベルでは暗号化したパスワードも漏れ、会員のアドレスに偽のメールが届いたという問い合わせも出ています。</p>
+<ul class="leaks">
+<li>【続報】<b>i-entry（スカラコミュニケーションズのアンケートシステム）</b><span class="n">カーブス最大32万8,453件</span>広告から問い合わせた人の氏名・電話番号など。会員・決済情報は対象外 → 該当したら: 不審な電話に注意</li>
+<li><b>モンベル（アウトドア用品、12/8公表）</b><span class="n">延べ約439万件</span>氏名・住所・暗号化したパスワード・カード番号の一部など。サイトに不正アクセス → 該当したら: 同じパスワードを変更</li>
+<li><b>JFA Passport（日本サッカー協会の公式アプリ、JFA ID）</b><span class="n">約250万件のおそれ</span>氏名・生年月日・資格情報・顔写真など。盗まれた認証情報で閲覧 → 該当したら: 不審なメール・SMSに注意</li>
+<li><b>国民民主党（政党）</b><span class="n">879人（ほか45人のおそれ）</span>党員・サポーターの氏名・電話番号など。受付フォームの不備を突かれた → 該当したら: なりすましの連絡に注意</li>
+</ul>
+<p class="ex"><b>たとえると</b>名簿が漏れたあとに、その名簿を見た詐欺師から「お届け物です」と連絡が来るような流れです。</p>
+<p class="act"><b>やること</b>利用者: モンベルと同じパスワードを使うサービスは変更する。iCloudの容量不足などを装うメールのリンクは開かない。管理者: 【計画】会員IDと連携する外部アプリの認証情報の管理と、受付フォームの入力チェックを見直す。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>モンベルの会員（2015年10月以降）や同社サイトでふるさと納税を申し込んだ人、JFA IDを持つ選手・指導者・審判・ファン、カーブスの広告から問い合わせた人、国民民主党の党員・サポーターが対象になり得ます。</p>
+<ul class="todo"><li>モンベルの連絡はsecurity-support@montbell.comから届き、URLは書かれていない。リンク付きの「モンベル」名義のメールは開かない</li><li>モンベルはメール・電話・SMSでカード番号やパスワードを聞かないとしている。聞かれても答えない</li><li>JFA IDの情報はアプリを使っていない会員も対象。JFAをかたる連絡のリンクは開かず、公式サイトで確かめる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="jal-ana-amadeus-outage" data-sev="high" data-tag="重大" data-short="JAL・ANA 搭乗障害">
+<header><span class="sev">ヤバい</span><h3>JAL・ANAで空港の搭乗システム障害、国内線116便が欠航。原因は委託先の設定変更か</h3></header>
+<p class="what"><span class="pn">日本航空</span>（JAL）と<span class="pn">全日空</span>（ANA）で12/9昼、空港の搭乗システム障害が起き、JALの国内線116便が欠航しました。夕方までに復旧し、12/10からは通常の運航に戻る見通しです。</p>
+<p class="what">両社が予約や搭乗手続きを任せるスペインの航空IT企業<span class="pn">Amadeus</span>で、設定変更に問題があったと報じられています。Amadeusはサイバー攻撃ではないと説明しています。</p>
+<p class="ex"><b>たとえると</b>全国の改札機が1つの会社のシステムにつながっていて、そこの設定ミスで一斉に止まったような話です。</p>
+<dl class="facts">
+<dt>時間</dt><dd>12/9 12:30ごろ発生。JALは16:15ごろ復旧、ANAは18:15に復旧を公表</dd>
+<dt>影響</dt><dd>JAL国内線116便、ANA国内線2便が欠航（ITmedia）</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 欠航や遅れた便は、各社のサイトで変更・払い戻しの案内を確かめる。管理者: 【計画】外部の基幹システムが止まったときの、手作業の手順と連絡体制を見直す。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>12/9にJAL・ANAの国内線を予約していた人が主な対象です。両社は対象の航空券の変更・払い戻しを受け付けています。</p>
+<ul class="todo"><li>各社サイトの「運航状況」で、自分の便が欠航・遅延の対象か確かめる</li><li>対象なら、各社サイトの「予約の変更・払い戻し」の案内から手続きする</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="cisco-seg-f5-kev" data-sev="high" data-tag="重大" data-short="企業の門番機器に悪用">
+<header><span class="sev">ヤバい</span><h3>企業のメール検査装置と社外接続の装置に悪用の穴。CiscoとF5、米政府は12/12までの対応を指示</h3></header>
+<p class="what">企業のメールを検査する<span class="pn">Cisco Secure Email Gateway</span>と、社外から社内につなぐ<span class="pn">F5 BIG-IP</span>の穴が攻撃に使われています。米政府機関<span class="pn">CISA</span>が12/9に悪用確認済みリストKEVに載せ、政府機関に12/12までの対応と侵入調査を求めました。</p>
+<p class="what">Ciscoの穴は、細工したメールを送るだけで装置を最上位の権限で操れます。F5の穴は、仮想デスクトップの設定VDIを使う場合に、ログインなしで命令を実行されます。</p>
+<p class="ex"><b>たとえると</b>会社の郵便受けと通用口という、外とつながる2つの扉の鍵が同時に壊れているような話です。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-131530（Cisco、迷惑メール対策機能のコード注入）、CVE-2026-145717（F5 BIG-IP APM、VDI設定時、CVSS 9.8）</dd>
+<dt>F5の直った版</dt><dd>21.1.0.4.0.48.3-EHF、17.5.1.11.0.177.12-EHF、17.1.3.7.0.57.4-EHF</dd>
+<dt>同時に追加</dt><dd>CVE-2026-144435（F5 AI Guardrails、期限12/23）、CVE-2026-142748（.NET、1本目の記事）</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（会社側の対応を待つ）。管理者: 【今日中】両製品を使っていれば修正版に更新し、ログで侵入の跡がないか確かめる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>Cisco Secure Email Gateway（物理・仮想）を使う会社と、BIG-IPのAPMでVDIの設定を使う会社が対象です。</p>
+<ul class="todo"><li>BIG-IPの管理画面で、APMが有効か、VDIのプロファイルがあるかを確かめる</li><li>Ciscoのアドバイザリで、自社のAsyncOSの版が修正済みかを確かめる</li><li>更新の前に両装置のログを保存し、不審な通信や設定の変更がないか調べる</li></ul>
+</section>
+</article>
+
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>
+
+<article class="topic" data-id="meta-muse-ember-1-1" data-sev="low" data-tag="注目" data-short="Metaの小型AI 3割安">
+<header><span class="sev">注目</span><h3>Metaの小型AI「Muse Ember 1.1」公開。料金を約3割安くし、契約書の確認やプログラムづくりが得意に</h3></header>
+<p class="what"><span class="pn">Meta</span>が12/8（米国時間）、小型AIの新版<span class="pn">Muse Ember 1.1</span>を公開し、料金を約3割安くしました。契約書の確認やプログラムづくりなど、会社の定型作業が前より得意になったとしています。</p>
+<p class="what">長い資料を読ませるときの費用も下がりました。開発者向けのAPIのほか、<span class="pn">Google Cloud</span>などのクラウドでも使えます。</p>
+<p class="ex"><b>たとえると</b>計画を立てる上司役の大きなAIの下で、細かい作業を安く素早くこなす新人のような役回りです。</p>
+<dl class="facts">
+<dt>料金</dt><dd>入力100万トークンあたり$0.07、出力$0.35（1.0は$0.10・$0.50）</dd>
+<dt>使える場所</dt><dd>Meta Model API、Muse Code、Google Cloud・Cloudflare・Oracleなど。モデルの中身（重み）は非公開</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（サービス側の対応を待つ）。管理者: 【計画】AIの利用料がかさむ定型作業は、小型モデルに置き換えた場合の費用を見積もる。</p>
+</article>
+
+<script type="application/json" id="post-terms">[{"term": "NemesIIS", "aliases": [], "full": "", "short": ".NETの乗っ取りの穴の通称", "long": "2026年12月に見つかった、ASP.NETのWebアプリを細工したURLだけで乗っ取れる穴の通称。ExchangeやSharePointの土台にもなるため、更新が遅れたサーバーが狙われる。"}, {"term": ".NET Framework", "aliases": [".NET"], "full": ".NET Framework", "short": "Windowsのアプリを動かす土台", "long": "Microsoftが提供する、Windows向けアプリを作って動かすための土台のソフト。多くの業務アプリが使うため、穴が見つかると土台ごと更新する必要がある。"}, {"term": "ASP.NET", "aliases": [], "full": "ASP.NET", "short": "Windows向けWebアプリの仕組み", "long": "Microsoftの.NETでWebサイトや業務Webアプリを作るための仕組み。社内外に公開されることが多く、穴があるとインターネット越しにサーバーを乗っ取られる恐れがある。"}, {"term": "IIS", "aliases": ["Internet Information Services"], "full": "Internet Information Services", "short": "Windows標準のWebサーバー", "long": "Windows Serverに入っている、Webサイトを公開するためのソフト。ASP.NETのアプリやExchangeの画面を動かすため、ここが乗っ取られると社内のデータまで危なくなる。"}, {"term": "Adobe Acrobat", "aliases": ["Acrobat", "Acrobat Reader", "Adobe Reader"], "full": "", "short": "PDFを見る・作るソフト", "long": "Adobeが提供するPDFの閲覧・作成ソフト。仕事で広く使われるため、細工したPDFを開かせる攻撃の入口になりやすく、更新を最新に保つことが大切。"}, {"term": "JFA ID", "aliases": ["JFA Passport"], "full": "", "short": "日本サッカー協会の共通会員ID", "long": "日本サッカー協会のアプリや選手・審判の登録などで共通に使う会員ID。多くのサービスとつながるため、1つのアプリの認証情報を盗まれると、使っていない会員の情報まで見られる恐れがある。"}, {"term": "i-entry", "aliases": [], "full": "", "short": "企業向けのアンケート・申込システム", "long": "スカラコミュニケーションズが提供する、アンケートや申込みの受付システム。多くの企業が顧客の回答の受け取りに使うため、1か所の侵入で複数の企業の顧客情報が危なくなる。"}, {"term": "受付フォーム", "aliases": ["フォーム"], "full": "", "short": "Webで申込みや問い合わせを受ける画面", "long": "Webサイトで名前や連絡先を入力して送る画面。入力の確かめ方に不備があると、他人の登録内容を読み出されるなど、個人情報の漏えいの入口になる。"}, {"term": "Amadeus", "aliases": ["アマデウス"], "full": "", "short": "航空会社向けの予約・搭乗システム会社", "long": "スペインに本社を置く航空IT企業で、世界の多くの航空会社に予約や搭乗手続きのシステムを提供する。1社の不具合で複数の航空会社が同時に止まることがある。"}, {"term": "基幹システム", "aliases": [], "full": "", "short": "業務の中心を支えるシステム", "long": "予約・会計・生産など、会社の主な業務を動かす中心のシステム。止まると業務全体が止まるため、外部に任せる場合も止まったときの代わりの手順を決めておく。"}, {"term": "Cisco Secure Email Gateway", "aliases": ["Secure Email Gateway", "AsyncOS"], "full": "", "short": "企業メールを検査する装置", "long": "Ciscoの、企業に届くメールから迷惑メールやウイルスを取り除く装置。すべてのメールを通すため、乗っ取られると社内のメールを盗み見られたり、攻撃の足場にされたりする。"}, {"term": "BIG-IP", "aliases": ["F5 BIG-IP", "BIG-IP APM", "APM"], "full": "", "short": "F5の通信振り分け・接続装置", "long": "F5が提供する、Webサービスへの通信を振り分けたり、社外から社内への接続を管理したりする装置。社外に面しているため、穴があると最初の侵入口として狙われやすい。"}, {"term": "VDI", "aliases": ["仮想デスクトップ"], "full": "Virtual Desktop Infrastructure", "short": "サーバー上で動くパソコン画面", "long": "パソコンの画面をサーバーの上で動かし、手元の端末から遠隔で使う仕組み。在宅勤務などで使われ、つなぐための装置に穴があると社内への入口になる。"}, {"term": "侵入調査", "aliases": ["フォレンジック調査"], "full": "", "short": "侵入の跡を調べる作業", "long": "装置やサーバーのログやファイルを調べ、攻撃者が入り込んだ跡がないか確かめる作業。修正版を入れても、先に入られていれば裏口が残るため、更新とあわせて行う。"}, {"term": "コード注入", "aliases": ["コードインジェクション"], "full": "Code injection", "short": "命令を紛れ込ませる攻撃", "long": "入力の中に命令文を紛れ込ませ、システムに実行させる攻撃の手口。入力の扱いに不備があると、ログインなしでサーバーを操られるため、とても危険。"}, {"term": "Muse Ember", "aliases": ["Muse Ember 1.1"], "full": "", "short": "Metaの小型AIモデル", "long": "Metaが提供する、安く速く動く小型のAIモデル。大きなAIが立てた計画に沿って、資料の読み取りやプログラムの修正などの定型作業を大量にこなす役に向く。"}, {"term": "小型モデル", "aliases": ["小型AI"], "full": "", "short": "安く速く動く小さめのAI", "long": "性能を絞る代わりに、料金と処理時間を抑えたAIモデル。大量の定型作業に向き、使い分けるとAIの利用料を大きく下げられる。"}, {"term": "Google Cloud", "aliases": ["GCP"], "full": "Google Cloud Platform", "short": "Googleのクラウドサービス", "long": "Googleが企業向けに提供する、サーバーやAIなどをネット経由で借りられるサービス。他社のAIモデルも選んで使えるため、会社のシステムに組み込みやすい。"}, {"term": "定型作業", "aliases": [], "full": "", "short": "決まった手順のくり返し作業", "long": "書類の確認やデータの書き写しなど、毎回同じ手順でくり返す作業。AIに任せやすい一方、間違いが積み重なると気づきにくいため、結果の確認の仕組みも用意する。"}]</script>
+
+<section class="words">
+<h2>今日のキーワード</h2>
+<p><b>悪用確認済みリスト（KEV）：</b>米政府機関CISAが、実際の攻撃に使われたと確かめた穴だけを集めた一覧です。載ると、米国の政府機関は数日から数週間の期限で対応を求められます。今日は.NET、Cisco、F5の穴が同じ日に載りました。一般の会社も「これに載ったら最優先で直す」という目安に使えます。</p>
+</section>
+
+<section class="src">
+<h2>出典</h2>
+<ul>
+<li><a href="https://www.jpcert.or.jp/at/2026/at260037.html">JPCERT/CC: 2026年12月マイクロソフトセキュリティ更新プログラムに関する注意喚起（12/9）</a></li>
+<li><a href="https://www.jpcert.or.jp/at/2026/at260038.html">JPCERT/CC: Adobe AcrobatおよびReaderの脆弱性（APSB26-204）に関する注意喚起（12/9）</a></li>
+<li><a href="https://www.rapid7.com/blog/post/etr-nemesiis-cve-2026-142748-critical-unauthenticated-remote-code-execution-in-microsoft-net-framework/">Rapid7: NemesIIS (CVE-2026-142748)（12/9）</a></li>
+<li><a href="https://censys.com/advisory/cve-2026-142748/">Censys: Microsoft ASP.NET on .NET Framework RCE [CVE-2026-142748]（12/8）</a></li>
+<li><a href="https://www.sophos.com/en-us/vulnerability-advisories/tpc_01m9brsw3k29n39kpyf5pdz1vg">Sophos: Microsoft .NET Framework vulnerability (CVE-2026-142748) dubbed 'NemesIIS'（12/9更新）</a></li>
+<li><a href="https://www.adobe.com/trust/security/products/acrobat/apsb26-204.html">Adobe: Security update available for Adobe Acrobat and Reader | APSB26-204（12/8）</a></li>
+<li><a href="https://www.thezdi.com/blog/2026/12/8/the-december-2026-security-update-review">Zero Day Initiative: The December 2026 Security Update Review（12/8）</a></li>
+<li><a href="https://www.jfa.jp/news/00037132/">日本サッカー協会: 【第4報】JFA Passportへの不正アクセスを試みる攻撃に伴う個人情報漏えいのおそれについて（12/9）</a></li>
+<li><a href="https://news.web.nhk/newsweb/na/nd-20261209de89296">NHK: サッカー協会 不正アクセスで250万件個人情報漏えいのおそれ（12/9）</a></li>
+<li><a href="https://news.yahoo.co.jp/articles/522416916029c068897bba2a321d9822059254b5">ITmedia NEWS: モンベルの顧客情報のべ439万件漏えい（12/9）</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/montbell-cyberattack-data-breach-4390000-20261208/">セキュリティ対策Lab: モンベルへのサイバー攻撃、延べ約439万件（12/9）</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/curves-scala-i-entry-data-breach-328453-20261209/">セキュリティ対策Lab: カーブス、最大32万8,453件 委託先i-entryへのサイバー攻撃（12/9）</a></li>
+<li><a href="https://news.yahoo.co.jp/articles/397cf7d99166d16aec02278c2b287aba4fe09973">ビジネス＋IT: 国民民主党、党員・サポーター924人分の個人情報が漏えい（12/9）</a></li>
+<li><a href="https://news.web.nhk/newsweb/na/nd-20261209de89032">NHK: 国民民主党 不正アクセス受け最大900人余の個人情報漏えいか（12/9）</a></li>
+<li><a href="https://www.itmedia.co.jp/business/articles/2612/09/news078.html">ITmedia ビジネスオンライン: JALとANAのシステム障害が復旧 原因は委託先ITインフラの「設定変更」（12/9）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/09/2000003876/">ITmedia NEWS: 全国の空港で手荷物・搭乗ゲートに障害【復旧】（12/9）</a></li>
+<li><a href="https://news.web.nhk/newsweb/na/nd-20261209de89183">NHK: JAL・ANAシステム障害復旧 欠航など影響は続く（12/9）</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA: Known Exploited Vulnerabilities Catalog（12/9追加分）</a></li>
+<li><a href="https://pasqualepillitteri.it/en/news/41246/cisco-secure-email-gateway-flaw-cve-2026-131530-exploited">Pasquale Pillitteri: Cisco Secure Email Gateway CVE-2026-131530 Exploited（12/9）</a></li>
+<li><a href="https://securityonline.info/f5-december-2026-patches-cve-2026-145717/">SecurityOnline: F5 Dec 2026 Update Fixes 13 Flaws, BIG-IP RCE CVE-2026-145717（12/9）</a></li>
+<li><a href="https://www.defconlevel.com/alert/2026-12-09-cisco-security-advisory-av26-1250">Canadian Centre for Cyber Security: Cisco security advisory AV26-1250（12/9）</a></li>
+<li><a href="https://www.bloomberg.com/news/articles/2026-12-08/meta-says-model-muse-ember-is-now-better-at-business-tasks">Bloomberg: Meta Says Model Muse Ember Is Now Better at Business Tasks（12/8）</a></li>
+<li><a href="https://dataconomy.com/2026/12/09/meta-launches-cheaper-muse-ember-11-with-improved-business/">Dataconomy: Meta launches cheaper Muse Ember 1.1（12/9）</a></li>
+</ul>
+</section>
