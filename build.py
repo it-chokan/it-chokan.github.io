@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Build the static site into _site/. (v20)
+"""Build the static site into _site/. (v21)
+v21: IT朝刊くん育成 (weekly reader poll). Poll box under 完読 on every issue + /kun/ page (current look, poll,
+     history). Data and images: static/kun/ (state.json etc., written by the VPS task it-chokan-kun). Votes =
+     GoatCounter events "kun-vote-<poll id>-<a|b|c>" (1 per browser, localStorage). Footer link "IT朝刊くん".
 v20: comparison pages show official sources ("sources": [[label, https-url]]) / links to comparison pages are URL-encoded.
 v19: weekly digest pages /weekly/<monday>.html + /weekly/ (articles of the week by category with 1-line summaries,
      terms of the week; CollectionPage + ItemList JSON-LD) / comparison pages /glossary/vs/<a>-vs-<b>.html from
@@ -304,7 +307,7 @@ def head(title, desc, url, rel, og_type="article", extra="", robots=""):
 """
 
 def foot(rel):
-    return f"""<footer>記事は公開時点の情報です。対応する前に、出典の公式発表を確認してください。黄色いマーカーの用語はタップで解説が出ます。<br><a href="{rel}archive/">バックナンバー</a> ・ <a href="{rel}glossary/">用語集</a> ・ <a href="{rel}weekly/">週まとめ</a> ・ <a href="{rel}about.html">このサイトについて</a></footer>
+    return f"""<footer>記事は公開時点の情報です。対応する前に、出典の公式発表を確認してください。黄色いマーカーの用語はタップで解説が出ます。<br><a href="{rel}archive/">バックナンバー</a> ・ <a href="{rel}glossary/">用語集</a> ・ <a href="{rel}weekly/">週まとめ</a> ・ <a href="{rel}kun/">IT朝刊くん</a> ・ <a href="{rel}about.html">このサイトについて</a></footer>
 </div></body></html>"""
 
 SHEET = """<div class="sheet" id="sheet" hidden role="dialog" aria-live="polite"><div class="in">
@@ -412,6 +415,7 @@ def kandoku_html(p, rel, is_current):
 <p class="kd-rank" id="kdrank">最新号を完読すると、スタンプが押されます。</p>
 {note}<p class="kd-note">記録はこの端末のブラウザだけに保存されます。プライベートブラウズでは、閉じると消えます。</p>
 </div>
+<div class="kun" id="kunpoll" hidden></div>
 <p class="kd-follow-h">明日の朝刊も受け取る</p>
 <div class="kd-follow">{btns}</div>
 <p class="kd-bm">ブックマークは <a href="{BASE}">トップページ</a> へ。毎朝7時に最新号へ切り替わります。</p>
@@ -478,6 +482,7 @@ def render_issue(p, rel, url, gl_json, is_top=False, extra_head="", latest=None,
     tail = (f'</div>{SHEET}{RBAR}<script type="application/json" id="glossary-data">{gl_json}</script>'
             + issue_data(p, rel, is_current, mins, issue_dates) +
             f'<script src="{asset(rel, "glossary.js")}"></script><script src="{asset(rel, "nav.js")}"></script><script src="{asset(rel, "stamp.js")}"></script>'
+            f'<script src="{asset(rel, "kun.js")}" data-rel="{rel}"></script>'
             '<a href="#" class="totop" id="totop" hidden aria-label="上へ戻る">▲</a></body>')
     page += foot(rel).replace("</div></body>", tail)
     return page
@@ -1272,6 +1277,62 @@ def manifest():
                        "display": "standalone", "background_color": "#eaf7ff", "theme_color": "#FDD446",
                        "lang": "ja", "icons": icons}, ensure_ascii=False)
 
+# ---------------- v21: IT朝刊くん育成 ----------------
+KUN_JS = r"""(()=>{const cs=document.currentScript,R=(cs&&cs.dataset.rel)||'';
+const box=document.getElementById('kunpoll'),page=document.getElementById('kunpage');if(!box&&!page)return;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch(R+'static/kun/state.json?h='+new Date().toISOString().slice(0,13)).then(r=>r.ok?r.json():null).then(st=>{
+ if(!st||!st.poll)return;const p=st.poll,KEY='itc_kun_'+p.id,img=n=>R+'static/kun/'+n+'?v='+encodeURIComponent(p.id);
+ let voted=null;try{voted=localStorage.getItem(KEY)}catch(e){}
+ const end=new Date(p.end),ed=(end.getMonth()+1)+'/'+end.getDate(),closed=Date.now()>end.getTime();
+ const more='<p class="kun-l"><a href="'+R+'kun/">いまのIT朝刊くんと成長記録 →</a></p>';let pb=null;
+ const poll=()=>'<p class="kun-h">IT朝刊くん 育成計画 第'+esc(p.round)+'回「'+esc(p.theme)+'」</p><p class="kun-q">'+esc(p.q)+'</p><div class="kun-opts">'
+  +p.options.map(o=>'<button type="button" class="kun-o'+(voted===o.key?' on':'')+'" data-k="'+esc(o.key)+'"'+(voted||closed?' disabled':'')+'><img src="'+img('poll_'+o.key+'.png')+'" alt="'+esc(o.label)+'のIT朝刊くん" width="110" height="130" loading="lazy"><span><b>'+esc(o.key.toUpperCase())+'</b> '+esc(o.label)+'</span></button>').join('')
+  +'</div><p class="kun-m">'+(voted?'投票ありがとう！ 結果は '+ed+'(月) の朝に発表よむ':closed?'集計中よむ。結果は今朝のうちに発表します':'タップで投票（1人1回）。しめきり '+ed+'(月) 朝6時')+'</p>';
+ const bind=el=>el.addEventListener('click',e=>{const b=e.target.closest('.kun-o');if(!b||voted||closed)return;voted=b.dataset.k;
+  try{localStorage.setItem(KEY,voted)}catch(e){}
+  try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'kun-vote-'+p.id+'-'+voted,title:'IT朝刊くん投票',event:true})}catch(e){}
+  if(box)box.innerHTML=poll()+more;if(pb)pb.innerHTML=poll()});
+ if(box){box.innerHTML=poll()+more;box.hidden=false;bind(box)}
+ if(page){const h=(st.history||[]).slice().reverse();
+  page.innerHTML='<div class="kun-now"><img src="'+img('current.png')+'" alt="いまのIT朝刊くん" width="220" height="260"><p>いまのIT朝刊くん（成長 '+(st.history||[]).length+' 回）</p></div><section class="kun" id="kunpb"></section><h2>成長記録</h2>'
+   +(h.length?'<ul class="kun-hist">'+h.map(x=>'<li><img src="'+img(x.img)+'" alt="第'+esc(x.round)+'回のあとのIT朝刊くん" width="88" height="104" loading="lazy"><div><b>第'+esc(x.round)+'回「'+esc(x.theme)+'」→ '+esc(x.label)+'</b><br>'
+     +(x.options||[]).map(o=>esc(o.label)+' '+(((x.votes||{})[o.key]||{}).total||0)+'票').join('／')
+     +(x.how==='votes'?'':'<br>（'+(x.how==='tie'?'同点だった':'投票がなかった')+'ので、くん本人が選んだよむ）')+'</div></li>').join('')+'</ul>':'<p>まだ記録はありません。第1回の投票を受付中です。</p>');
+  pb=document.getElementById('kunpb');pb.innerHTML=poll();bind(pb)}
+}).catch(()=>{})})();
+"""
+
+KUN_CSS = """
+/* v21 IT朝刊くん育成 */
+.kun{margin:18px 0;padding:14px;border:3px solid #111;border-radius:14px;background:#fff8d6;color:#111;text-align:left}
+.kun-h{font-weight:800;margin:0 0 4px}.kun-q{margin:0 0 10px}
+.kun-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kun-o{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:2px solid #111;border-radius:12px;background:#fff;color:#111;font:inherit;font-size:14px;line-height:1.3;cursor:pointer}
+.kun-o img{width:100%;max-width:110px;height:auto}
+.kun-o b{display:inline-block;background:#dc2832;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:13px}
+.kun-o.on{background:#FDD446;outline:3px solid #dc2832}.kun-o:disabled{cursor:default}.kun-o:disabled:not(.on){opacity:.75}
+.kun-m,.kun-l{font-size:13px;margin:8px 0 0}
+.kun-now{text-align:center}.kun-now img{width:220px;max-width:60%;height:auto}
+.kun-hist{list-style:none;padding:0}.kun-hist li{display:flex;gap:10px;align-items:center;border-bottom:1px solid #ddd;padding:8px 0}
+.kun-hist img{width:88px;height:auto;flex:none}
+"""
+
+
+def build_kun():
+    kdir = OUT / "kun"
+    kdir.mkdir()
+    url = f"{BASE}kun/"
+    page = head(f"IT朝刊くん 成長記録｜{cfg['site_title']}",
+                "読者の投票で毎週すこしずつ変わる、IT朝刊の公式キャラクター「IT朝刊くん」の今の姿と成長記録です。", url, "../", "website")
+    page += ('<div class="kunpage"><h1>IT朝刊くん 成長記録</h1>'
+             '<p>毎週の投票で、IT朝刊くんの見た目が少しずつ変わっていきます。投票は各号の「完読！」の下か、公式SNSの投票ポストへのリプライ（A・B・C）で。しめきりは毎週月曜の朝6時です。</p>'
+             '<div id="kunpage"><p>読み込み中…</p></div></div>\n'
+             f'<script src="{asset("../", "kun.js")}" data-rel="../"></script>\n' + foot("../"))
+    (kdir / "index.html").write_text(page, encoding="utf-8")
+    return [(url, "")]
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -1281,8 +1342,9 @@ def build():
     if SHOW_COUNTER:
         (OUT / "static" / "counter.js").write_text(COUNTER_JS % GC, encoding="utf-8")
     (OUT / "static" / "stamp.js").write_text(STAMP_JS, encoding="utf-8")
+    (OUT / "static" / "kun.js").write_text(KUN_JS, encoding="utf-8")   # v21
     with open(OUT / "static" / "style.css", "a", encoding="utf-8") as f:   # v18
-        f.write(GL_CSS + VS_CSS)
+        f.write(GL_CSS + VS_CSS + KUN_CSS)
     make_icons()
     (OUT / "manifest.webmanifest").write_text(manifest(), encoding="utf-8")
     for f in (OUT / "static").iterdir():
@@ -1384,6 +1446,7 @@ def build():
     gl_urls = build_glossary(posts)
     vs_urls = build_comparisons()   # v19
     wk_urls = build_weekly(posts)   # v19
+    wk_urls += build_kun()   # v21
 
     # sitemap + robots
     ld = latest["date"] if latest else ""
