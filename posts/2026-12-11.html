@@ -1,0 +1,125 @@
+<!--meta {"date": "2026-12-11", "title": ".NETの穴、悪用が急拡大／学研262万件など漏えい／T:GeminiのAI社員、企業へ", "summary": ".NETの穴の悪用が急拡大し、JPCERT/CCが注意喚起。学研262万件など漏えい5件。FortiManagerに悪用、国税庁サイト停止。GeminiのAI社員が企業へ。", "window": "12/10 05:30 〜 12/11 05:30 JST", "sns": {"hook": ".NETの穴、悪用が急拡大", "hook_yomi": "ドットネットの穴、悪用が急拡大", "items": [{"voice": "会社のWebサーバー、もう狙われてる…？", "fix": "Windowsを更新して再起動", "say": "ドットネットの穴を突く攻撃が急拡大。ウィンドウズを更新して、必ず再起動を。"}, {"voice": "学研のサイト、子どもの名前で登録したかも…", "fix": "学研を名乗る連絡のリンクは押さない", "say": "学研で最大262万件の個人情報が漏えい。学研を名乗るメールのリンクは押さないで。"}, {"voice": "AIが同僚になって、仕事を任せられる？", "fix": "定例の調整役をAIに任せる", "say": "グーグルが企業向けのエーアイを世界で提供。メールを持つエーアイ社員も試験提供。"}]}, "scores": [{"id": "nemesiis-jpcert-alert", "P": 20, "F": 16, "S": 35, "U": 10, "bonus": 30, "total": 111}, {"id": "gakken-afb-leak", "P": 20, "F": 24, "S": 35, "U": 10, "bonus": 0, "total": 89}, {"id": "fortimanager-panos-kev", "P": 15, "F": 16, "S": 35, "U": 0, "bonus": 15, "total": 81}, {"id": "nta-etax-site-stop", "P": 20, "F": 16, "S": 18, "U": 10, "bonus": 0, "total": 64}, {"id": "cygames-techorus-leak", "P": 20, "F": 16, "S": 18, "U": 5, "bonus": 0, "total": 59}, {"id": "google-gemini-agent-minis", "P": 25, "F": 8, "S": 35, "U": 5, "bonus": 0, "total": 73}], "score_max": 111, "tag": "脆弱性", "candidates": [{"id": "openai-violence-interventions", "title": "ChatGPTに暴力の相談を止める3段階の介入", "P": 20, "F": 8, "S": 35, "U": 0, "bonus": 0, "total": 63, "why": "枠"}, {"id": "movabletype-alert-update", "title": "Movable Typeの注意喚起をJPCERT/CCが更新", "P": 0, "F": 16, "S": 35, "U": 0, "bonus": 0, "total": 51, "why": "既出"}, {"id": "apache-httpd-2472", "title": "Apache HTTP Server 2.4.72で複数の穴を修正", "P": 0, "F": 16, "S": 8, "U": 0, "bonus": 10, "total": 34, "why": "足切り"}, {"id": "keyence-kv-studio-jvn", "title": "キーエンスの制御用ソフトに複数の穴", "P": 0, "F": 16, "S": 8, "U": 0, "bonus": 10, "total": 34, "why": "足切り"}], "yomi": {".NET": "ドットネット", "NET": "ドットネット", "JPCERT": "ジェーピーサート", "CC": "シーシー", "Check Point": "チェックポイント", "Gemini": "ジェミニ", "AI": "エーアイ", "Google": "グーグル", "afb": "エーエフビー", "NET Framework": "ドットネットフレームワーク", "Fortinet": "フォーティネット", "FortiManager": "フォーティマネージャー", "CISA": "シサ", "KEV": "ケブ", "Palo Alto Networks": "パロアルトネットワークス", "Palo Alto": "パロアルト", "e-Tax": "イータックス", "Cygames": "サイゲームス", "NHN": "エヌエイチエヌ", "Gakken ID": "ガッケンアイディー", "Gakken": "ガッケン", "ID": "アイディー", "Windows": "ウィンドウズ", "Web": "ウェブ"}} -->
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>
+
+<article class="topic" data-id="nemesiis-jpcert-alert" data-sev="high" data-tag="続報" data-short="【続報】.NETの穴 悪用拡大">
+<header><span class="sev">ヤバい</span><h3>【続報】.NETの穴「NemesIIS」の悪用が急拡大。JPCERT/CCが専用の注意喚起、ランサムウェアを仕込む動きも</h3></header>
+<p class="what">前号で伝えたWindowsのアプリの土台<span class="pn">.NET Framework</span>の穴で、悪用が急拡大しています。国内の対応機関<span class="pn">JPCERT/CC</span>は12/10、この穴だけの注意喚起を出しました。サーバーにランサムウェアを仕込もうとする動きも報告されています。</p>
+<p class="what">JPCERT/CCは、更新後の再起動と、侵入の跡の確認を求めています。</p>
+<p class="ex"><b>たとえると</b>鍵の交換を知らせた翌日に、泥棒が町じゅうの家の鍵を試し始めたような状態です。</p>
+<dl class="facts">
+<dt>注意喚起</dt><dd>JPCERT-AT-2026-0039（12/10 15:56）。CVE-2026-142748（CVSS 9.8）、米CISAのKEVでは身代金攻撃での利用ありと記載</dd>
+<dt>侵入の跡</dt><dd>w3wp.exeからのvbc.exe（VBのコンパイラ）の起動、「NEMESIIS」の文字列、C:\Windows\Temp\の不審なファイル、machineKeyなど設定の持ち出し（JPCERT/CC）</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: Windowsの更新を入れて、必ず再起動する。管理者: 【今日中】IISでASP.NETを動かすサーバーに12月の更新と再起動が済んでいるか確かめ、JPCERT/CCの方法で侵入の跡を調べる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>IISでASP.NETのWebアプリを公開している会社が主な対象です。.NET 5以降と.NET Coreは対象外です。</p>
+<ul class="todo"><li>Webサーバーの処理（w3wp.exe）から vbc.exe が起動した記録がないか確かめる</li><li>C:\Windows\Temp\ に最近作られた見覚えのないファイルがないか確かめる</li><li>web.configやmachineKeyを読み出す動き、新しいユーザーやスケジュールタスクの作成がないか確かめる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="gakken-afb-leak" data-sev="high" data-tag="漏洩" data-short="漏えいまとめ 5件">
+<header><span class="sev">ヤバい</span><h3>学研の共通IDで最大262万件、未成年も。afbはパスワードと口座も。個人情報の漏えい公表まとめ（5件）</h3></header>
+<p class="what">教育大手の<span class="pn">学研</span>グループの共通会員ID「Gakken ID」で、未成年を含む最大262万件の漏えいが公表されました。アフィリエイト広告の<span class="pn">afb</span>など5件で、システムの弱点を突かれた事案が目立ちます。</p>
+<ul class="leaks">
+<li>【続報】<b>ヤマダデンキ（リフォーム、12/9公表）</b><span class="n">最大99万9,557件</span>氏名・住所・自宅の写真・図面など → 該当したら: なりすましの訪問に注意</li>
+<li><b>afb（アフィリエイト広告、フォーイット）</b><span class="n">最大約49万件</span>氏名・住所・ハッシュ化したパスワード・銀行口座など → 該当したら: パスワードを変更</li>
+<li><b>applog（企業のSaaS管理、オロ、12/9公表）</b><span class="n">261社</span>連携先のAPIキーやID・パスワード495件など → 該当したら: 連携先の鍵を作り直す</li>
+<li><b>Gakken ID（学研グループの共通会員ID）</b><span class="n">最大262万5,279件</span>氏名・生年月日・住所・電話・メール → 該当したら: 学研を名乗る連絡に注意</li>
+<li><b>ショップチャンネル（テレビ通販）</b><span class="n">5万770件のおそれ</span>氏名・生年月日など → 該当したら: 不審なメールに注意</li>
+</ul>
+<p class="ex"><b>たとえると</b>1本の合鍵で何棟もの建物に入れる管理人室が、続けて狙われているような状況です。</p>
+<p class="act"><b>やること</b>利用者: afbと同じパスワードを使う他のサービスは変更する。学研やショップチャンネルを名乗るメールのリンクは開かない。管理者: 【今日中】applogと連携していたサービスは、APIキーやパスワードを作り直す。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>Gakken IDで学研グループのサイトに登録した人、afbのパートナーや広告主、applogを使っていた会社（過去の利用や試用を含む）、ショップチャンネル・うちのね、・CanauBiの利用者、ヤマダでリフォームの見積もりを受けた人が対象になり得ます。</p>
+<ul class="todo"><li>学研はポータルとGakken IDを使うサービスを止めています。再開や連絡の案内は公式サイトで確かめる</li><li>afbはパスワード変更を案内しています。同じパスワードを使う他のサービスも変える</li><li>applogの利用企業は、オロの第2報で自社が対象か確かめ、連携先の不審なログインも調べる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="fortimanager-panos-kev" data-sev="high" data-tag="重大" data-short="FW管理装置に悪用">
+<header><span class="sev">ヤバい</span><h3>ファイアウォールの管理装置に悪用の穴。FortiManagerとPalo Altoの装置、米政府が対応を指示</h3></header>
+<p class="what">米<span class="pn">Fortinet</span>の、多数のファイアウォールをまとめて管理する装置<span class="pn">FortiManager</span>の穴が攻撃に使われています。米政府機関<span class="pn">CISA</span>は12/10、米<span class="pn">Palo Alto Networks</span>のファイアウォールの穴とあわせ、悪用確認済みリストKEVに載せました。</p>
+<p class="what">FortiManagerの穴（CVSS 9.6）は、ログインなしで命令を実行されます。Palo Altoの穴は、ログインの仕組みSAMLを使う場合に装置を止められます。</p>
+<p class="ex"><b>たとえると</b>ビル全体の鍵を預かる管理室の扉が、合言葉なしで開いてしまうような話です。</p>
+<dl class="facts">
+<dt>Fortinet</dt><dd>CVE-2026-147577（FortiManager・FortiAnalyzer 7.6.8、8.0.1〜8.0.2）。直った版は7.6.9以降、8.0.3以降。KEVの期限12/13</dd>
+<dt>Palo Alto</dt><dd>CVE-2026-0342（PAN-OSのSAML、CVSS 4.0で8.3）。KEVの期限12/24</dd>
+<dt>同日追加</dt><dd>CVE-2026-136858（TeamCity、12/7号で紹介）</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（会社側の対応を待つ）。管理者: 【今日中】FortiManager・FortiAnalyzerを修正版に更新し、管理画面をネットに出さない。PAN-OSでSAMLを使っていれば修正版を入れる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>FortiManager・FortiAnalyzer（クラウド版を含む）を使う会社と、PAN-OSでSAML認証を使う会社が対象です。</p>
+<ul class="todo"><li>FortiManagerの版が7.6.8、8.0.1、8.0.2のどれかでないか確かめる</li><li>Fortinetが公表した攻撃元のIPアドレスとの通信や、/tmp/a_auth_keys.bak がないか確かめる</li><li>Palo Altoのアドバイザリで、自社のPAN-OSの版とSAMLの設定が対象か確かめる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="nta-etax-site-stop" data-sev="mid" data-tag="身近" data-short="国税庁サイトが停止">
+<header><span class="sev">注意</span><h3>国税庁とe-Taxのサイトが停止。「不審な通信」を検知、申告の送信はできる</h3></header>
+<p class="what"><span class="pn">国税庁</span>は12/9夜、「不審な通信を検知した」として、国税庁と電子申告の<span class="pn">e-Tax</span>のホームページなど6つのサイトを止めました。12/10夕方の時点でも、再開の見通しは出ていません。</p>
+<p class="what">e-Taxへのログインと申告書の送信は使えます。</p>
+<p class="ex"><b>たとえると</b>役所の掲示板と案内所は閉まっていても、提出の窓口は開いている状態です。</p>
+<dl class="facts">
+<dt>止まったサイト</dt><dd>国税庁、e-Tax、路線価、公売、国税不服審判所、税務大学校のホームページ</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 申告や届け出は、確定申告書等作成コーナーかe-Taxに直接ログインして送る。管理者: 【計画】年末調整などで国税庁のサイトに頼る作業は、止まったときの代わりの手順を決めておく。</p>
+</article>
+
+<article class="topic" data-id="cygames-techorus-leak" data-sev="mid" data-tag="話題" data-short="ウマ娘など停止続く">
+<header><span class="sev">注意</span><h3>「ウマ娘」など5作品の停止続く。サーバー管理会社への不正アクセスで、ゲームのデータが漏えい</h3></header>
+<p class="what">ゲーム会社の<span class="pn">Cygames</span>は12/10、サーバーの運用を任せる<span class="pn">NHNテコラス</span>への不正アクセスで、一部のゲームの利用データが漏れたと発表しました。「ウマ娘」など5作品は12/7から止まっています。氏名や住所などの個人情報には影響がないとしています。</p>
+<p class="what">運用先をクラウドのAWSに移し、「ウマ娘」は12/23の再開を目指します。</p>
+<p class="ex"><b>たとえると</b>店を預けていた管理会社の倉庫が荒らされ、店ごと別のビルへ引っ越すような話です。</p>
+<p class="act"><b>やること</b>利用者: 再開の日は公式サイトや公式SNSで確かめる。管理者: 【計画】サーバーの運用を任せる会社が侵入されたときの、移転と再開の手順を決めておく。</p>
+</article>
+
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>
+
+<article class="topic" data-id="google-gemini-agent-minis" data-sev="low" data-tag="話題" data-short="GeminiのAI社員">
+<header><span class="sev">注目</span><h3>Googleの「Geminiエージェント」が日本を含む世界の企業へ。メールを持つ「AI社員」minisも試験提供</h3></header>
+<p class="what"><span class="pn">Google</span>は、仕事を任せられる企業向けAI「<span class="pn">Gemini</span>エージェント」を、日本を含む世界の企業に広げました。特定の仕事を受け持つ「AI社員」<span class="pn">minis</span>の試験提供も始め、企業向けの各プランに順に届きます。</p>
+<p class="what">チーム向けのminisは、専用のメールアドレスを持ちます。</p>
+<p class="ex"><b>たとえると</b>自分のメールアドレスを持つ新人アシスタントに、チャットで会議の調整や資料づくりを頼めるような形です。</p>
+<dl class="facts">
+<dt>提供</dt><dd>12/9（米国時間）から世界で段階的に提供。minisはプレビューで、10日ほどかけて展開</dd>
+<dt>選べるAI</dt><dd>Gemini 4のほか、Claude Opus 5.5・Sonnet 5.5（管理者が有効化）。OpenAIのモデルも近く試験追加</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（会社の管理者が有効にするのを待つ）。管理者: 【計画】minisに渡すデータの範囲と、承認が要る操作を先に決める。</p>
+</article>
+
+<script type="application/json" id="post-terms">[{"term": "NemesIIS", "aliases": [], "full": "", "short": ".NETの乗っ取りの穴の通称", "long": "2026年12月に見つかった、ASP.NETのWebアプリを細工した通信だけで乗っ取れる穴の通称。修正の翌日から攻撃が急に広がり、更新や再起動が遅れたサーバーが狙われている。"}, {"term": ".NET Framework", "aliases": [".NET"], "full": ".NET Framework", "short": "Windowsのアプリを動かす土台", "long": "Microsoftが提供する、Windows向けアプリを作って動かすための土台のソフト。多くの業務アプリが使うため、穴が見つかると土台ごと更新して再起動する必要がある。"}, {"term": "ASP.NET", "aliases": [], "full": "ASP.NET", "short": "Windows向けWebアプリの仕組み", "long": "Microsoftの.NETでWebサイトや業務Webアプリを作るための仕組み。社内外に公開されることが多く、穴があるとインターネット越しにサーバーを乗っ取られる恐れがある。"}, {"term": "IIS", "aliases": ["Internet Information Services"], "full": "Internet Information Services", "short": "Windows標準のWebサーバー", "long": "Windows Serverに入っている、Webサイトを公開するためのソフト。ASP.NETのアプリを動かすため、ここが乗っ取られると社内のデータまで危なくなる。"}, {"term": "machineKey", "aliases": [], "full": "", "short": "ASP.NETの暗号用の鍵", "long": "ASP.NETのWebアプリが、ログイン状態などを暗号化・改ざん検知するために使う鍵の設定。盗まれると、更新後もなりすましや再侵入に悪用される恐れがある。"}, {"term": "vbc.exe", "aliases": [], "full": "Visual Basic Compiler", "short": "VBのプログラムを作る道具", "long": "Windowsに入っている、Visual Basicのプログラムを実行できる形に変える道具。Webサーバーの処理から勝手に動いていれば、攻撃者がコードを送り込んだ跡の可能性がある。"}, {"term": "Gakken ID", "aliases": [], "full": "", "short": "学研グループの共通会員ID", "long": "学研グループの複数のサイトやサービスに、1つのIDで登録・ログインできる仕組み。まとめて管理するため、そこが破られると多くのサービスの登録情報が一度に漏れる。"}, {"term": "アフィリエイト", "aliases": ["アフィリエイト広告"], "full": "Affiliate", "short": "成果報酬型のネット広告", "long": "ブログなどで商品を紹介し、売れた分だけ紹介者に報酬が払われる広告の仕組み。運営会社は報酬の振込先として、紹介者の銀行口座などを預かっている。"}, {"term": "applog", "aliases": ["dxeco"], "full": "", "short": "企業のSaaS管理ツール", "long": "オロが提供する、会社が契約するクラウドサービスのアカウントや利用状況をまとめて管理するツール。連携のため各サービスの鍵を預かるので、漏れると連携先まで入られる恐れがある。"}, {"term": "FortiManager", "aliases": ["FortiAnalyzer"], "full": "", "short": "Fortinet機器の一括管理装置", "long": "Fortinetのファイアウォールなどを、多数まとめて設定・管理する装置。ここを乗っ取られると、管理下のすべての機器の設定を書き換えられる恐れがある。"}, {"term": "PAN-OS", "aliases": [], "full": "", "short": "Palo Alto製装置の基本ソフト", "long": "Palo Alto Networksのファイアウォールなどを動かす基本ソフト。社外との境目に置かれるため、穴があると最初の侵入口や業務停止の原因として狙われやすい。"}, {"term": "e-Tax", "aliases": ["イータックス"], "full": "", "short": "国税の電子申告・納税", "long": "確定申告などの国税の手続きを、ネット経由で出したり納めたりできる国の仕組み。案内のホームページと申告の送信は別の仕組みで動いている。"}, {"term": "minis", "aliases": ["team minis", "personal minis"], "full": "", "short": "Googleの業務用AIエージェント", "long": "Googleが企業向けに試験提供する、特定の仕事を継続して受け持つAIエージェント。チーム向けは専用のメールやカレンダーを持ち、人に頼むようにチャットで仕事を任せられる。"}, {"term": "共通会員ID", "aliases": ["共通ID"], "full": "", "short": "複数サービスで使える1つのID", "long": "同じグループの複数のサイトやアプリに、1つのIDで登録・ログインできる仕組み。便利な反面、破られると使っていないサービスの情報までまとめて漏れることがある。"}]</script>
+
+<section class="words">
+<h2>今日のキーワード</h2>
+<p><b>共通会員ID：</b>1つのIDとパスワードで、同じグループの複数のサイトやアプリに登録・ログインできる仕組みです。使う側は便利ですが、そこが破られると、使っていないサービスの登録情報までまとめて漏れることがあります。今日の学研の事案がその例です。</p>
+</section>
+
+<section class="src">
+<h2>出典</h2>
+<ul>
+<li><a href="https://www.jpcert.or.jp/at/2026/at260039.html">JPCERT/CC: .NET Frameworkにおけるリモートコード実行が可能な脆弱性（CVE-2026-142748）に関する注意喚起（12/10）</a></li>
+<li><a href="https://www.precursorsecurity.com/blog/nemesiis-critical-iis-rce-vulnerability">Precursor Security: NemesIIS live updates（Check Pointの観測、JPCERT/CCの注意喚起）</a></li>
+<li><a href="https://piyolog.hatenadiary.jp/entry/2026/12/10/074352">piyolog: ASP.NETの脆弱性 NemesIIS についてまとめてみた（12/10）</a></li>
+<li><a href="https://qiita.com/quantumaisafeguard/items/11e947d2a0d515f0b289">Qiita: 「NemesIIS」って何？（JPCERT/CCの侵害調査の要点）</a></li>
+<li><a href="https://www.gakken.co.jp/ja/news/20269370289940480.html">学研ホールディングス: Gakken IDへの不正アクセスおよび関連サービスの停止に関するお知らせとお詫び（第1報）</a></li>
+<li><a href="https://smartscope.blog/blog/gakken-id-data-breach-up-2-625-279-2026">SmartScope: 学研のGakken IDに不正アクセス 最大262万5279件（12/10）</a></li>
+<li><a href="https://www.for-it.co.jp/pressroom/news/20261210/">フォーイット: 不正アクセスによる個人情報等の漏洩に関するお詫びとご報告（12/10）</a></li>
+<li><a href="https://www.for-it.co.jp/incident-faq/">フォーイット: 不正アクセスに関するよくあるご質問</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/for-it-afb-cyberattack-data-breach-490000-20261210/">セキュリティ対策Lab: afbにサイバー攻撃、最大約49万件（12/10）</a></li>
+<li><a href="https://www.oro.com/ja/pressrelease/2026/2026120902.html">オロ: applogへの不正アクセスによる情報漏えいに関するお詫びとお知らせ（第2報、12/9）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/10/2000003901/">ITmedia NEWS: SaaS管理「applog」で261社分漏えい（12/10）</a></li>
+<li><a href="https://www.nikkei.com/article/DGXZQOUC107OC0Q6A211C2000000/">日本経済新聞: ジュピターショップチャンネル、約5万件の個人情報漏洩の可能性（12/10）</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/jupiter-shop-channel-cyberattack-data-breach-51411-2026/">セキュリティ対策Lab: ショップチャンネルにサイバー攻撃（12/10）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/10/2000003889/">ITmedia NEWS: ヤマダ、リフォーム顧客情報最大約100万件漏えいか（12/10）</a></li>
+<li><a href="https://blog.openvpn.net/ve-2026-147577-fortimanager-fortianalyzer-auth-bypass">OpenVPN Blog: CVE-2026-147577 FortiManager Auth Bypass Exploited</a></li>
+<li><a href="https://cybersecuritynews.com/fortimanager-vulnerability-exploited/">Cyber Security News: Critical Fortinet FortiManager and FortiAnalyzer Vulnerability Actively Exploited（12/10）</a></li>
+<li><a href="https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html">The Hacker News: Palo Alto Networks Warns of Exploited PAN-OS SAML Flaw（12/10）</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA: Known Exploited Vulnerabilities Catalog（12/10追加分）</a></li>
+<li><a href="https://www.mof.go.jp/public_relations/20261210.html">財務省: 国税庁等ホームページの一時停止のお知らせ（12/10）</a></li>
+<li><a href="https://www.techno-edge.net/article/2026/12/10/5965.html">テクノエッジ: 国税庁のウェブサイトが「不審な通信」検知で一時停止中（12/10）</a></li>
+<li><a href="https://hojyokin-portal.jp/columns/kokuzeicho">補助金ポータル: 国税庁ホームページが停止中（10月以降の停止の経緯）</a></li>
+<li><a href="https://www.watch.impress.co.jp/docs/news/2163783.html">Impress Watch: Cygames、不正アクセスでゲーム利用データ漏えい ウマ娘など5作品はAWSに移行（12/10）</a></li>
+<li><a href="https://coki.jp/article/column/100395/">coki: Cygamesがデータ漏えいを確認。ウマ娘は12月23日、グラブルは21日の再開へ（12/10）</a></li>
+<li><a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/">Google: Bringing the Gemini agent to businesses everywhere（12/9）</a></li>
+<li><a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">Google Cloud: Scaling the Gemini agent for every business（12/9）</a></li>
+<li><a href="https://itmedia.co.jp/news/article/2612/10/2000003888">ITmedia NEWS: Google、企業向け「Geminiエージェント」を日本含む世界で本格展開（12/10）</a></li>
+</ul>
+</section>
