@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Build the static site into _site/. (v21)
+"""Build the static site into _site/. (v22)
+v22: 号外「個人情報 漏えい年表」/leaks/ (every <ul class="leaks"> line, newest first, search + filter chips,
+     static/leaks.js) + /leaks/<monday>.html (week, biggest first, for the Saturday 11:00 SNS post) + /leaks/leaks.json
+     (data for the VPS gogai video) / band under the cover of every issue (this week N leaks) / footer link.
 v21: IT朝刊くん育成 (weekly reader poll). Poll box under 完読 on every issue + /kun/ page (current look, poll,
      history). Data and images: static/kun/ (state.json etc., written by the VPS task it-chokan-kun). Votes =
      GoatCounter events "kun-vote-<poll id>-<a|b|c>" (1 per browser, localStorage). Footer link "IT朝刊くん".
@@ -307,7 +310,7 @@ def head(title, desc, url, rel, og_type="article", extra="", robots=""):
 """
 
 def foot(rel):
-    return f"""<footer>記事は公開時点の情報です。対応する前に、出典の公式発表を確認してください。黄色いマーカーの用語はタップで解説が出ます。<br><a href="{rel}archive/">バックナンバー</a> ・ <a href="{rel}glossary/">用語集</a> ・ <a href="{rel}weekly/">週まとめ</a> ・ <a href="{rel}kun/">IT朝刊くん</a> ・ <a href="{rel}about.html">このサイトについて</a></footer>
+    return f"""<footer>記事は公開時点の情報です。対応する前に、出典の公式発表を確認してください。黄色いマーカーの用語はタップで解説が出ます。<br><a href="{rel}archive/">バックナンバー</a> ・ <a href="{rel}glossary/">用語集</a> ・ <a href="{rel}weekly/">週まとめ</a> ・ <a href="{rel}leaks/">漏えい年表</a> ・ <a href="{rel}kun/">IT朝刊くん</a> ・ <a href="{rel}about.html">このサイトについて</a></footer>
 </div></body></html>"""
 
 SHEET = """<div class="sheet" id="sheet" hidden role="dialog" aria-live="polite"><div class="in">
@@ -472,6 +475,7 @@ def render_issue(p, rel, url, gl_json, is_top=False, extra_head="", latest=None,
     page += recovered_note(p)
     page += corrections_html(p)
     page += cover
+    page += leak_band(rel, LEAKS, p["date"])   # v22
     page += counter_html(rel)
     page += toc + tabs
     page += f'<div id="article">{body}</div>\n'
@@ -1333,6 +1337,211 @@ def build_kun():
     return [(url, "")]
 
 
+# ---- v22: 号外 漏えい年表 /leaks/ ----
+LEAKS = []
+LEAK_LI = re.compile(r"<li>(.*?)</li>", re.S)
+LEAK_NUM = re.compile(r"([0-9][0-9,]*(?:\.[0-9]+)?)\s*(億|万)?\s*(?:[0-9][0-9,]*)?\s*(?:件|人|社|名|アカウント|台)")
+
+def leak_value(t):
+    """'延べ約439万件' -> 4390000, '最大326万4,445件' -> 3264445, '879人（ほか…）' -> 879. 0 if unknown."""
+    t = unicodedata.normalize("NFKC", t)
+    m = re.search(r"([0-9][0-9,]*(?:\.[0-9]+)?)\s*億\s*(?:([0-9][0-9,]*)\s*万)?", t)
+    if m:
+        return int(float(m.group(1).replace(",", "")) * 1e8 + (float(m.group(2).replace(",", "")) * 1e4 if m.group(2) else 0))
+    m = re.search(r"([0-9][0-9,]*(?:\.[0-9]+)?)\s*万\s*([0-9][0-9,]*)?", t)
+    if m:
+        return int(float(m.group(1).replace(",", "")) * 1e4 + (int(m.group(2).replace(",", "")) if m.group(2) else 0))
+    m = re.search(r"([0-9][0-9,]*)", t)
+    return int(m.group(1).replace(",", "")) if m else 0
+
+def leak_short_n(v):
+    """4390000 -> '439万', 12345 -> '1.2万', 879 -> '879'"""
+    if v >= 1e8:
+        return f"{v / 1e8:.1f}".rstrip("0").rstrip(".") + "億"
+    if v >= 1e6:
+        return f"{v / 1e4:,.0f}万"
+    if v >= 1e4:
+        return f"{v / 1e4:.1f}".rstrip("0").rstrip(".") + "万"
+    return f"{v:,}"
+
+def leaks_of(posts):
+    """Every <ul class="leaks"> line of every issue, newest first."""
+    out = []
+    for p in posts:
+        for t in topics_of(p):
+            ul = re.search(r'<ul class="leaks">(.*?)</ul>', t["inner"], re.S)
+            if not ul:
+                continue
+            for i, li in enumerate(LEAK_LI.findall(ul.group(1)), 1):
+                upd = "【続報】" in li
+                b = re.search(r"<b>(.*?)</b>", li, re.S)
+                nm = re.search(r'<span class="n">(.*?)</span>', li, re.S)
+                name = _plain(b.group(1)).replace("【続報】", "").strip() if b else ""
+                ntxt = _plain(nm.group(1)) if nm else ""
+                rest = _plain(li[nm.end():] if nm else (li[b.end():] if b else li)).replace("【続報】", "").strip()
+                act = ""
+                if "該当したら" in rest:
+                    rest, act = re.split(r"\s*→?\s*該当したら[:：]\s*", rest, maxsplit=1)
+                rest = rest.strip().rstrip("→").strip()
+                org, sub = name, ""
+                m = re.match(r"^(.+?)[（(](.*)[）)]$", name)
+                if m:
+                    org, sub = m.group(1).strip(), m.group(2).strip()
+                if not org:
+                    continue
+                d = date.fromisoformat(p["date"])
+                out.append({"d": p["date"], "wk": (d - timedelta(days=d.weekday())).isoformat(), "org": org, "sub": sub,
+                            "n": ntxt, "v": leak_value(ntxt), "what": rest, "act": act.strip(), "upd": upd,
+                            "u": f"t/{t['slug']}.html", "id": f"{p['date']}-{t['n']}-{i}"})
+    return out
+
+def leak_span(mon, items):
+    ds = sorted({date.fromisoformat(x["d"]) for x in items})
+    a, b = ds[0], ds[-1]
+    if a == b:
+        return f"{a.month}月{a.day}日"
+    return f"{a.month}月{a.day}日〜{b.day}日" if a.month == b.month else f"{a.month}月{a.day}日〜{b.month}月{b.day}日"
+
+def leak_card(x, rel, show_date=True):
+    flags = " ".join(k for k, w in (("pw", "パスワード"), ("card", "カード")) if w in x["what"] or w in x["n"])
+    upd = '<span class="lk-upd">続報</span>' if x["upd"] else ""
+    dd = f'<span class="lk-d">{jdate(x["d"])}号</span>' if show_date else ""
+    sub = f'<span class="lk-s">{esc(x["sub"])}</span>' if x["sub"] else ""
+    act = f'<span class="lk-a"><b>該当したら</b>{esc(x["act"])}</span>' if x["act"] else ""
+    return (f'<li class="lk" data-f="{flags}{" upd" if x["upd"] else ""}" data-q="{esc((x["org"] + x["sub"] + x["what"]).lower())}">'
+            f'<a href="{rel}{x["u"]}">{dd}{upd}<span class="lk-o">{esc(x["org"])}</span>{sub}'
+            f'<span class="lk-n">{esc(x["n"] or "件数 不明")}</span><span class="lk-w">{esc(x["what"])}</span>{act}'
+            f'<span class="lk-go">記事を読む ›</span></a></li>')
+
+LEAK_JS = r"""(()=>{
+const q=document.getElementById('lkq'),cs=[...document.querySelectorAll('.lk-chip')],cnt=document.getElementById('lkcnt');
+const items=[...document.querySelectorAll('li.lk')],secs=[...document.querySelectorAll('.lk-week')];let f='';
+const norm=s=>s.normalize('NFKC').toLowerCase();
+function run(){const w=q?norm(q.value.trim()):'';let n=0;
+ items.forEach(li=>{const ok=(!w||li.dataset.q.includes(w))&&(!f||(f==='new'?!li.dataset.f.includes('upd'):li.dataset.f.includes(f)));li.hidden=!ok;if(ok)n++});
+ secs.forEach(s=>{s.hidden=!s.querySelector('li.lk:not([hidden])')});if(cnt)cnt.textContent=(w||f)?n+'件':'';}
+if(q){q.addEventListener('input',run);const p=new URLSearchParams(location.search).get('q');if(p){q.value=p;}}
+cs.forEach(c=>c.addEventListener('click',()=>{f=c.dataset.f;cs.forEach(x=>x.setAttribute('aria-pressed',x===c));run()}));
+run();
+})();
+"""
+
+LEAK_CSS = """
+/* v22: 号外 漏えい年表 */
+.gogai-band{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #14213d;border-radius:14px;box-shadow:3px 3px 0 #14213d;padding:10px 12px;color:#14213d;text-decoration:none;line-height:1.5}
+.gogai-band .gg{flex:none;background:#e5222b;color:#fff;font-weight:800;border-radius:8px;padding:2px 8px;transform:rotate(-4deg);border:2px solid #14213d}
+.gogai-band .gt{flex:1;font-size:.92rem}.gogai-band .gt b{display:block;font-size:1rem}
+.gogai-band .go{flex:none;font-weight:800}
+.lk-hero{background:#fffbe6;border:3px solid #14213d;border-radius:16px;box-shadow:4px 4px 0 #14213d;padding:14px 16px;position:relative}
+.lk-hero .stamp{position:absolute;right:12px;top:-14px;background:#e5222b;color:#fff;font-weight:800;font-size:1.3rem;padding:2px 14px;border:3px solid #14213d;border-radius:10px;transform:rotate(6deg)}
+.lk-hero h1{margin:0;font-size:1.6rem;line-height:1.3}.lk-hero p{margin:6px 0 0;font-size:.92rem;color:#4f5d7a}
+.lk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.lk-stats div{background:#fff;border:2px solid #14213d;border-radius:10px;padding:6px;text-align:center;line-height:1.3;color:#14213d}
+.lk-stats b{display:block;font-size:1.25rem;color:#e5222b}.lk-stats small{font-size:.72rem;color:#4f5d7a}
+.lk-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.lk-tools input{flex:1 1 100%;font:inherit;font-size:16px;padding:8px 12px;border:2px solid #14213d;border-radius:10px}
+.lk-chip{font:inherit;font-size:.85rem;font-weight:700;background:#fff;color:#14213d;border:2px solid #14213d;border-radius:999px;padding:2px 12px}
+.lk-chip[aria-pressed=true]{background:#14213d;color:#fff}
+#lkcnt{font-size:.85rem;font-weight:700;margin-left:auto}
+.lk-week h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:1.1rem;margin:18px 0 6px;border-bottom:3px solid #14213d}
+.lk-week h2 a{font-size:.8rem;font-weight:700}
+ul.lk-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li.lk a{display:grid;grid-template-columns:1fr auto;gap:2px 10px;background:#fff;color:#14213d;text-decoration:none;border:2px solid #14213d;border-radius:12px;box-shadow:3px 3px 0 #14213d;padding:10px 12px;line-height:1.55}
+li.lk a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #14213d}
+.lk-d,.lk-upd{grid-column:1/-1;justify-self:start;font-size:.75rem;font-weight:700;color:#4f5d7a}
+.lk-upd{background:#ffe14d;color:#14213d;border-radius:6px;padding:0 6px}
+.lk-d+.lk-upd{margin-top:2px}
+.lk-o{font-weight:800;font-size:1.05rem;grid-column:1}
+.lk-n{grid-column:2;grid-row:span 2;align-self:start;justify-self:end;text-align:right;font-weight:800;color:#e5222b;font-size:1rem;max-width:9.5em;line-height:1.3}
+.lk-s{grid-column:1;font-size:.78rem;color:#4f5d7a}
+.lk-w{grid-column:1/-1;font-size:.88rem}
+.lk-a{grid-column:1/-1;font-size:.85rem;background:#eaffd0;border-radius:8px;padding:2px 8px}
+.lk-a b{margin-right:6px;color:#2f7a00}
+.lk-go{grid-column:1/-1;justify-self:end;font-size:.8rem;font-weight:700;color:#2563ff}
+.lk-note{font-size:.8rem;color:var(--muted)}
+"""
+
+def leak_band(rel, leaks, day):
+    """Band under the cover of an issue: this week's leaks -> /leaks/."""
+    d = date.fromisoformat(day)
+    mon = (d - timedelta(days=d.weekday())).isoformat()
+    wk = [x for x in leaks if x["wk"] == mon and x["d"] <= day]
+    if not leaks:
+        return ""
+    if wk:
+        top = max(wk, key=lambda x: x["v"])
+        sub = f'今週{len(wk)}件・最大は{esc(top["org"])}' + (f'（{leak_short_n(top["v"])}件）' if top["v"] else "")
+    else:
+        sub = f'これまでの{len(leaks)}件を新しい順に'
+    return (f'<a class="gogai-band" href="{rel}leaks/"><span class="gg">号外</span>'
+            f'<span class="gt"><b>個人情報 漏えい年表</b>{sub}</span><span class="go">›</span></a>\n')
+
+def build_leaks(posts, leaks):
+    ldir = OUT / "leaks"
+    ldir.mkdir()
+    (OUT / "static" / "leaks.js").write_text(LEAK_JS, encoding="utf-8")
+    VER["leaks.js"] = hashlib.sha1(LEAK_JS.encode()).hexdigest()[:8]
+    weeks = {}
+    for x in leaks:
+        weeks.setdefault(x["wk"], []).append(x)
+    mons = sorted(weeks, reverse=True)
+    upd = posts[0]["date"] if posts else ""
+    urls, wdata = [], []
+    tools = ('<div class="lk-tools"><input id="lkq" type="search" placeholder="会社・サービス名で探す（例: モンベル）" enterkeyhint="search">'
+             '<button class="lk-chip" type="button" data-f="" aria-pressed="true">すべて</button>'
+             '<button class="lk-chip" type="button" data-f="pw" aria-pressed="false">パスワード</button>'
+             '<button class="lk-chip" type="button" data-f="card" aria-pressed="false">カード</button>'
+             '<button class="lk-chip" type="button" data-f="new" aria-pressed="false">続報を除く</button><span id="lkcnt"></span></div>\n')
+    for mon in mons:
+        its = weeks[mon]
+        span = leak_span(mon, its)
+        y = mon[:4]
+        url = f"{BASE}leaks/{mon}.html"
+        big = sorted(its, key=lambda x: -x["v"])
+        title = f"号外｜{span}の個人情報漏えい（{len(its)}件）｜{cfg['site_title']}"
+        desc = (f"{y}年{span}に公表された個人情報の漏えいを規模の大きい順に。"
+                + "／".join(f'{x["org"]} {x["n"]}' for x in big[:3]))
+        desc = desc if len(desc) <= 120 else desc[:119] + "…"
+        ld = jsonld({"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": url, "inLanguage": "ja",
+                     "description": desc, "dateModified": max(x["d"] for x in its) + PUB_TIME, "publisher": PUBLISHER,
+                     "isPartOf": {"@type": "WebSite", "name": cfg["site_title"], "url": BASE}})
+        page = head(title, desc, url, "../", "website", extra=ld)
+        page += f'<p class="crumb"><a href="../">{esc(cfg["site_title"])}</a> › <a href="./">漏えい年表</a></p>\n'
+        page += (f'<section class="lk-hero"><span class="stamp">号外</span><h1>{esc(span)}の<br>個人情報 漏えい {len(its)}件</h1>'
+                 f'<p>この週に IT朝刊で取り上げた漏えいの公表を、件数の大きい順に並べました。カードをタップすると記事が開きます。</p></section>\n')
+        page += '<ul class="lk-list">' + "".join(leak_card(x, "../") for x in big) + "</ul>\n"
+        page += ('<p class="lk-note">件数は各社の公表値（「最大」「おそれ」を含む）です。続報は前に載せた件の更新です。</p>'
+                 f'<p class="more-issues"><a href="./">漏えい年表（全期間）</a> ・ <a href="../weekly/{mon}.html">この週の週まとめ</a> ・ <a href="../">今日の朝刊</a></p>\n'
+                 + share_html(url, f"号外｜{span}の個人情報漏えい {len(its)}件") + foot("../"))
+        (ldir / f"{mon}.html").write_text(page, encoding="utf-8")
+        urls.append((url, max(x["d"] for x in its)))
+        wdata.append({"mon": mon, "span": span, "url": url, "n": len(its),
+                      "items": [{k: x[k] for k in ("d", "org", "sub", "n", "v", "what", "act", "upd")} | {"u": BASE + x["u"]} for x in big]})
+    # index: every week, newest first, cards in date order (newest first)
+    title = f"号外｜個人情報 漏えい年表｜{cfg['site_title']}"
+    desc = f"IT朝刊で取り上げた個人情報の漏えい公表{len(leaks)}件を、新しい順に一覧に。会社名で検索でき、タップで記事へ。平日の毎朝7時に更新。"
+    page = head(title, desc, f"{BASE}leaks/", "../", "website")
+    top = max(leaks, key=lambda x: x["v"]) if leaks else None
+    this = weeks.get(mons[0], []) if mons else []
+    page += (f'<section class="lk-hero"><span class="stamp">号外</span><h1>個人情報 漏えい年表</h1>'
+             f'<p>IT朝刊で取り上げた漏えいの公表を、新しい順に並べています。平日の毎朝7時に更新（最終 {jdate(upd) if upd else "-"}号）。</p>'
+             f'<div class="lk-stats"><div><b>{len(leaks)}</b><small>掲載した件数</small></div>'
+             f'<div><b>{len(this)}</b><small>今週</small></div>'
+             f'<div><b>{esc(leak_short_n(top["v"])) if top else "-"}</b><small>最大（{esc(top["org"]) if top else "-"}）</small></div></div></section>\n')
+    page += tools
+    for mon in mons:
+        its = sorted(weeks[mon], key=lambda x: (x["d"], x["id"]), reverse=True)
+        page += (f'<section class="lk-week" id="w{mon}"><h2><span>{esc(leak_span(mon, its))}（{len(its)}件）</span>'
+                 f'<a href="{mon}.html">大きい順で見る ›</a></h2><ul class="lk-list">'
+                 + "".join(leak_card(x, "../") for x in its) + "</ul></section>\n")
+    page += ('<p class="lk-note">件数は各社の公表値です。「続報」は前に載せた件の更新です。毎週土曜11時に、その週の漏えいを号外として公式SNSで配信しています。</p>\n'
+             f'<script src="{asset("../", "leaks.js")}"></script>\n' + foot("../"))
+    (ldir / "index.html").write_text(page, encoding="utf-8")
+    (ldir / "leaks.json").write_text(json.dumps({"updated": upd, "total": len(leaks), "weeks": wdata}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"leaks: {len(leaks)} lines, {len(mons)} weeks")
+    return [(f"{BASE}leaks/", upd)] + urls
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -1344,7 +1553,7 @@ def build():
     (OUT / "static" / "stamp.js").write_text(STAMP_JS, encoding="utf-8")
     (OUT / "static" / "kun.js").write_text(KUN_JS, encoding="utf-8")   # v21
     with open(OUT / "static" / "style.css", "a", encoding="utf-8") as f:   # v18
-        f.write(GL_CSS + VS_CSS + KUN_CSS)
+        f.write(GL_CSS + VS_CSS + KUN_CSS + LEAK_CSS)
     make_icons()
     (OUT / "manifest.webmanifest").write_text(manifest(), encoding="utf-8")
     for f in (OUT / "static").iterdir():
@@ -1358,6 +1567,7 @@ def build():
     gl_out["terms"] = [dict({k: v for k, v in t.items() if k != "easy"}, u=f"{BASE}glossary/{quote(TERM_URL[t['term']])}.html") for t in glossary["terms"]]
     gl_json = json.dumps(gl_out, ensure_ascii=False).replace("</", "<\\/")
     latest = posts[0] if posts else None
+    LEAKS[:] = leaks_of(posts)   # v22
     issue_dates = sorted(p["date"] for p in posts)
 
     # issues
@@ -1447,6 +1657,7 @@ def build():
     vs_urls = build_comparisons()   # v19
     wk_urls = build_weekly(posts)   # v19
     wk_urls += build_kun()   # v21
+    wk_urls += build_leaks(posts, LEAKS)   # v22
 
     # sitemap + robots
     ld = latest["date"] if latest else ""
