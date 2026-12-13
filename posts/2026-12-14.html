@@ -1,0 +1,113 @@
+<!--meta {"date": "2026-12-14", "title": "ANA会員サービス停止／eventosで198万件漏えい／T:GPT-6.3、動画も理解", "summary": "ANAが不正アクセスの試みで会員サービスと国内貨物を停止。eventosで198万件など漏えい5件。Viteの穴に悪用、証明書14万件が失効へ。GPT-6.3が登場。", "window": "12/11 05:30 〜 12/14 05:30 JST", "sns": {"hook": "ANA会員サービス停止", "hook_yomi": "エーエヌエー会員サービス停止", "items": [{"voice": "マイルもANA Payも使えないの…？", "fix": "ログアウトして予約番号で手続き", "say": "全日空が不正アクセスの試みで会員サービスを停止。偽のお知らせのリンクは押さないで。"}, {"voice": "ディズニーの抽選、申し込んだかも…", "fix": "主催者をかたる連絡は公式で確認", "say": "イベント申込サービスなどで約198万件が漏えいのおそれ。各社をかたる連絡に注意を。"}, {"voice": "動画を見せるだけで、AIがまとめてくれる？", "fix": "会議の録画の要約をAIに任せる", "say": "オープンエーアイが新しいエーアイを公開。音声や動画をそのまま理解できます。"}]}, "scores": [{"id": "ana-amc-unauthorized-access", "P": 25, "F": 24, "S": 35, "U": 10, "bonus": 0, "total": 94}, {"id": "eventos-leak", "P": 20, "F": 8, "S": 35, "U": 10, "bonus": 0, "total": 73}, {"id": "vite-dev-server-kev", "P": 15, "F": 0, "S": 35, "U": 0, "bonus": 0, "total": 50}, {"id": "secom-cert-serial-revoke", "P": 15, "F": 8, "S": 26, "U": 0, "bonus": 0, "total": 49}, {"id": "openai-gpt-6-3-astra", "P": 25, "F": 0, "S": 35, "U": 5, "bonus": 0, "total": 65}], "score_max": 94, "tag": "不正アクセス", "candidates": [{"id": "nta-koubai-leak", "title": "国税庁サイトへの不正アクセスで公売参加者約230件漏えい", "P": 15, "F": 8, "S": 18, "U": 5, "bonus": 0, "why": "既出", "total": 46}, {"id": "m365-desktop-signin", "title": "Microsoft 365のデスクトップアプリでサインイン障害", "P": 10, "F": 8, "S": 8, "U": 5, "bonus": 0, "why": "足切り", "total": 31}], "yomi": {"ANA": "エーエヌエー", "ANA Pay": "エーエヌエーペイ", "AI": "エーアイ", "OpenAI": "オープンエーアイ", "Vite": "ヴィート", "Web": "ウェブ", "eventos": "イベントス", "GPT-6.3": "ジーピーティーロクテンサン", "GPT-6.3 Astra": "ジーピーティーロクテンサンアストラ", "Astra": "アストラ"}} -->
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>
+
+<article class="topic" data-id="ana-amc-unauthorized-access" data-sev="high" data-tag="重大" data-short="ANA会員サービス停止">
+<header><span class="sev">ヤバい</span><h3>ANAが不正アクセスの試みで会員サービスを停止。マイルやANA Pay、国内の航空貨物も止まる</h3></header>
+<p class="what"><span class="pn">全日空</span>（ANA）は12/12から、不正アクセスの試みを確認したとして、マイレージクラブなどの会員サービスを停止しています。スマホ決済の<span class="pn">ANA Pay</span>のチャージや、国内の航空貨物の受け付けも止まり、12/13夜の時点で再開の日は出ていません。</p>
+<p class="what">個人情報が漏れたかは調査中です。<span class="pn">日本郵便</span>や<span class="pn">ヤマト運輸</span>は、航空便を使う荷物に遅れが出るとしています。運航に大きな影響はないと報じられています。</p>
+<p class="ex"><b>たとえると</b>空港は動いているのに、会員カウンターと荷物の受付だけを閉めて点検しているような状態です。</p>
+<dl class="facts">
+<dt>止まったもの</dt><dd>会員ページ（Web・アプリ）、特典航空券、マイル積算、ANA Payのログイン・チャージ・コード決済、国内貨物のANA FLY CARGO!など</dd>
+<dt>使えるもの</dt><dd>予約番号と氏名でのオンラインチェックイン、会員情報を入れない新規予約、残高のあるANA PayのiD・Visaのタッチ決済</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 予約やチェックインは、ログアウトして予約番号で行う。復旧や補償をかたるメールやSMSのリンクからはログインしない。管理者: 【今日中】航空便で送る荷物は、配送会社の遅れの案内を確かめて取引先に知らせる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>ANAマイレージクラブの会員（ANA Payの利用者を含む）と、国内の航空貨物や宅配便で急ぎの荷物を送る人・会社が対象です。</p>
+<ul class="todo"><li>停止中に乗った便のマイルは、再開後に「マイル事後登録」で積算する</li><li>再開後に、予約・マイル・ANA Payの履歴に心当たりのない動きがないか確かめる</li><li>ヤマト運輸や日本郵便の遅延情報で、送り先の地域が対象か確かめる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="eventos-leak" data-sev="high" data-tag="漏洩" data-short="漏えいまとめ 5件">
+<header><span class="sev">ヤバい</span><h3>イベント申込のeventosで198万件、ディズニーの一部も。全銀協の個信センターは本人確認書類も。個人情報の漏えい公表まとめ（5件）</h3></header>
+<p class="what">イベントの申込や受付を代行するサービス<span class="pn">eventos</span>で、74社の会員など約198万件の漏えいのおそれが公表され、<span class="pn">東京ディズニーリゾート</span>の一部サービスも対象になりました。今日は、外部サービスや開発用の環境など、本体の外側から入られた事案が目立ちます。</p>
+<ul class="leaks">
+<li><b>eventos（イベント運営サービス、ブレイブソフト）</b><span class="n">約198万件・74社</span>氏名・メール・電話・住所・購入履歴など。管理用アカウントを総当たりで突破 → 該当したら: 主催者をかたる連絡に注意</li>
+<li><b>カインズ（ホームセンター）</b><span class="n">会員38万7,647件ほか</span>会員番号、一部は氏名など。リフォームサイトでも1万7,127件（12/10公表） → 該当したら: 不審なメールに注意</li>
+<li><b>全国銀行個人信用情報センター（全銀協、12/10公表）</b><span class="n">約12万4千人</span>氏名・住所・電話、一部は本人確認書類の画像や借入れ情報 → 該当したら: 個信センター名義の連絡に注意</li>
+<li><b>食べログ（グルメサイト、カカクコム、12/10公表）</b><span class="n">約8.5万件</span>氏名・メール・電話。開発用の環境に侵入 → 該当したら: 食べログをかたる連絡に注意</li>
+<li><b>NTT西日本「証明書発行サービス」（191校が導入）</b><span class="n">件数は調査中</span>学生・卒業生の在籍・卒業証明書が不正にダウンロードされたおそれ → 該当したら: 大学の案内を確かめる</li>
+</ul>
+<p class="ex"><b>たとえると</b>店の帳簿は金庫に入れていたのに、出入りの業者が使う裏口の鍵を破られたような状況です。</p>
+<p class="act"><b>やること</b>利用者: 参加したイベントの主催者や各社をかたるメール・SMS・電話のリンクは開かず、公式サイトで確かめる。管理者: 【計画】外部サービスの管理用アカウントに、2段階認証とログイン試行回数の制限を設ける。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>eventosでイベントに申し込んだ人（74社分）、カインズの会員、9/14以降に個信センターへネットで本人申告・開示を申し込んだ人、食べログの利用者や掲載店、NTT西日本のサービスを導入した大学などの学生・卒業生が対象になり得ます。</p>
+<ul class="todo"><li>カインズの連絡は info@ma.cainz.com から届く。カインズはパスワードやカード番号を聞かないとしている</li><li>個信センターはネットの受付を止めている。急ぎの本人申告は郵送で申し込む</li><li>東京ディズニーリゾートは、パークチケットとプレミアアクセスは対象外としている。対象サービスは公式の案内で確かめる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="vite-dev-server-kev" data-sev="high" data-tag="重大" data-short="開発ツールViteに悪用">
+<header><span class="sev">ヤバい</span><h3>Web開発ツール「Vite」の穴に悪用。ネットに公開した開発用サーバーが乗っ取られる</h3></header>
+<p class="what">Webアプリの開発で広く使われる道具<span class="pn">Vite</span>の穴が攻撃に使われています。米政府機関<span class="pn">CISA</span>は12/11、悪用確認済みリストKEVに載せました。開発用サーバーをネットから見える状態にしていると、乗っ取られる恐れがあります。</p>
+<p class="what">対象は、開発用サーバーを外部に公開する設定にしている場合だけです。米<span class="pn">Palo Alto Networks</span>の調査部門は、侵入後に遠隔操作ツールを仕込む攻撃を観測しました。</p>
+<p class="ex"><b>たとえると</b>作業中の工房の扉を通りに開けっぱなしにして、道具ごと乗っ取られたような話です。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-140097（CVSS 9.1）。ファイルの読み出しや命令の実行ができる</dd>
+<dt>直った版</dt><dd>vite 8.3.7・8.2.5・8.1.7・7.3.8・6.4.6、vite-plus 1.5.1</dd>
+<dt>対象の条件</dt><dd>--host または server.host で開発用サーバーをネットワークに公開している場合。KEVの期限は12/14</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（開発者の対応を待つ）。管理者: 【今日中】Viteを修正版に更新し、開発用サーバーをネットに公開していないか確かめる。公開していた端末は侵入の跡を調べる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>ViteでWebアプリを開発し、開発用サーバーを社外から見える状態にしていた人・会社が対象です。</p>
+<ul class="todo"><li>package-lock.jsonなどで、Viteの版が修正版以降か確かめる</li><li>開発用サーバーの設定にhostの指定がないか、クラウドの開発環境でポートが外に開いていないか確かめる</li><li>公開していた端末で、curlやPowerShellの不審な実行、見覚えのない.exeやSSHの鍵がないか確かめる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="secom-cert-serial-revoke" data-sev="mid" data-tag="盲点" data-short="サーバー証明書14万件失効">
+<header><span class="sev">注意</span><h3>国内サイトの証明書、約14万件が12/19までに失効へ。セコム系の発行で番号の作り方に不備、JPRSの一部も</h3></header>
+<p class="what">暗号化通信の身分証にあたるサーバー証明書などを発行する<span class="pn">セコムトラストシステムズ</span>で、番号の作り方に不備が見つかりました。有効な約14万件が12/19までに失効する予定で、入れ替えないとサイトやメールでエラーが出る恐れがあります。</p>
+<p class="what">大学などに証明書を配る<span class="pn">国立情報学研究所</span>（NII）は12/12、すぐの再発行を求めました。番号が予測できただけで、鍵は漏れていないとしています。対象は、ドメイン管理の<span class="pn">JPRS</span>名義の証明書を含む15の発行元です。</p>
+<p class="ex"><b>たとえると</b>免許証の番号の付け方に決まり違反が見つかり、中身は正しくても一斉に作り直すような話です。</p>
+<dl class="facts">
+<dt>対象</dt><dd>11/5より前に発行された、セコムパスポート for Web OV・SR3.0、NII Open Domain CA - G7/G8、JPRSのOV・DV系などのサーバー証明書と一部のS/MIME証明書</dd>
+<dt>件数</dt><dd>有効な証明書14万3,179件（11/30時点、セコムの報告）</dd>
+<dt>期限</dt><dd>12/19（土）までに失効。NIIは、間に合わない場合12/15 12:00までの連絡を求めている</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（サイト側の対応を待つ）。管理者: 【今週中】自社サイトの証明書の発行元と発行日を確かめ、対象なら再発行して入れ替える。</p>
+</article>
+
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>
+
+<article class="topic" data-id="openai-gpt-6-3-astra" data-sev="low" data-tag="話題" data-short="GPT-6.3が登場">
+<header><span class="sev">注目</span><h3>OpenAIが「GPT-6.3 Astra」を公開。音声や動画をそのまま理解し、1つの仕事に丸1日かけるモードも</h3></header>
+<p class="what">米<span class="pn">OpenAI</span>は12/11（米国時間）、新しいAIモデル<span class="pn">GPT-6.3 Astra</span>を公開しました。音声や動画を、文字に起こさずにそのまま理解できます。対話AIの<span class="pn">ChatGPT</span>の有料プランと、開発支援AIの<span class="pn">Codex</span>で順に使えるようになります。</p>
+<p class="what">CodexとAPIには、1つの依頼に1日以上かけて試行を重ねる「persistent mode」が加わりました。APIの料金は前の版と同じです。</p>
+<p class="ex"><b>たとえると</b>会議の録画を渡すと、見て聞いて要点をまとめてくれる秘書のような進化です。</p>
+<dl class="facts">
+<dt>使えるプラン</dt><dd>Plus・Pro・Business・Edu・Enterprise（無料プランの記載なし）</dd>
+<dt>API料金</dt><dd>入力100万トークンあたり$8、出力$40（前の版から据え置き）</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 有料プランなら、会議の録画や音声メモの要約に試してみる。管理者: 【計画】長時間動くAIに任せる作業の範囲と、承認が要る操作を決めておく。</p>
+</article>
+
+<script type="application/json" id="post-terms">[{"term": "eventos", "aliases": [], "full": "", "short": "イベント運営の受付サービス", "long": "ブレイブソフトが提供する、イベントの申込・チケット販売・受付・顧客管理をまとめて行うクラウドサービス。多くの企業が使うため、管理画面が破られると複数社の参加者情報が一度に漏れる。"}, {"term": "ANA Pay", "aliases": [], "full": "", "short": "ANAのスマホ決済サービス", "long": "ANAが提供する、スマホで支払いやチャージができる決済サービス。マイルとも連動するため、会員の仕組みが止まるとチャージやコード決済も使えなくなる。"}, {"term": "個信センター", "aliases": ["全国銀行個人信用情報センター"], "full": "", "short": "銀行のローン情報の登録機関", "long": "全国銀行協会が運営する、ローンやクレジットの借入れ状況を登録・照会する機関。本人確認書類や借入れ情報を扱うため、漏れるとなりすましや詐欺に悪用される恐れがある。"}, {"term": "管理用アカウント", "aliases": ["管理者アカウント"], "full": "", "short": "システムを管理するためのID", "long": "サービスの設定変更やデータの閲覧など、強い権限を持つログインID。破られると全データに手が届くため、2段階認証や試行回数の制限で守る必要がある。"}, {"term": "証明書発行サービス", "aliases": [], "full": "", "short": "大学の証明書をネットで出す仕組み", "long": "学生や卒業生が在籍・卒業証明書などをネットで申し込み、コンビニやPDFで受け取れる仕組み。多くの学校が同じサービスを使うため、1か所の侵入で多くの学校に影響が出る。"}, {"term": "Vite", "aliases": ["vite", "vite-plus"], "full": "", "short": "Webアプリ開発の定番ツール", "long": "Webアプリを作るときに、画面の確認やファイルのまとめ作業を速く行う開発ツール。開発用サーバーを外に公開していると、穴を突かれて開発者の端末ごと乗っ取られる恐れがある。"}, {"term": "開発用サーバー", "aliases": ["開発サーバー", "dev server"], "full": "", "short": "作りかけのアプリを試す仮のサーバー", "long": "開発中のアプリを手元で動かして確かめるための仮のサーバー。本来は自分の端末だけで使うもので、ネットに公開すると守りが弱いため攻撃の入口になりやすい。"}, {"term": "遠隔操作ツール", "aliases": ["遠隔操作のツール"], "full": "", "short": "離れた場所から端末を操る道具", "long": "攻撃者が侵入した端末に仕込み、外から命令を送って操るためのプログラム。仕込まれると情報を盗まれたり、社内の別の端末へ攻撃を広げられたりする。"}, {"term": "PowerShell", "aliases": [], "full": "", "short": "Windowsの命令実行の道具", "long": "Windowsに入っている、命令を打ち込んで操作や自動化を行う道具。管理に便利な反面、攻撃者も侵入後にプログラムの取得や実行に使うため、不審な実行は侵入の手がかりになる。"}, {"term": "curl", "aliases": [], "full": "", "short": "ネットからデータを取る命令", "long": "コマンドでWebサイトなどに接続し、データを送受信する道具。開発でよく使われるが、攻撃者が侵入後に不正なプログラムを取り込む用途にも使う。"}, {"term": "package-lock.json", "aliases": [], "full": "", "short": "使う部品の版を記録したファイル", "long": "JavaScriptのアプリで、使っている外部の部品とその版を記録するファイル。どの版のViteなどが入っているかを確かめるときに見る。"}, {"term": "サーバー証明書", "aliases": ["SSL/TLSサーバー証明書", "電子証明書"], "full": "", "short": "サイトの身分証になる電子データ", "long": "Webサイトが本物であることを示し、通信を暗号化するための電子的な身分証。発行元の不備で失効すると、ブラウザーやメールでエラーが出てサービスが使えなくなる。"}, {"term": "失効", "aliases": [], "full": "", "short": "証明書を期限前に無効にすること", "long": "有効期限の前でも、問題が見つかった証明書を発行元が無効にすること。期限切れの監視だけでは気付きにくく、入れ替えが遅れるとサイトが急に使えなくなる。"}, {"term": "発行元", "aliases": ["認証局", "CA"], "full": "Certificate Authority", "short": "証明書を発行する機関", "long": "サーバー証明書などを審査して発行する機関や仕組み。発行の手順に不備があると、その発行元が出した証明書がまとめて作り直しになる。"}, {"term": "S/MIME", "aliases": ["S/MIME証明書"], "full": "Secure/Multipurpose Internet Mail Extensions", "short": "メールの暗号化・署名の方式", "long": "メールに電子署名を付けたり暗号化したりする方式と、そのための証明書。入れ替えても、過去のメールを読むために古い証明書と鍵は残しておく必要がある。"}, {"term": "NII", "aliases": ["国立情報学研究所"], "full": "National Institute of Informatics", "short": "大学向けの情報基盤を担う研究所", "long": "国立情報学研究所。大学や研究機関向けにネットワークやサーバー証明書の発行サービスを提供しており、全国の大学のサイトに影響が及ぶ。"}, {"term": "GPT-6.3 Astra", "aliases": ["gpt-6.3-astra"], "full": "", "short": "OpenAIの新しいAIモデル", "long": "OpenAIが2026年12月に公開したAIモデル。音声や動画を直接理解でき、開発向けには1つの依頼に長時間かけて取り組むモードを持つ。"}, {"term": "Codex", "aliases": ["OpenAI Codex"], "full": "", "short": "OpenAIの開発支援AI", "long": "OpenAIが提供する、プログラムの作成や修正を任せられるAIエージェント。長時間の自動作業ができるため、任せる範囲と確認の手順を決めて使う。"}, {"term": "persistent mode", "aliases": [], "full": "", "short": "AIが長時間作業し続けるモード", "long": "GPT-6.3 Astraで加わった、1つの依頼に1日以上かけて試行を重ねるモード。難しい課題の精度が上がる一方、費用や任せる操作の管理が大切になる。"}]</script>
+
+<section class="words">
+<h2>今日のキーワード</h2>
+<p><b>証明書の失効：</b>サイトの身分証にあたるサーバー証明書を、有効期限の前でも発行元が無効にすることです。今回のセコム系の証明書のように、発行の手順に不備があると一斉に失効します。期限切れの監視だけでは気付きにくいので、発行元からの連絡を見逃さず、早めに入れ替えることが大切です。</p>
+</section>
+
+<section class="src">
+<h2>出典</h2>
+<ul>
+<li><a href="https://www.aviationwire.jp/archives/356367">Aviation Wire: ANA、システム不具合でサービス停止続く 不正アクセス試行確認、貨物も滞留（12/13）</a></li>
+<li><a href="https://www.sbbit.jp/article/cont1/189250">ビジネス+IT: 全日空が会員向けサービスを一時停止、不正アクセスの試みを確認（12/13）</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/ana-unauthorized-access-mileage-cargo-service-suspension-20261213/">セキュリティ対策Lab: ANAに不正アクセスの試み、マイレージクラブや国内航空貨物サービスを停止（12/13）</a></li>
+<li><a href="https://xtech.nikkei.com/atcl/nxt/news/24/03507/">日経クロステック: ANAのマイレージシステムが停止、不正アクセス検知で</a></li>
+<li><a href="https://news.web.nhk/newsweb/na/nd-20261211de90466">NHK: イベント運営サービスに不正アクセス 約198万件漏えいのおそれ（12/11）</a></li>
+<li><a href="https://www.prsol.cc/2026/12/12/disney-eventos-breach-1980000-supply-chain-analysis/">PRSOL:CC: eventos侵入で198万件流出恐れ、ディズニー運営も被害公表（12/12）</a></li>
+<li><a href="https://mediadogs.jp/2026/12/12/tokyo-disney-resort-eventos-unauthorized-access/">mediadogs: 東京ディズニーリゾートの一部サービスで顧客情報に漏えいの可能性（12/12）</a></li>
+<li><a href="https://www.cainz.co.jp/news/19318/">カインズ: 第三者による不正アクセスに伴うお客様情報の漏えいに関するお詫びとお知らせ（第二報、12/13）</a></li>
+<li><a href="https://www.cainz.co.jp/news/19269/">カインズ: 第三者による不正アクセスに伴うお客様情報の漏えいに関するお詫びとお知らせ（12/10）</a></li>
+<li><a href="https://www.zenginkyo.or.jp/news/2026/n121001/">全国銀行協会: 全国銀行個人信用情報センターのインターネット本人申告・本人開示システムへの不正アクセス（12/10）</a></li>
+<li><a href="https://www.techno-edge.net/article/2026/12/11/5977.html">テクノエッジ: 食べログの開発環境に不正アクセス、約8.5万件が漏えいのおそれ（12/11）</a></li>
+<li><a href="https://mediadogs.jp/2026/12/11/ntt-west-certificate-service-unauthorized-access/">mediadogs: NTT西日本の「証明書発行サービス」に不正アクセス（12/11）</a></li>
+<li><a href="https://news.yahoo.co.jp/articles/d3b24d3d48a504b684637b8407dad993701a89e1">共同通信: 証明書発行サービス停止 NTT西、不正アクセスか（12/11）</a></li>
+<li><a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html">The Hacker News: Hackers Exploit Critical Vite Flaw to Deploy Havoc（12/11）</a></li>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog">CISA: CISA Adds One Known Exploited Vulnerability to Catalog（12/11）</a></li>
+<li><a href="https://certs.nii.ac.jp/news/20261212">国立情報学研究所: 【重要】証明書の失効と再発行のお願い（シリアル番号生成の不備について）（12/12）</a></li>
+<li><a href="https://www.secomtrust.net/topics/2026/901277bb7b46884c55d60beaa938d94934c55b5a/">セコムトラストシステムズ: SSL/TLSサーバー証明書の一部におけるシリアル番号生成の不備と失効・切り替えのお願い（12/12）</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/secom-nii-upki-certificate-serial-number-ation-20261212/">セキュリティ対策Lab: セコムトラストシステムズの電子証明書発行に不備、約14万3,000件が失効対象に（12/12）</a></li>
+<li><a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI: Introducing GPT-6.3 Astra</a></li>
+<li><a href="https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode">VentureBeat: OpenAI launches GPT-6.3 Astra（12/11）</a></li>
+</ul>
+</section>
