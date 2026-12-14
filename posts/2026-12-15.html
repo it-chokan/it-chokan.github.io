@@ -1,0 +1,115 @@
+<!--meta {"date":"2026-12-15","title":"Instagramなど世界で障害／ヨドバシ1,043万件など漏えい／T:DeepSeek新版、パソコン操作","summary":"Metaのアプリで世界的な障害。Azureも日本に影響。お名前.comなどのレンタルサーバーが全サーバーを停止。ヨドバシ1,043万件など漏えい。DeepSeek新版。","window":"12/14 05:30 〜 12/15 05:30 JST","sns":{"hook":"Instagramなど世界で障害","hook_yomi":"インスタグラムなど世界で障害","items":[{"voice":"インスタが急に開かなくなったの、私だけ？","fix":"送れたか確かめて必要なら再送","say":"メタのインスタグラムなどで世界的な障害。今は解決済み。送れなかった投稿は確かめて。"},{"voice":"ヨドバシで買い物したけど、私のメールも？","fix":"ヨドバシを名乗るメールは開かない","say":"ヨドバシカメラでメールアドレス1043万件が漏えい。名乗るメールのリンクは押さないで。"},{"voice":"AIがパソコンを代わりに操作してくれる？","fix":"パソコン作業をAIに任せる","say":"中国のディープシークがエーアイの新版を公開。パソコン操作が得意になりました。"}]},"scores":[{"id":"meta-apps-outage-1214","P":25,"F":16,"S":35,"U":5,"bonus":15,"total":96},{"id":"azure-storage-outage-1214","P":20,"F":16,"S":35,"U":5,"bonus":15,"total":91},{"id":"gmo-rental-server-stop","P":20,"F":24,"S":35,"U":5,"bonus":0,"total":84},{"id":"yodobashi-wantedly-leak","P":20,"F":16,"S":35,"U":10,"bonus":0,"total":81},{"id":"nemesiis-jpcert-ai-attack","P":10,"F":16,"S":35,"U":0,"bonus":10,"total":71},{"id":"deepseek-v4-1-flash-1214","P":20,"F":16,"S":35,"U":5,"bonus":0,"total":76}],"score_max":96,"tag":"Instagram","candidates":[{"id":"cybozu-remote-service-jvn","title":"サイボウズ リモートサービスに停止の穴（JVN）","P":0,"F":16,"S":18,"U":0,"bonus":10,"total":44,"why":"枠"},{"id":"etherscan-nemesiis-breach","title":"Etherscan、NemesIISの穴で一部サーバーに侵入","P":10,"F":16,"S":18,"U":0,"bonus":0,"total":44,"why":"枠"},{"id":"m365-westeurope-dns","title":"Microsoft 365、西欧のDNS障害でTeamsなど不調","P":10,"F":24,"S":8,"U":0,"bonus":0,"total":42,"why":"枠"},{"id":"hcp-terraform-down","title":"HCP Terraformが週末から停止","P":10,"F":8,"S":18,"U":0,"bonus":0,"total":36,"why":"足切り"}],"yomi":{"Instagram":"インスタグラム","Meta":"メタ","Facebook":"フェイスブック","WhatsApp":"ワッツアップ","Microsoft":"マイクロソフト","Azure":"アジュール","GMO":"ジーエムオー","com":"コム","ConoHa WING":"コノハウィング","Windows":"ウィンドウズ","NemesIIS":"ネメシス","JPCERT":"ジェイピーサート","CC":"シーシー","AI":"エーアイ","DeepSeek":"ディープシーク","Web":"ウェブ","DeepSeek-V4.1-Flash-1214":"ディープシークブイヨンテンイチフラッシュ1214"}} -->
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>
+
+<article class="topic" data-id="meta-apps-outage-1214" data-sev="mid" data-tag="重大" data-short="Metaのアプリで世界障害">
+<header><span class="sev">注意</span><h3>InstagramなどMetaのアプリで世界的な障害。日曜の昼すぎから、ThreadsやAIのMuseも使いにくく</h3></header>
+<p class="what">米<span class="pn">Meta</span>のアプリ<span class="pn">Instagram</span>や<span class="pn">Facebook</span>、<span class="pn">WhatsApp</span>などで、12/14の13時ごろから世界的な障害が起き、日本でも投稿や読み込みができない人が出ました。Metaの状況ページでは、その後「解決」と表示されています。</p>
+<p class="what">文章SNSの<span class="pn">Threads</span>やAIアシスタントの<span class="pn">Muse</span>も影響を受けました。Metaは原因を公表していません。</p>
+<p class="ex"><b>たとえると</b>いつもの待ち合わせ場所が急に閉まり、仲間と連絡が取れなくなったような状態です。</p>
+<p class="act"><b>やること</b>利用者: 送ったはずのメッセージや投稿が届いているか確かめ、必要なら送り直す。障害のおわびをうたうDMのリンクは押さない。</p>
+</article>
+
+<article class="topic" data-id="azure-storage-outage-1214" data-sev="mid" data-tag="重大" data-short="Azureで障害、日本も影響">
+<header><span class="sev">注意</span><h3>MicrosoftのクラウドAzureで世界的な障害、日本の地域にも影響。約11時間で復旧</h3></header>
+<p class="what"><span class="pn">Microsoft</span>のクラウド<span class="pn">Azure</span>で、12/14の2時20分ごろからデータ保管の仕組みの一部が使えなくなり、日本を含む複数の地域に影響が出ました。13時30分ごろに復旧しています。</p>
+<p class="what">保管用サーバーを管理するプログラムが止まったのが原因です。Microsoftは直前の更新が関係した可能性があるとし、攻撃の形跡はないとしています。</p>
+<p class="ex"><b>たとえると</b>倉庫の管理係が一斉に倒れ、荷物はあるのに出し入れできなくなったような状態です。</p>
+<dl class="facts">
+<dt>止まったもの</dt><dd>Azure Storageの一部と、それを使う仮想マシンやデータベースなど（関連サービスは少なくとも12）</dd>
+<dt>日本の地域</dt><dd>東日本・西日本の両方に障害の案内が出た</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（サービス側の対応を待つ）。管理者: 【今日中】AzureのService Healthで自社の環境が対象だったか確かめ、失敗した処理やバックアップをやり直す。</p>
+</article>
+
+<article class="topic" data-id="gmo-rental-server-stop" data-sev="high" data-tag="重大" data-short="お名前.comなど全サーバー停止">
+<header><span class="sev">ヤバい</span><h3>お名前.comとConoHa WINGのレンタルサーバーが全停止。不正アクセスで、多くのサイトが表示できず</h3></header>
+<p class="what"><span class="pn">GMOインターネット</span>は、不正アクセスを受けて<span class="pn">お名前.com レンタルサーバー</span>と<span class="pn">ConoHa WING</span>の全サーバーを12/13から止めています。そこで動く会社や個人のサイトが表示できず、12/15夕方から順に再開する予定です。</p>
+<p class="what">再開時は新しいサーバーに、侵入を検知した12/12 19:50より前のバックアップを戻します。顧客の個人情報の漏えいは確認されていませんが、サーバー内のデータが見られたかは調査中です。</p>
+<p class="ex"><b>たとえると</b>大家さんが建物ごと閉めて、数日前の状態を別の建物に再現するような対応です。</p>
+<dl class="facts">
+<dt>止まっているもの</dt><dd>サイトの表示、SSH・FTP、Webメール、phpMyAdmin、管理画面</dd>
+<dt>メール</dt><dd>12/13 19時に送受信を再開（一部の環境を除く）。停止中のメールは戻ったり遅れたりした可能性</dd>
+<dt>再開</dt><dd>12/15夕方から順次。時刻は利用者ごとにメールで知らせる</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（サイト側の対応を待つ）。管理者: 【今日中】再開のメールで時刻を確かめ、再開後は12/12夜以降の更新を入れ直す。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>お名前.com レンタルサーバー（ベーシック・RS・AIホームページパック）とConoHa WINGで、サイトやメールを動かしている人・会社が対象です。</p>
+<ul class="todo"><li>サイトが見られない間のお知らせを、SNSや別の仮ページで出す</li><li>停止中に送ったメールが届いたか、取引先に確かめる</li><li>再開後、CMSの管理者アカウントや見覚えのないファイル・設定の変更がないか確かめ、不審なら事業者の案内に沿ってパスワードを変える</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="yodobashi-wantedly-leak" data-sev="high" data-tag="漏洩" data-short="漏えいまとめ 2件">
+<header><span class="sev">ヤバい</span><h3>ヨドバシカメラでメールアドレス1,043万件、ウォンテッドリーは経歴なども。個人情報の漏えい公表まとめ（2件）</h3></header>
+<p class="what">家電量販店の<span class="pn">ヨドバシカメラ</span>は12/14、外部サービスとつなぐ仕組みに不正アクセスを受け、メールアドレス1,043万件の漏えいを公表しました。今日の2件はどちらもサーバーへの侵入で、会社を名乗る偽メールへの注意が呼びかけられています。</p>
+<ul class="leaks">
+<li><b>ヨドバシカメラ（家電量販店）</b><span class="n">1,043万2,119件</span>メールアドレスのみ。外部サービスとの連携の仕組みに侵入 → 該当したら: ヨドバシを名乗るメールに注意</li>
+<li><b>Wantedly（ビジネスSNS、ウォンテッドリー、12/13公表・12/14第2報）</b><span class="n">勤務先・役職6,156件ほか</span>メール・経歴など、採用管理のWantedly Hireの担当者情報も。機能の穴からサーバーに侵入 → 該当したら: 偽のメール・SMSに注意</li>
+</ul>
+<p class="ex"><b>たとえると</b>名簿の本体ではなく、取引先とやり取りする窓口から写しを抜き取られたような状況です。</p>
+<p class="act"><b>やること</b>利用者: ヨドバシやWantedlyを名乗るメール・SMSのリンクは開かず、公式アプリで確かめる。管理者: 【計画】外部サービスとの連携に使う仕組みと認証情報を洗い出し、使っていないものは止める。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>ヨドバシカメラにメールアドレスを登録している人（12/14から個別にメールで連絡）と、Wantedlyの利用者、Wantedly Hireを使う企業の担当者が対象になり得ます。</p>
+<ul class="todo"><li>ヨドバシは、メールでカード番号・パスワード・暗証番号を聞くことはないとしている。問い合わせは0120-585-876（10〜18時）</li><li>ヨドバシは本物のメールを見分けやすくするBIMIを導入するとしている。それまでは差出人だけで判断しない</li><li>Wantedlyは今週から来週にかけて順にサービスを再開する予定。パスワードをメール・SMS・電話で聞くことはないとしている</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="nemesiis-jpcert-ai-attack" data-sev="high" data-tag="続報" data-short="【続報】NemesIIS国内で侵入">
+<header><span class="sev">ヤバい</span><h3>【続報】.NETの穴「NemesIIS」、国内のWebサーバーで侵入を確認。攻撃者はAIエージェントで自動化</h3></header>
+<p class="what">前号まででお伝えしたWindowsの部品の穴<span class="pn">NemesIIS</span>について、<span class="pn">JPCERT/CC</span>は12/14、国内のWebサーバーへの侵入を確認したと公表しました。攻撃者はAIエージェントを使い、侵入から情報の持ち出しまでを数時間で進めていました。</p>
+<p class="what">攻撃者は国内のIISサーバーを検索サービスで探し、約1万件のリストを作っていました。侵入後はパスワードを盗み、NASやデータベースのバックアップまで探っています。</p>
+<p class="ex"><b>たとえると</b>泥棒がロボットに地図づくりと鍵開けを任せ、ひと晩で何軒も回ったような話です。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-142748（.NET Framework、12/10号・12/11号で既報）。EPSS 0.9999</dd>
+<dt>確認された侵入</dt><dd>1万件のリストで3件、別の145台で2件の痕跡</dd>
+<dt>侵入の目印</dt><dd>「乱数.aspx」という名前のファイル</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（管理者の対応を待つ）。管理者: 【今日中】IISサーバーに12月の修正が入っているか確かめ、見覚えのない数字名の.aspxファイルがないか調べる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>ネットに公開したIISのWebサーバー（ASP.NETのサイト）を動かしている会社が対象です。</p>
+<ul class="todo"><li>JPCERT/CCのブログにある攻撃元のIPアドレス2件が、Webサーバーの記録にないか確かめる</li><li>侵入が疑われるサーバーで使っていた管理者のパスワードを変える</li><li>NASやデータベースのバックアップに、不審なアクセスや持ち出しの跡がないか確かめる</li></ul>
+</section>
+</article>
+
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>
+
+<article class="topic" data-id="deepseek-v4-1-flash-1214" data-sev="low" data-tag="話題" data-short="DeepSeek新版が登場">
+<header><span class="sev">注目</span><h3>中国DeepSeekがAIの新版を公開。パソコン操作の力が伸び、中身も無償で公開</h3></header>
+<p class="what">中国のAI企業<span class="pn">DeepSeek</span>は12/14、AIモデルの新版<span class="pn">DeepSeek-V4.1-Flash-1214</span>を公開しました。画面を見てのパソコン操作や長い作業の力が伸び、Web版・アプリ・APIで使えます。</p>
+<p class="what">モデルの中身（重み）は、自由に使えるMITライセンスで公開されました。API料金は据え置きです。</p>
+<p class="ex"><b>たとえると</b>聞かれたことに答えるだけの係が、自分でマウスを動かす新人アシスタントに育ったような進化です。</p>
+<dl class="facts">
+<dt>使える場所</dt><dd>Web版・アプリ・API（API名はdeepseek-flashのまま）。重みはHugging Faceなどで公開</dd>
+<dt>注意</dt><dd>自社で動かすには大型GPUが複数必要。米政府は調達で利用を制限している</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 仕事の情報を入れる前に、会社の利用ルールを確かめる。管理者: 【計画】海外のAIサービスを使ってよいかと、自社内で動かす場合の条件を決めておく。</p>
+</article>
+
+<script type="application/json" id="post-terms">[{"term":"Azure","aliases":["Microsoft Azure"],"full":"","short":"Microsoftのクラウドサービス","long":"Microsoftが提供する、サーバーや保存領域などをネット越しに借りられるクラウド。多くの企業やサービスが使うため、止まると関係ないように見えるアプリまで使えなくなる。"},{"term":"Azure Storage","aliases":[],"full":"","short":"Azureのデータ保管サービス","long":"Azureでファイルやディスクの中身を保管する仕組み。仮想マシンやデータベースもこれを土台にしているため、止まると多くのサービスがまとめて動かなくなる。"},{"term":"Service Health","aliases":["Azure Service Health"],"full":"","short":"Azureの障害の影響を確かめる画面","long":"Azureの管理画面で、自社の契約している環境が障害の対象になったかを確かめられる機能。全体の状況ページより正確に、自社への影響と対応を知ることができる。"},{"term":"お名前.com レンタルサーバー","aliases":["お名前.com"],"full":"","short":"GMOのレンタルサーバー","long":"GMOインターネットが提供する、サイトやメールを動かすためのサーバーを借りられるサービス。多くの中小企業や個人が使うため、止まると多数のサイトが一度に見られなくなる。"},{"term":"ConoHa WING","aliases":[],"full":"","short":"GMOの高速レンタルサーバー","long":"GMOインターネットが提供するレンタルサーバー。WordPressのサイトなどを手軽に動かせるため個人や企業に広く使われ、停止するとサイト表示やメールに影響が出る。"},{"term":"FTP","aliases":[],"full":"File Transfer Protocol","short":"サーバーにファイルを送る方式","long":"手元のパソコンとサーバーの間でファイルをやり取りする古くからの方式。サイトの更新に使われるが、パスワードが盗まれると中身を書き換えられる入口になる。"},{"term":"phpMyAdmin","aliases":[],"full":"","short":"データベースを操作する管理画面","long":"Webブラウザーからデータベースの中身を見たり変えたりできる管理ツール。レンタルサーバーで広く使われ、破られると会員情報などを丸ごと抜かれる恐れがある。"},{"term":"バックアップ","aliases":[],"full":"","short":"データの予備のコピー","long":"障害や攻撃に備えて、データを別の場所に写しておくこと。いつの時点の写しかで戻せる内容が決まり、攻撃者に先に壊されると復旧できなくなるため守りも大切。"},{"term":"Wantedly Hire","aliases":[],"full":"","short":"Wantedlyの採用管理サービス","long":"ウォンテッドリーが企業向けに提供する、応募者や選考の情報をまとめて管理する仕組み。採用担当者の連絡先なども入っているため、漏れると担当者を狙った詐欺に使われ得る。"},{"term":"BIMI","aliases":[],"full":"Brand Indicators for Message Identification","short":"本物のメールにロゴを出す仕組み","long":"なりすまし対策を済ませた送信者のメールに、受信画面で企業のロゴを表示する仕組み。偽メールとの見分けがつきやすくなり、フィッシング対策として導入が進んでいる。"},{"term":".aspx","aliases":["aspxファイル"],"full":"","short":"IISで動くWebページのファイル","long":"IISとASP.NETで動くWebページのファイル形式。攻撃者が侵入後に置くと、外から命令を送ってサーバーを操る裏口になるため、見覚えのないものは要注意。"},{"term":"IPアドレス","aliases":["IP"],"full":"Internet Protocol address","short":"ネット上の住所にあたる番号","long":"ネットにつながる機器を見分けるための番号。攻撃に使われた番号が公表されたら、自社の記録と照らし合わせることで侵入されたかどうかの手がかりになる。"},{"term":"MITライセンス","aliases":["MIT License"],"full":"MIT License","short":"自由に使える緩い利用条件","long":"著作権表示を残せば、商用も改変も再配布も自由にできるソフトの利用条件。AIモデルに使われると、企業が自社内で動かしたり作り変えたりしやすくなる。"},{"term":"DM","aliases":["ダイレクトメッセージ"],"full":"Direct Message","short":"SNSの個人あてメッセージ","long":"SNSで特定の相手だけに送るメッセージ。障害や当選をかたる偽のDMでリンクを踏ませ、パスワードを盗む手口が多いため、心当たりのないものは開かない。"},{"term":"管理者アカウント","aliases":["管理用アカウント"],"full":"","short":"サイトを管理する強い権限のID","long":"サイトやシステムの設定を変えたり中身を書き換えたりできる、強い権限のログインID。乗っ取られると改ざんや情報の持ち出しに使われるため、侵入後は真っ先に確かめる。"}]</script>
+
+<section class="words">
+<h2>今日のキーワード</h2>
+<p><b>バックアップの時点：</b>データの予備のコピーが「いつの状態か」のことです。お名前.comなどの再開では、侵入に気付く前の写しを戻すため、それ以降に更新した内容は消えます。攻撃のあとで写しを取っても汚れている恐れがあるので、定期的に、本体とは別の場所に取っておくことが大切です。</p>
+</section>
+
+<section class="src">
+<h2>出典</h2>
+<ul>
+<li><a href="https://rocketnews24.com/2026/12/14/2879512/">ロケットニュース24: Metaで不具合、Instagram・Threads・Facebook・Museが不調（12/14）</a></li>
+<li><a href="https://itmedia.co.jp/aiplus/article/2612/14/2000004002">ITmedia AI+: 「Instagram」「Muse」などで障害か 不具合の報告相次ぐ（12/14）</a></li>
+<li><a href="https://metastatus.com/">Meta Status</a></li>
+<li><a href="https://finance.biggo.jp/news/860b5dc5-3257-47f2-b99c-987e4559ee88">BigGo: MetaのWhatsApp・Instagram・Facebookで接続障害（12/14）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/14/2000003989/">ITmedia NEWS: Microsoft Azureで大規模障害、日本にも影響（12/14）</a></li>
+<li><a href="https://azure.status.microsoft/en-us/status/history/">Microsoft: Azure status history</a></li>
+<li><a href="https://tech-noisy.com/2026/12/14/gmo-azure-meta-outage-2026/">TECH NOISY: お名前.com・ConoHa WINGが全サーバー停止、AzureとMetaでも障害（12/14）</a></li>
+<li><a href="https://internet.gmo/info/news/3/">GMOインターネット: 「お名前.com レンタルサーバー」「ConoHa WING」への第三者による不正アクセスとサービスの停止に関するお知らせ（12/14）</a></li>
+<li><a href="https://internet.gmo/info/news/4/">GMOインターネット: サービス再開のお知らせ（12/15）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/14/2000003995/">ITmedia NEWS: GMO系「お名前.com レンタルサーバー」全サーバ停止（12/14）</a></li>
+<li><a href="https://internet.watch.impress.co.jp/docs/news/2164487.html">INTERNET Watch: GMOインターネット、不正アクセス調査のため「お名前.comレンタルサーバー」「ConoHa」を停止</a></li>
+<li><a href="https://global.yodobashi/announcement/2382/">ヨドバシカメラ: 不正アクセスによるメールアドレス漏えいに関するお詫びとお知らせ（12/14）</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/yodobashi-camera-email-data-breach-10432119/">セキュリティ対策Lab: ヨドバシカメラにサイバー攻撃、1,043万2,119件のメールアドレスが漏洩</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/14/2000004016/">ITmedia NEWS: ウォンテッドリーへの不正アクセス、第2報（12/14）</a></li>
+<li><a href="https://blogs.jpcert.or.jp/ja/2026/12/ai_using_nemesiis.html">JPCERT/CC Eyes: AIエージェントを用いた.NET Frameworkの脆弱性（CVE-2026-142748）の悪用事例（12/14）</a></li>
+<li><a href="https://api-docs.deepseek.com/zh-cn/updates/">DeepSeek: 更新日志（V4.1-Flash-1214）</a></li>
+<li><a href="https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control">VentureBeat: DeepSeek V4.1-Flash-1214 arrives as open weights under MIT License（12/14）</a></li>
+</ul>
+</section>
