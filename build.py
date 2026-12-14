@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Build the static site into _site/. (v22)
+"""Build the static site into _site/. (v23)
+v23: もっとIT朝刊 /motto/ (motto/YYYY-MM-DD.html = <!--meta {json}--> + body fragment, written by the VPS task it-chokan-motto)
+     -> /motto/<date>.html wrapped with head/foot + /motto/ list + band under the issue cover + footer link + sitemap.
 v22: 号外「個人情報 漏えい年表」/leaks/ (every <ul class="leaks"> line, newest first, search + filter chips,
      static/leaks.js) + /leaks/<monday>.html (week, biggest first, for the Saturday 11:00 SNS post) + /leaks/leaks.json
      (data for the VPS gogai video) / band under the cover of every issue (this week N leaks) / footer link.
@@ -310,7 +312,7 @@ def head(title, desc, url, rel, og_type="article", extra="", robots=""):
 """
 
 def foot(rel):
-    return f"""<footer>記事は公開時点の情報です。対応する前に、出典の公式発表を確認してください。黄色いマーカーの用語はタップで解説が出ます。<br><a href="{rel}archive/">バックナンバー</a> ・ <a href="{rel}glossary/">用語集</a> ・ <a href="{rel}weekly/">週まとめ</a> ・ <a href="{rel}leaks/">漏えい年表</a> ・ <a href="{rel}kun/">IT朝刊くん</a> ・ <a href="{rel}about.html">このサイトについて</a></footer>
+    return f"""<footer>記事は公開時点の情報です。対応する前に、出典の公式発表を確認してください。黄色いマーカーの用語はタップで解説が出ます。<br><a href="{rel}archive/">バックナンバー</a> ・ <a href="{rel}glossary/">用語集</a> ・ <a href="{rel}weekly/">週まとめ</a> ・ <a href="{rel}leaks/">漏えい年表</a> ・ <a href="{rel}motto/">もっとIT朝刊</a> ・ <a href="{rel}kun/">IT朝刊くん</a> ・ <a href="{rel}about.html">このサイトについて</a></footer>
 </div></body></html>"""
 
 SHEET = """<div class="sheet" id="sheet" hidden role="dialog" aria-live="polite"><div class="in">
@@ -476,6 +478,7 @@ def render_issue(p, rel, url, gl_json, is_top=False, extra_head="", latest=None,
     page += corrections_html(p)
     page += cover
     page += leak_band(rel, LEAKS, p["date"])   # v22
+    page += motto_band(rel, p["date"])   # v23
     page += counter_html(rel)
     page += toc + tabs
     page += f'<div id="article">{body}</div>\n'
@@ -1337,6 +1340,95 @@ def build_kun():
     return [(url, "")]
 
 
+# ---- v23: もっとIT朝刊 /motto/ ----
+MOTTO = []
+MOTTO_CSS = """
+.motto-band{display:flex;align-items:center;gap:10px;background:#14213d;border:2px solid #14213d;border-radius:14px;box-shadow:3px 3px 0 #ffe14d;padding:10px 12px;color:#fff;text-decoration:none;line-height:1.5}
+.motto-band .mg{flex:none;background:#ffe14d;color:#14213d;font-weight:800;border-radius:8px;padding:2px 8px}
+.motto-band .mt{flex:1;font-size:.92rem}.motto-band .mt b{display:block;font-size:1rem}
+.motto{display:flex;flex-direction:column;gap:18px}
+.motto .card{background:var(--paper);border:2.5px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:18px}
+.motto .card h2{margin:0 0 8px;font-size:1.15rem;line-height:1.5}
+.motto .no{display:inline-block;background:var(--yellow);color:#14213d;border:2px solid var(--ink);border-radius:8px;padding:0 7px;margin-right:6px;font-family:var(--mono);font-size:.9rem}
+.motto .mbadge{display:inline-block;background:var(--ink);color:var(--yellow);font-weight:800;padding:2px 10px;border-radius:999px;font-size:.8rem}
+.motto h1{margin:6px 0 4px;font-size:1.45rem;line-height:1.45}
+.motto .lead{color:var(--muted);font-size:.92rem;margin:0}
+.motto figure{margin:10px 0 4px}.motto figure svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
+.motto figcaption{font-size:.8rem;color:var(--muted);margin-top:4px}
+.motto .tl{list-style:none;margin:0 0 0 6px;padding:0;border-left:3px solid var(--ink)}
+.motto .tl li{position:relative;padding:2px 0 8px 16px;font-size:.93rem}
+.motto .tl li::before{content:"";position:absolute;left:-8px;top:10px;width:11px;height:11px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink)}
+.motto .tl li.red::before{background:var(--pink)}
+.motto table.cmp{width:100%;border-collapse:collapse;font-size:.88rem}
+.motto table.cmp th,.motto table.cmp td{border:2px solid var(--ink);padding:6px;vertical-align:top}
+.motto table.cmp td:first-child{white-space:nowrap;font-weight:700}
+.motto table.cmp th{background:var(--yellow);color:#14213d}
+.motto .check{list-style:none;padding:0;margin:0}
+.motto .check li{padding:8px 0 8px 34px;position:relative;border-bottom:1.5px dashed var(--dot)}
+.motto .check li::before{content:"□";position:absolute;left:4px;top:4px;font-size:1.3rem;font-weight:800}
+.motto .check small{display:block;color:var(--muted)}
+.motto .know{display:grid;gap:10px}.motto .know div{border:2px solid var(--ink);border-radius:12px;padding:10px;color:#14213d}
+.motto .know .ok{background:#e9ffd0}.motto .know .ng{background:#ffe3ee}
+.motto .know h3{margin:0 0 4px;font-size:.95rem}.motto .know ul{margin:0;padding-left:1.1em;font-size:.88rem}
+.motto .src{font-size:.82rem;padding-left:1.1em}.motto .src li{margin:3px 0;word-break:break-all}
+.motto .cert{font-size:.8rem;border:2px dashed var(--ink);border-radius:10px;padding:8px 10px}
+.mlist{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px}
+.mlist a{display:block;background:var(--paper);border:2px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:12px;color:var(--ink);text-decoration:none}
+.mlist small{color:var(--muted)}
+"""
+
+def load_motto():
+    out = []
+    d = ROOT / "motto"
+    if not d.exists():
+        return out
+    for f in sorted(d.glob("*.html"), reverse=True):
+        txt = f.read_text(encoding="utf-8")
+        m = re.match(r"\s*<!--meta\s+(\{.*?\})\s*-->", txt, re.S)
+        if not m:
+            continue
+        try:
+            meta = json.loads(m.group(1))
+        except Exception:
+            continue
+        meta["slug"] = f.stem
+        meta.setdefault("date", f.stem[:10])
+        meta["body"] = txt[m.end():]
+        out.append(meta)
+    return out
+
+def motto_band(rel, day):
+    ms = [m for m in MOTTO if m["date"] <= day]
+    if not ms:
+        return ""
+    m = ms[0]
+    return (f'<a class="motto-band" href="{rel}motto/{m["slug"]}.html"><span class="mg">もっと</span>'
+            f'<span class="mt"><b>もっとIT朝刊 #{esc(str(m.get("no", "")))}</b>{esc(m.get("short") or m["title"])}</span><span>›</span></a>\n')
+
+def build_motto():
+    if not MOTTO:
+        return []
+    mdir = OUT / "motto"
+    mdir.mkdir()
+    urls = []
+    for m in MOTTO:
+        url = f"{BASE}motto/{m['slug']}.html"
+        page = head(f"{m['title']}｜もっとIT朝刊", m.get("desc", ""), url, "../")
+        page += '<article class="motto">' + m["body"] + '</article>\n' + foot("../")
+        (mdir / f"{m['slug']}.html").write_text(page, encoding="utf-8")
+        urls.append((url, m["date"]))
+    page = head(f"もっとIT朝刊｜{cfg['site_title']}", "漏えいの経路や原因を1つに絞って、IT中級者向けに図で深掘りする IT朝刊の夕方版（火・金 18:30）。", f"{BASE}motto/", "../", "website")
+    page += ('<h1 class="title"><span class="line sec">もっとIT朝刊</span></h1>\n'
+             '<p class="lead">漏えいの経路・原因を1つに絞って、図で深掘りします。毎週 火・金 18:30。原因は当事者や公的機関の公表にあるものだけを書きます。</p>\n<ul class="mlist">\n')
+    for m in MOTTO:
+        page += (f'<li><a href="{m["slug"]}.html"><small>#{esc(str(m.get("no", "")))} ・ {esc(m["date"])} ・ 経路: {esc(m.get("path", ""))}</small><br>'
+                 f'<b>{esc(m["title"])}</b></a></li>\n')
+    page += '</ul>\n' + foot("../")
+    (mdir / "index.html").write_text(page, encoding="utf-8")
+    print(f"motto: {len(MOTTO)} pages")
+    return [(f"{BASE}motto/", MOTTO[0]["date"])] + urls
+
+
 # ---- v22: 号外 漏えい年表 /leaks/ ----
 LEAKS = []
 LEAK_LI = re.compile(r"<li>(.*?)</li>", re.S)
@@ -1553,7 +1645,7 @@ def build():
     (OUT / "static" / "stamp.js").write_text(STAMP_JS, encoding="utf-8")
     (OUT / "static" / "kun.js").write_text(KUN_JS, encoding="utf-8")   # v21
     with open(OUT / "static" / "style.css", "a", encoding="utf-8") as f:   # v18
-        f.write(GL_CSS + VS_CSS + KUN_CSS + LEAK_CSS)
+        f.write(GL_CSS + VS_CSS + KUN_CSS + LEAK_CSS + MOTTO_CSS)
     make_icons()
     (OUT / "manifest.webmanifest").write_text(manifest(), encoding="utf-8")
     for f in (OUT / "static").iterdir():
@@ -1568,6 +1660,7 @@ def build():
     gl_json = json.dumps(gl_out, ensure_ascii=False).replace("</", "<\\/")
     latest = posts[0] if posts else None
     LEAKS[:] = leaks_of(posts)   # v22
+    MOTTO[:] = load_motto()   # v23
     issue_dates = sorted(p["date"] for p in posts)
 
     # issues
@@ -1658,6 +1751,7 @@ def build():
     wk_urls = build_weekly(posts)   # v19
     wk_urls += build_kun()   # v21
     wk_urls += build_leaks(posts, LEAKS)   # v22
+    wk_urls += build_motto()   # v23
 
     # sitemap + robots
     ld = latest["date"] if latest else ""
