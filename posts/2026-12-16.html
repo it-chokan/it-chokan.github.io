@@ -1,0 +1,119 @@
+<!--meta {"date": "2026-12-16", "title": "IISの穴、更新後は再起動を／名鉄観光400万件など漏えい／T:Suica改札、サーバー型へ", "summary": "NemesIISの注意喚起が更新され、更新後は再起動が必要に。vCenterとONLYOFFICEの穴に悪用。名鉄観光400万件など漏えい6件。Suica改札がサーバー型へ。", "window": "12/15 05:30 〜 12/16 05:30 JST", "sns": {"hook": "IISの穴、再起動まで必須", "hook_yomi": "アイアイエスの穴、再起動まで必須", "items": [{"voice": "更新したのに、まだ危ないの…？", "fix": "IISは更新後に本体を再起動", "say": "マイクロソフトのウェブサーバーの穴。更新するだけでなく、本体の再起動まで必要です。"}, {"voice": "旅行の予約、名鉄観光でしたかも…", "fix": "返金をかたる連絡は開かない", "say": "名鉄観光サービスなど6件で個人情報の漏えいを公表。偽の返金の連絡に注意して。"}, {"voice": "スイカの使い方、何か変わるの？", "fix": "改札は今までどおり使える", "say": "スイカとパスモの改札が、2027年3月からサーバー型に。使い方は変わりません。"}]}, "scores": [{"id": "nemesiis-reboot-trendmicro", "P": 15, "F": 16, "S": 35, "U": 0, "bonus": 30, "total": 96}, {"id": "vcenter-vmdir-kev-123903", "P": 10, "F": 30, "S": 35, "U": 0, "bonus": 15, "total": 90}, {"id": "meitetsu-justsystem-leak", "P": 15, "F": 16, "S": 35, "U": 10, "bonus": 0, "total": 76}, {"id": "onlyoffice-workspace-kev", "P": 0, "F": 30, "S": 35, "U": 0, "bonus": 0, "total": 65}, {"id": "suica-pasmo-server-gate", "P": 15, "F": 16, "S": 24, "U": 5, "bonus": 0, "total": 60}], "score_max": 96, "tag": "脆弱性", "candidates": [{"id": "gmo-rental-server-resume", "title": "お名前.com・ConoHa WINGが順次再開", "P": 10, "F": 16, "S": 35, "U": 5, "bonus": 0, "total": 66, "why": "既出"}, {"id": "claude-partner-network-jp", "title": "Claude、国内パートナー経由で日本円の契約が可能に", "P": 10, "F": 16, "S": 35, "U": 0, "bonus": 0, "total": 61, "why": "その他"}, {"id": "ymirlink-cuenote-4th", "title": "ユミルリンク、漏えい件数を延べ2,722万件に下方修正", "P": 0, "F": 16, "S": 35, "U": 0, "bonus": 0, "total": 51, "why": "既出"}], "yomi": {"IIS": "アイアイエス", "Suica": "スイカ", "NemesIIS": "ネメシス", "JPCERT": "ジェイピーサート", "CC": "シーシー", "Windows": "ウィンドウズ", "vCenter Server": "ブイセンターサーバー", "vCenter": "ブイセンター", "CISA": "シサ", "KEV": "ケブ", "ONLYOFFICE Workspace": "オンリーオフィスワークスペース", "ONLYOFFICE": "オンリーオフィス", "Web": "ウェブ", "JR": "ジェイアール", "PASMO": "パスモ", "IC": "アイシー", "Microsoft": "マイクロソフト"}} -->
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>
+
+<article class="topic" data-id="nemesiis-reboot-trendmicro" data-sev="high" data-tag="続報" data-short="【続報】IIS更新後は再起動を">
+<header><span class="sev">ヤバい</span><h3>【続報】IISの穴「NemesIIS」、更新後は本体の再起動が必要。JPCERT/CCが注意喚起を更新、トレンドマイクロも被害</h3></header>
+<p class="what">Windowsの部品の穴<span class="pn">NemesIIS</span>について、国内の調整機関<span class="pn">JPCERT/CC</span>は12/15に注意喚起を更新し、WebサーバーIISの穴を直す更新後は、サーバー本体の再起動まで必要だと追記しました。同じ日に、セキュリティ大手の<span class="pn">トレンドマイクロ</span>も、この穴を突かれて代理店向けサイトから情報が漏れたと公表しています。</p>
+<p class="what">米<span class="pn">Microsoft</span>によると、IISの再起動やアプリケーションプールのリサイクルだけでは修正が効きません。トレンドマイクロではIISサーバー1台から、代理店の担当者の氏名やパスワードなどが漏れました。</p>
+<p class="ex"><b>たとえると</b>新しい鍵を届けてもらったのに、扉に付け替えずに置いたままにしているような状態です。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-142748（.NET Framework、CVSS 9.8。12/10号・12/11号・12/15号で既報）。IISの別の穴CVE-2026-105519も悪用あり</dd>
+<dt>トレンドマイクロの漏えい</dt><dd>代理店向けサイトの氏名・会社名・メール・ユーザー名・パスワード（パスワードはリセット済み、不正ログインは未確認）</dd>
+<dt>ほかの国内の公表</dt><dd>ガソリンスタンド向けシステムのアイネットが、影響の可能性がある顧客14社に連絡（被害は未確認）</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: トレンドマイクロの代理店向けサイトと同じパスワードを、ほかのサービスで使っていたら変える。管理者: 【今日中】12月の更新を入れたIISサーバーを、本体ごと再起動したか確かめる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>ネットに公開したIISのWebサーバー（ASP.NETのサイト）を動かしている会社と、トレンドマイクロの代理店向けサイトを使っていた代理店の担当者が対象です。</p>
+<ul class="todo"><li>サーバーの最終起動時刻が、12月の更新プログラムを入れた時刻より後かを確かめる</li><li>CVE-2026-105519の更新も別に必要なので、Windowsの12/10の定例外の更新が入っているか確かめる</li><li>侵入が疑われるサーバーは、JPCERT/CCの注意喚起に沿ってmachineKeyとweb.config内の認証情報を変える</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="vcenter-vmdir-kev-123903" data-sev="high" data-tag="重大" data-short="vCenterの別の穴に悪用">
+<header><span class="sev">ヤバい</span><h3>仮想化の管理ソフトvCenterの別の穴に悪用。認証なしで入られる恐れ、米CISAが3日で対応を指示</h3></header>
+<p class="what">仮想サーバーをまとめて管理する<span class="pn">vCenter Server</span>の穴が攻撃に使われています。米政府機関<span class="pn">CISA</span>は12/15、悪用確認済みリストKEVに載せ、政府機関に12/18までの対応を求めました。</p>
+<p class="what">認証の仕組みの不備で、ネットワーク越しにログインなしで入られる恐れがあります。11/23号で伝えた穴とは別のもので、開発元の<span class="pn">Broadcom</span>は回避策を出していません。</p>
+<p class="ex"><b>たとえると</b>マンション全体の管理室に、合い鍵なしで入れる裏口がもう1つ見つかったような話です。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-123903（CVSS 9.8、VMSA-2026-0011、11/24公表）</dd>
+<dt>直った版</dt><dd>vCenter 8.0 U3m、9.0.2.0300、9.1.2、VMware Cloud Foundation 5.2.5。前回の穴の対応で8.0 U3mにしていれば追加の更新は不要</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（管理者の対応を待つ）。管理者: 【今日中】vCenterの版を確かめて修正版に更新し、管理用のネットワーク以外から届かないようにする。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>社内やデータセンターでVMwareの仮想化基盤を使い、vCenter 7.0・8.0・9.0・9.1やVMware Cloud Foundation 5.xを動かしている会社が対象です。</p>
+<ul class="todo"><li>vCenterの管理画面の「概要」で、版が修正版以降か確かめる</li><li>vCenterに見覚えのない管理者アカウントが作られていないか確かめる</li><li>vCenter 7.0は延長サポートの契約がある場合だけ修正の案内があるので、Broadcomのサポートに確かめる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="meitetsu-justsystem-leak" data-sev="high" data-tag="漏洩" data-short="漏えいまとめ 6件">
+<header><span class="sev">ヤバい</span><h3>名鉄観光でパスポート番号を含む最大約400万件、ジャストシステム148万件も。個人情報の漏えい公表まとめ（6件）</h3></header>
+<p class="what">旅行会社の<span class="pn">名鉄観光サービス</span>は12/15、予約用のWebサーバーに不正アクセスを受け、パスポート番号を含む最大約400万件の漏えいを調べていると公表しました。今日の漏えいは12/14公表の3件を含む6件で、通販サイトなどのプログラムの穴を突かれた事案が目立ちます。</p>
+<ul class="leaks">
+<li><b>クロスプラス（衣料品の通販）</b><span class="n">8万9,040名</span>メール、一部は氏名・住所と登録カードの名義・有効期限・下4桁。サイトの穴からパスワードを再発行され不正ログイン → 該当したら: カード明細を確認</li>
+<li><b>名鉄観光サービス（旅行会社）</b><span class="n">最大約400万件</span>氏名・生年月日・住所・連絡先・パスポート番号など。予約のWebサーバーに侵入 → 該当したら: 偽の返金連絡に注意</li>
+<li><b>Just MyShop（ジャストシステムの直販サイト、12/14公表）</b><span class="n">最大148万5,216件</span>氏名・生年月日・住所・電話・メールなど → 該当したら: 不審なメールに注意</li>
+<li><b>カクヤスネットショッピング（酒類の通販、ひとまいる、12/14公表）</b><span class="n">129万1,116アカウント</span>氏名・生年月日・住所・電話・メール。プログラムの不備 → 該当したら: 使い回しのパスワードを変更</li>
+<li><b>バローHD（スーパー、従業員情報、12/14公表）</b><span class="n">延べ14万536件</span>従業員・退職者の氏名・住所など、一部は給与振込先も。委託先から盗まれた管理者情報で侵入 → 該当したら: 会社の案内を確かめる</li>
+<li><b>ゴルフ・ドゥ（ゴルフ用品の通販）</b><span class="n">2万9,750人</span>氏名・よみがな・メール。問い合わせ機能の穴 → 該当したら: 再設定メールを開かない</li>
+</ul>
+<p class="ex"><b>たとえると</b>店の金庫ではなく、受付の窓口の小さな隙間から名簿を抜かれたような状況です。</p>
+<p class="act"><b>やること</b>利用者: 各社や旅行の返金をかたるメール・SMS・電話のリンクは開かず、公式サイトで確かめる。管理者: 【計画】会員サイトのパスワード再発行と問い合わせ機能に、不審な連続操作がないか記録を見直す。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>名鉄観光のWeb予約を使った人、Just MyShop・カクヤスネットショッピング・クロスプラスオンラインストア・ゴルフ・ドゥの通販の利用者、バローグループの従業員と退職者が対象になり得ます。</p>
+<ul class="todo"><li>名鉄観光はWeb予約を止めている。予約の変更・取消は名古屋メディア予約センター（052-582-8686）、個人情報の問い合わせはお客さま窓口（052-307-0750）</li><li>カクヤスは対象者に12/16までにメールで連絡し、12/18 9時から専用のフリーダイヤルを開く</li><li>クロスプラスの利用者は、マイページの登録内容に覚えのない変更がないか確かめる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="onlyoffice-workspace-kev" data-sev="high" data-tag="重大" data-short="ONLYOFFICEの穴に悪用">
+<header><span class="sev">ヤバい</span><h3>オフィスソフトONLYOFFICE Workspaceの穴に悪用。ログインなしで命令を実行される</h3></header>
+<p class="what">文書の共同編集などをまとめたグループウェア<span class="pn">ONLYOFFICE Workspace</span>の穴が悪用されています。米CISAは12/15にKEVへ載せ、自社で動かしている場合は12.9.0への更新が必要です。</p>
+<p class="ex"><b>たとえると</b>受付で見せる入館証の中身を確かめず、偽物でも奥まで通してしまうような状態です。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-142119（CVSS 9.8）。攻撃用のコードが公開済み</dd>
+<dt>対象</dt><dd>Mono上で動くWorkspace 12.8.0以前。直った版は12.9.0</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（管理者の対応を待つ）。管理者: 【今日中】自社で動かすWorkspaceを12.9.0以降に更新し、記録に侵入の跡がないか確かめる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>ONLYOFFICE Workspaceを自社のサーバーで動かしている会社が対象です。</p>
+<ul class="todo"><li>管理画面やパッケージの情報で、Workspaceの版が12.9.0以降か確かめる</li><li>Linuxの配布元が独自に修正した版を使っている場合は、配布元の告知で対象か確かめる</li><li>サーバーで見覚えのない命令の実行やファイルがないか確かめる</li></ul>
+</section>
+</article>
+
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>
+
+<article class="topic" data-id="suica-pasmo-server-gate" data-sev="low" data-tag="広域" data-short="Suica改札がサーバー型へ">
+<header><span class="sev">注目</span><h3>SuicaとPASMOの改札、2027年3月13日から全エリアで「サーバー型」に。使い方は今までどおり</h3></header>
+<p class="what"><span class="pn">JR東日本</span>と<span class="pn">PASMO協議会</span>は12/15、交通系ICカードのSuicaとPASMOの改札を、2027/3/13から全エリアでサーバー型に切り替えると発表しました。改札での使い方は今までと変わりません。</p>
+<p class="what">運賃の計算を改札機ではなくサーバーで行い、新しいサービスや制度の変更に対応しやすくします。通信が一時的に切れてもタッチして通れ、その分は原則として翌日以降に改札を通ったときに自動で精算されます。</p>
+<p class="ex"><b>たとえると</b>各駅の窓口が持っていた運賃表を、本部の1冊にまとめて書き換えやすくするような変更です。</p>
+<dl class="facts">
+<dt>移行日</dt><dd>2027/3/13（加盟各社は3月までに移行を終える予定）</dd>
+<dt>参加</dt><dd>Suicaの鉄道9社、PASMO協議会の鉄道27社</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（使い方は変わらない）。</p>
+</article>
+
+<script type="application/json" id="post-terms">[{"term": "グループウェア", "aliases": [], "full": "", "short": "社内の情報共有をまとめた道具", "long": "メール・予定表・文書の共同編集などを1つにまとめた業務用のソフト。社内の情報が集まるため、穴を突かれると文書や連絡先をまとめて盗まれる恐れがある。"}, {"term": "ONLYOFFICE", "aliases": ["ONLYOFFICE Workspace", "OnlyOffice"], "full": "", "short": "文書編集もできるグループウェア", "long": "文書・表計算の共同編集やメール、予定表をまとめたソフト。自社のサーバーで動かす使い方が多く、穴を放置するとサーバーごと乗っ取られる恐れがある。"}, {"term": "Mono", "aliases": [], "full": "", "short": "Linuxで.NETを動かす仕組み", "long": ".NETで作られたプログラムを、Linuxなど Windows以外で動かすための土台ソフト。ONLYOFFICE Workspaceの一部の構成で使われ、今回の穴の対象条件になっている。"}, {"term": "仮想化", "aliases": ["仮想化基盤"], "full": "", "short": "1台の機械を複数に分けて使う技術", "long": "1台の物理サーバーの中に、複数の仮想的なサーバーを作って動かす技術。管理ソフトが乗っ取られると、その上で動く多くのサーバーがまとめて操られる恐れがある。"}, {"term": "VMware Cloud Foundation", "aliases": ["VCF"], "full": "", "short": "VMwareの仮想化製品のセット", "long": "Broadcom傘下のVMwareが提供する、仮想化やネットワーク、管理ソフトをまとめた製品群。vCenterも含まれるため、vCenterの穴はこの製品の利用者にも関係する。"}, {"term": "延長サポート", "aliases": [], "full": "", "short": "通常の期限後も続く有償の保守", "long": "製品の通常のサポート期限が切れたあとも、追加の契約で修正を受け取れる仕組み。契約がないと、重大な穴が見つかっても修正版を受け取れない。"}, {"term": "更新プログラム", "aliases": ["セキュリティ更新プログラム"], "full": "", "short": "不具合や穴を直す追加プログラム", "long": "ソフトの不具合や脆弱性を直すために開発元が配る追加のプログラム。入れただけでは効かず、再起動が要るものもあるため、適用後の確認まで大切。"}, {"term": "定例外の更新", "aliases": ["定例外"], "full": "", "short": "決まった日以外に出る緊急の修正", "long": "毎月の決まった日を待たずに、開発元が急いで出す修正。悪用が始まっているなど急ぐ理由があるときに出るため、見かけたら早めに当てる必要がある。"}, {"term": "アプリケーションプール", "aliases": [], "full": "", "short": "IISでサイトを動かす実行の単位", "long": "IISでWebアプリを動かすときの、プログラムの実行のまとまり。リサイクル（再起動）しても土台の部品は入れ替わらないため、修正を効かせるにはサーバー本体の再起動が要る場合がある。"}, {"term": "web.config", "aliases": [], "full": "", "short": "IISのサイトの設定ファイル", "long": "IISで動くASP.NETのサイトの設定を書いたファイル。接続先のパスワードなどが入ることがあり、侵入されたら中の認証情報を変える必要がある。"}, {"term": "管理者アカウント", "aliases": ["管理用アカウント"], "full": "", "short": "システムを管理する強い権限のID", "long": "設定の変更やデータの閲覧など、強い権限を持つログインID。攻撃者が勝手に作ると居座りに使われるため、侵入が疑われたら見覚えのないものがないか真っ先に確かめる。"}, {"term": "サーバー型", "aliases": ["サーバー型の改札"], "full": "", "short": "計算をサーバーでまとめて行う方式", "long": "改札機などの端末ではなく、中央のサーバーで運賃の計算などを行う方式。変更をまとめて反映しやすい一方、通信が切れたときの扱いを決めておく必要がある。"}, {"term": "交通系ICカード", "aliases": [], "full": "", "short": "電車やバスに使うICカード乗車券", "long": "SuicaやPASMOのように、改札にタッチして運賃を払うカード。買い物にも使えるため利用者が多く、仕組みの変更は多くの人の毎日の移動に関わる。"}]</script>
+
+<section class="words">
+<h2>今日のキーワード</h2>
+<p><b>更新後の再起動：</b>修正の更新プログラムを入れたあと、サーバーやパソコンを再起動して、新しい中身を実際に読み込ませることです。今回のNemesIISのように、アプリだけの再起動では古い部品が動いたままになり、穴が残ることがあります。「入れた」ではなく「効いている」まで確かめることが大切です。</p>
+</section>
+
+<section class="src">
+<h2>出典</h2>
+<ul>
+<li><a href="https://www.jpcert.or.jp/at/2026/at260039.html">JPCERT/CC: .NET Frameworkにおけるリモートコード実行が可能な脆弱性（CVE-2026-142748）に関する注意喚起（12/15更新）</a></li>
+<li><a href="https://www.trendmicro.com/ja_jp/about/announce/announces-20261215-01.html">トレンドマイクロ: NemesIISの影響によるお客さま情報の一部漏えいについて（12/15）</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/trendmicro-nemesiis-partner-portal-data-breach-20261215/">セキュリティ対策Lab: トレンドマイクロ、NemesIIS悪用で代理店向けサイトから情報漏洩（12/15）</a></li>
+<li><a href="https://www.inet.co.jp/news/2026/20261215.html">アイネット: SS向け情報系システムへの不正アクセスについて（12/15）</a></li>
+<li><a href="https://techcommunity.microsoft.com/blog/AzureNetworkSecurityBlog/addressing-nemesiis-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359">Microsoft: Addressing NemesIIS (CVE-2026-142748)</a></li>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog">CISA: CISA Adds Two Known Exploited Vulnerabilities to Catalog（12/15）</a></li>
+<li><a href="https://rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter">Rapid7: CVE-2026-123903: Critical VMware Directory Service Authentication Bypass Affects vCenter</a></li>
+<li><a href="https://safeguard.sh/resources/blog/cve-2026-123903-vcenter-vmdir-authentication-bypass-kev">Safeguard: CVE-2026-123903: vCenter vmdir Auth Bypass Hits KEV（12/15）</a></li>
+<li><a href="https://securityonline.info/cve-watchtower/cve-2026-142119/">SecurityOnline: CVE-2026-142119: OnlyOffice Workspace RCE</a></li>
+<li><a href="https://www.mwt.co.jp/press/2026/press_20261215.pdf">名鉄観光サービス: 不正アクセスに関するお知らせ（12/15）</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/meitetsu-kanko-cyberattack-data-breach-4000000-20261215/">セキュリティ対策Lab: 名鉄観光サービスへのサイバー攻撃、最大約400万件を調査中（12/15）</a></li>
+<li><a href="https://www.justmyshop.com/top/info/info_2026121401.html">ジャストシステム: Just MyShopへの不正アクセスについて（12/14）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/15/2000004024/">ITmedia NEWS: ジャストシステムの直販サイトに不正アクセス、最大148万件（12/15）</a></li>
+<li><a href="https://www.hitomile.co.jp/topics/20261214_notice.html">ひとまいる: カクヤスネットショッピングへの不正アクセスについて（12/14）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/15/2000004023/">ITmedia NEWS: カクヤスの通販サイトに不正アクセス、約129万人分（12/15）</a></li>
+<li><a href="https://valorholdings.co.jp/wp-content/uploads/2026/12/news20261214hd.pdf">バローホールディングス: お詫びとお知らせ（12/14）</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/valor-holdings-employee-data-breach-140536-20261214/">セキュリティ対策Lab: バローHD、従業員・退職者の個人情報14万件超が漏洩</a></li>
+<li><a href="https://www.crossplus.co.jp/ir/">クロスプラス: 当社ECサイトへの不正アクセスによる個人情報漏えいに関するお詫びとお知らせ（12/15）</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/crossplus-ec-cyberattack-data-breach-89040-20261215/">セキュリティ対策Lab: クロスプラスのECサイト、約8.9万名分の個人情報漏洩の恐れ（12/15）</a></li>
+<li><a href="https://www.golfdo.co.jp/_file/ja/article/827/pdf/0/">ゴルフ・ドゥ: 不正アクセスによる個人情報漏えいに関するお詫びとお知らせ（12/15）</a></li>
+<li><a href="https://www.jreast.co.jp/press/2026/20261215_ho03.pdf">JR東日本: 新しい改札システムへの移行について（12/15）</a></li>
+<li><a href="https://www.pasmo.co.jp/src/info/files/20261215_press_release_new_ticket_%20gate_system.pdf">PASMO協議会: 新しい改札システムへの移行について（12/15）</a></li>
+<li><a href="https://www.watch.impress.co.jp/docs/news/2164934.html">Impress Watch: SuicaとPASMO、27年3月13日に「新しい改札システム」に移行（12/15）</a></li>
+</ul>
+</section>
