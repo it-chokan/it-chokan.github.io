@@ -1,0 +1,154 @@
+<!--meta {"date": "2026-12-15", "no": 1, "title": "テスト環境に「本物の顧客データ」 守りの薄い場所が漏えいの入口になる", "short": "テスト環境に本物の顧客データ（楽天証券・ZOZO）", "desc": "楽天証券は検証環境に置いた本番データ、ZOZOは開発環境から本番の鍵。2つの事例から、テスト・開発環境が漏えいの入口になる仕組みと、今日やる5つの確認を図で解説。", "path": "テスト・開発環境"} -->
+<section class="card">
+<p class="lead"><span class="mbadge">もっとIT朝刊 #1</span> 12月15日(火) 18:30 ／ 中級者向け ／ 約5分</p>
+<h1>テスト環境に「本物の顧客データ」<br>守りの薄い場所が、漏えいの入口になる</h1>
+<p class="lead">今回の経路: <b>テスト・開発環境</b>（検証用の環境から情報が抜かれる、または本番へ入られる）</p>
+</section>
+
+<section class="card">
+<h2><span class="no">0</span>30秒でわかる</h2>
+<ol class="three">
+<li>楽天証券は、試験のために<mark>マスキングしていない本番データ</mark>を検証環境（ステージング）に置き、そこを突かれた。漏えいは約441万件＋ログインIDなど約1,198万口座</li>
+<li>ZOZOは、開発環境の穴から管理用ページに入られ、<mark>本番で使うクラウドの認証情報</mark>まで取られた。開発DBに複製していた過去の本番データ（最大約594万人分、氏名・連絡先は伏せ字）も漏えいのおそれ</li>
+<li>共通点は「本番と同じ価値のもの（データ・鍵）が、本番より弱い守りの場所にあった」こと。個人情報保護委員会は10月7日の注意喚起でこの点を名指ししていた</li>
+</ol>
+</section>
+
+<section class="card">
+<h2><span class="no">1</span>経路図: 2つの「抜け方」</h2>
+<figure>
+<svg viewBox="0 0 400 980" role="img" aria-label="テスト環境から漏えいする2つの型の図">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#14213d"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e11d48"/></marker>
+</defs>
+<style>
+.bx{stroke:#14213d;stroke-width:3}
+.pr{fill:#dbe7ff}.st{fill:#fff6c2}.at{fill:#ffe3ee}
+.t{font:800 21px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#14213d}
+.s{font:500 17px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#14213d}
+.r{font:800 17px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#e11d48}
+.ln{stroke:#14213d;stroke-width:3;fill:none;stroke-dasharray:8 6}
+.lr{stroke:#e11d48;stroke-width:4.5;fill:none}
+.hd{font:900 18px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#ffe14d}
+</style>
+<rect x="0" y="0" width="400" height="56" rx="10" fill="#14213d"/>
+<text x="14" y="24" class="hd">型A 本番データの「写し」が</text>
+<text x="14" y="47" class="hd">弱い場所にある（楽天証券）</text>
+<rect x="20" y="76" width="360" height="96" rx="14" class="bx pr"/>
+<text x="38" y="106" class="t">本番環境</text>
+<text x="38" y="134" class="s">顧客DB（本物）・守りが厚い</text>
+<text x="38" y="159" class="s">基幹DBへの侵入は確認されず</text>
+<path d="M120 172 V226" class="ln" marker-end="url(#ah)"/>
+<text x="134" y="198" class="s">① 試験のためにコピー</text>
+<text x="134" y="220" class="r">マスキングなし・申請なし</text>
+<rect x="20" y="236" width="360" height="104" rx="14" class="bx st"/>
+<text x="38" y="266" class="t">検証環境（ステージング）</text>
+<text x="38" y="294" class="s">本番DBの写し（そのまま）</text>
+<text x="38" y="324" class="r">⚠ WAFを迂回する通信を遮断せず</text>
+<path d="M110 412 V350" class="lr" marker-end="url(#ahr)"/>
+<text x="20" y="384" class="r">② 侵入</text>
+<path d="M290 342 V404" class="lr" marker-end="url(#ahr)"/>
+<text x="304" y="384" class="r">③ 持ち出し</text>
+<rect x="20" y="414" width="360" height="66" rx="14" class="bx at"/>
+<text x="38" y="443" class="t">攻撃者</text>
+<text x="38" y="468" class="s">10/27 探査開始 → 11/8 侵入</text>
+
+<rect x="0" y="522" width="400" height="56" rx="10" fill="#14213d"/>
+<text x="14" y="546" class="hd">型B 開発環境から「本番の鍵」が</text>
+<text x="14" y="569" class="hd">取れる（ZOZO）</text>
+<rect x="20" y="598" width="360" height="66" rx="14" class="bx at"/>
+<text x="38" y="627" class="t">攻撃者</text>
+<text x="38" y="652" class="s">10/21 に ZOZO が検知</text>
+<path d="M120 664 V712" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="696" class="r">① 開発環境の穴</text>
+<rect x="20" y="720" width="360" height="124" rx="14" class="bx st"/>
+<text x="38" y="750" class="t">開発環境</text>
+<text x="38" y="778" class="s">DB: 過去の本番データの写し</text>
+<text x="38" y="803" class="s">管理用ページ</text>
+<text x="38" y="830" class="r">🔑 本番クラウドの認証情報</text>
+<path d="M120 844 V892" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="876" class="r">② 取った鍵で本番へ</text>
+<rect x="20" y="900" width="360" height="72" rx="14" class="bx pr"/>
+<text x="38" y="930" class="t">本番環境</text>
+<text x="38" y="956" class="s">画像保管・自社サーバーのDB</text>
+</svg>
+
+<figcaption>出典の公表文をもとに IT朝刊が作図。番号は攻撃の順番。</figcaption>
+</figure>
+</section>
+
+<section class="card">
+<h2><span class="no">2</span>何が起きたか（楽天証券の時系列）</h2>
+<ul class="tl">
+<li><b>10/27</b> 攻撃者がステージング環境への不正アクセスを始める</li>
+<li class="red"><b>11/8</b> 内部へ侵入</li>
+<li class="red"><b>11/11・11/15〜16</b> 顧客情報を外部へ持ち出し</li>
+<li><b>11/16</b> 検知。ステージングの全サーバーを停止、攻撃元を遮断</li>
+<li><b>11/17</b> 第1報 ／ <b>11/24</b> 第2報（件数の確定）</li>
+<li><b>12/4</b> 第3報で原因を公表: ①本番データをマスキングせずに置いた（社内規定の事前申請もなし）②WAFを迂回する通信を遮断する設定がなかった</li>
+</ul>
+<p style="margin:8px 0 0;font-size:.9rem">なぜ本物を使ったか: 基幹DBの更新試験で、更新前後の結果を比べたかった。マスキングしたデータだと結果が変わりうると担当者が判断した、と説明している。</p>
+</section>
+
+<section class="card">
+<h2><span class="no">3</span>なぜ起きる: 守りの「差」</h2>
+<table class="cmp">
+<tr><th></th><th>本番環境</th><th>テスト・開発環境（よくある状態）</th></tr>
+<tr><td>データ</td><td>本物</td><td><b>本物の写しが残る</b>（試験・調査で一時的に、が消えない）</td></tr>
+<tr><td>防御</td><td>WAF・IP制限</td><td><b>設定漏れ・後回し</b>（楽天証券: WAF迂回を遮断せず）</td></tr>
+<tr><td>監視</td><td>常時</td><td><b>薄い・見ていない</b>（侵入から検知まで8日）</td></tr>
+<tr><td>鍵</td><td>本番用</td><td><b>本番の鍵が置いてある</b>（ZOZO: 管理用ページから取得）</td></tr>
+<tr><td>見る人</td><td>運用チーム</td><td>開発者・委託先・退職者のアカウントが残りがち</td></tr>
+</table>
+<p style="margin:8px 0 0;font-size:.9rem">攻撃者から見ると、<b>中身は本番と同じ価値なのに、扉が本番より弱い</b>。だから狙われる。</p>
+</section>
+
+<section class="card">
+<h2><span class="no">4</span>同じ経路の事例（IT朝刊 漏えい年表より）</h2>
+<ul class="same">
+<li><b>paiza</b>（11/16号）検証環境のパスワードを長年固定のまま使い、退職者などが入れる状態だった。最大約90万件</li>
+<li><b>楽天証券</b>（11/18号・12/7号）上の通り</li>
+<li><b>ZOZO</b>（12/1号・12/7号）開発環境から。取引先3,324社分も、開発用データで伏せていなかった</li>
+<li><b>食べログ</b>（12/14号）開発用の環境に侵入。約8.5万件</li>
+</ul>
+<p style="margin:6px 0 0;font-size:.85rem"><a href="../leaks/">漏えい年表で全件を見る</a>（この5週間で4件。号外とあわせてどうぞ）</p>
+</section>
+
+<section class="card">
+<h2><span class="no">5</span>今日やる5つの確認（開発・運用の人向け）</h2>
+<ul class="check">
+<li>テスト・開発環境にある<b>本番データの写しを数える</b><small>どの環境に・何件・いつまで。まず数が分からないと消せない</small></li>
+<li>本番データは原則使わない。使うなら<b>マスキング＋承認＋消す期限</b><small>楽天証券は規定はあったが申請されていなかった → 仕組みで止める（申請なしでは作れない権限設計）</small></li>
+<li>テスト環境も<b>本番と同じ防御の基準</b>で点検<small>WAF の迂回経路（オリジン直アクセス）を閉じる、外から届かない場所に置く、MFA</small></li>
+<li>開発環境に<b>本番の認証情報を置かない</b><small>環境ごとに鍵を分け、最小権限に。置いてしまった鍵は作り直す</small></li>
+<li>テスト環境の<b>ログを見る人を決める</b><small>本番だけ監視していると、侵入から気づくまでが長くなる</small></li>
+</ul>
+<p style="margin:8px 0 0;font-size:.85rem">利用者の人は: 該当の連絡を公式サイトで確かめ、ログインはパスキーに。届いたメールのリンクは押さない。</p>
+</section>
+
+<section class="card">
+<h2><span class="no">6</span>確かなこと／まだ分からないこと</h2>
+<div class="know">
+<div class="ok"><h3>✅ 当事者が公表済み</h3><ul>
+<li>楽天証券: 本番データを検証環境に置いた・WAF迂回の遮断設定なし・事前申請なし（12/4 第3報）</li>
+<li>ZOZO: 開発環境の穴 → 管理用ページ → 本番クラウドの認証情報（11/27）</li>
+<li>個人情報保護委員会: テスト・開発環境で使う個人データを必要最小限に（10/7 注意喚起）</li></ul></div>
+<div class="ng"><h3>❓ 公表されていない・調査中</h3><ul>
+<li>攻撃者が誰か、2社の件に関係があるか</li>
+<li>楽天証券の調査チームの最終報告（今後追加の対策が出る可能性）</li>
+<li>食べログ・paiza の詳しい侵入手口</li></ul></div>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="no">7</span>出典</h2>
+<ol class="src">
+<li>楽天証券「お客様情報漏えいに関する経緯と今後の対応について（第3報）」2026-12-04 https://rakuten-sec.co.jp/web/company/newsrelease/pdf/press2026120401.pdf</li>
+<li>楽天証券「…取り組み進捗およびお客様への対応について（第4報）」2026-12-11 https://rakuten-sec.co.jp/web/company/newsrelease/pdf/press2026121101.pdf</li>
+<li>ZOZO「当社システムへの不正アクセスによる情報漏えいに関するお詫びとお知らせ」2026-11-27（第二報 12-04）／ビジネス+IT「ZOZO、開発環境の脆弱性から本番に侵入」2026-11-30 https://www.sbbit.jp/article/cont1/188880</li>
+<li>個人情報保護委員会「大規模な漏えい等事案を踏まえた対応について（注意喚起）」2026-10-07 https://www.ppc.go.jp/files/pdf/261007_alert_dataleakage.pdf</li>
+<li>INTERNET Watch「楽天証券、不正アクセスで第3報。原因はWAFの設定不備とデータの管理不備」2026-12-04</li>
+</ol>
+<p class="cert">確実性の基準: 原因は当事者または公的機関の公表文にあるものだけを書いています。推測は書きません（2026-12-15 14:00 時点）。</p>
+</section>
