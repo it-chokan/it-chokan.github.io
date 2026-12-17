@@ -1,0 +1,126 @@
+<!--meta {"date": "2026-12-18", "title": "Cisco機器に攻撃、警戒を／ドスパラ90万件など漏えい／T:Claudeがどのアプリでも音声入力", "summary": "Cisco機器の穴にJPCERT/CCが注意喚起。お名前.comが順次再開。PHPに重大な穴。ドスパラ90万件など漏えい3件。Claudeが音声入力に対応。", "window": "12/17 05:30 〜 12/18 05:30 JST", "sns": {"hook": "Cisco機器に攻撃、今日更新", "hook_yomi": "シスコ機器に攻撃、今日更新", "items": [{"voice": "会社のVPN、もう狙われてるの…？", "fix": "VPN機器を今日中に更新", "say": "シスコのファイアウォールに攻撃。ブイピーエヌを使う会社は今日中に更新を。"}, {"voice": "ドスパラで買ったけど、私のメールも？", "fix": "注文を装うメールは開かない", "say": "ドスパラで約90万件のメールアドレスなどが漏えいの恐れ。注文を装うメールに注意。"}, {"voice": "話すだけで、メールの返事を書いてくれる？", "fix": "文字入力を声で済ませる", "say": "アンソロピックのクロードが、どのアプリでも音声入力に対応。無料プランでも使えます。"}]}, "scores": [{"id": "cisco-asa-jpcert-alert", "P": 10, "F": 16, "S": 35, "U": 0, "bonus": 30, "total": 91}, {"id": "gmo-rental-server-resume", "P": 20, "F": 16, "S": 35, "U": 5, "bonus": 10, "total": 86}, {"id": "php-security-20261217", "P": 15, "F": 30, "S": 26, "U": 0, "bonus": 15, "total": 86}, {"id": "drupal-jsonapi-kev", "P": 10, "F": 24, "S": 35, "U": 0, "bonus": 0, "total": 69}, {"id": "dospara-ehimebank-leak", "P": 10, "F": 8, "S": 26, "U": 10, "bonus": 0, "total": 54}, {"id": "claude-quick-write", "P": 10, "F": 24, "S": 24, "U": 5, "bonus": 0, "total": 63}], "score_max": 91, "tag": "脆弱性", "candidates": [{"id": "m365-signin-europe-1217", "title": "Microsoft 365のサインインに障害、欧州中心にTeamsなど", "P": 10, "F": 16, "S": 35, "U": 5, "bonus": 0, "total": 66, "why": "枠"}, {"id": "gemini-live-1", "title": "Googleの音声AI「Gemini Live 1」、70超の言語に", "P": 10, "F": 24, "S": 24, "U": 5, "bonus": 0, "total": 63, "why": "枠"}, {"id": "yamaha-wlan-ap-jvn", "title": "ヤマハの無線LANアクセスポイントに複数の穴", "P": 0, "F": 16, "S": 18, "U": 0, "bonus": 0, "total": 34, "why": "足切り"}, {"id": "groupsession-jvn", "title": "GroupSessionに複数の穴", "P": 0, "F": 16, "S": 18, "U": 0, "bonus": 0, "total": 34, "why": "足切り"}], "yomi": {"AI": "エーアイ", "Anthropic": "アンソロピック", "CC": "シーシー", "Cisco": "シスコ", "Claude": "クロード", "ConoHa WING": "コノハウィング", "Critical": "クリティカル", "Drupal": "ドルーパル", "GMO": "ジーエムオー", "JPCERT": "ジェーピーサート", "PC": "ピーシー", "PHP": "ピーエイチピー", "Quick write": "クイックライト", "VPN": "ブイピーエヌ", "Web": "ウェブ", "com": "ドットコム"}} -->
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>
+
+<article class="topic" data-id="cisco-asa-jpcert-alert" data-sev="high" data-tag="続報" data-short="【続報】Cisco機器に攻撃">
+<header><span class="sev">ヤバい</span><h3>【続報】Ciscoのファイアウォールに攻撃、JPCERT/CCも注意喚起。VPNを使う会社は今日中に更新を</h3></header>
+<p class="what">前号でお伝えした米<span class="pn">Cisco</span>のファイアウォール機器の穴について、国内の専門機関<span class="pn">JPCERT/CC</span>が12/17に注意喚起を出し、警戒を呼びかけました。すでに攻撃に使われており、社外から社内に入るVPNを開けている会社は今日中の更新が必要です。</p>
+<p class="what">ログインなしで乗っ取れる穴（CVSS 10.0）で、SSL VPNなどを有効にした機器が対象です。回避策はありません。</p>
+<p class="ex"><b>たとえると</b>会社の通用口の鍵が、合鍵なしで開けられると分かったような状態です。</p>
+<dl class="facts">
+<dt>製品</dt><dd>Cisco Secure Firewall ASA / FTD（CVE-2026-131524、CVSS v3.1で10.0）</dd>
+<dt>修正版</dt><dd>ASA 9.20.4.49、9.22.3.26、9.24.1.26、FTD 7.4.8、7.6.6、10.1.0 など（9月の修正で対応済み）</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（管理者の対応を待つ）。管理者: 【今日中】ASA・FTDの版を確かめて修正版にし、見覚えのない管理者アカウントや設定の変更がないか確かめる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>ASA・FTDで、SSL VPNなどのリモートアクセスVPNを有効にしている会社が対象です。</p>
+<ul class="todo"><li>CiscoのアドバイザリでCVE-2026-131524の修正版と、自社の機器の版を照らし合わせる</li><li>修正版の案内が見当たらない版を使っている場合は、Ciscoの窓口や販売店に確かめる</li><li>11月以降のVPNのログイン記録に、見覚えのない接続がないか確かめる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="gmo-rental-server-resume" data-sev="high" data-tag="続報" data-short="【続報】お名前.com順次再開">
+<header><span class="sev">ヤバい</span><h3>【続報】お名前.comとConoHa WINGが順次再開。再開したらFTPやWordPressのパスワード変更を</h3></header>
+<p class="what"><span class="pn">GMOインターネット</span>のレンタルサーバー<span class="pn">お名前.com レンタルサーバー</span>と<span class="pn">ConoHa WING</span>は、12/17朝8時ごろから順次再開しました。同社は再開した利用者に、FTPやWordPressなどのパスワード変更を求めています。</p>
+<p class="what">12/17 14時の時点で復旧は約10％で、全部が戻る時期は未定です。12/12 19:50より前のバックアップから戻すため、それ以降の更新は消えている恐れがあります。</p>
+<p class="ex"><b>たとえると</b>停電のあと配電盤を1区画ずつ戻していて、まだ1割しか明かりがついていないような状態です。</p>
+<dl class="facts">
+<dt>変えるもの</dt><dd>FTP・データベース・WordPress管理画面のパスワード、SSHアカウントの作り直し</dd>
+<dt>連絡</dt><dd>再開したサーバーの契約者にメールで知らせる</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（サイト側の対応を待つ）。管理者: 【今日中】再開のメールが届いたら各パスワードを変え、データベースのパスワードを変えたらwp-config.phpの接続設定も直す。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>お名前.com レンタルサーバー（ベーシック・RS・AIホームページパック）とConoHa WINGで、サイトを動かしている人・会社が対象です。</p>
+<ul class="todo"><li>12/12夜より後に更新した記事や、問い合わせフォームで受けた内容が戻っているか確かめる</li><li>コントロールパネルの二段階認証を設定する</li><li>複数のサーバーを使う場合、再開のメールはサーバーごとに届くので全部確かめる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="php-security-20261217" data-sev="high" data-tag="更新" data-short="PHPに重大な穴5件">
+<header><span class="sev">ヤバい</span><h3>Webサイトを動かすPHPに重大な穴5件。全サポート版に修正版、8.2は年末でサポート終了</h3></header>
+<p class="what">Webサイトを動かすプログラム言語<span class="pn">PHP</span>の開発チームは12/18未明（日本時間）、深刻度「Critical」5件を含む15件の穴を直した修正版を出しました。自社でPHPを動かすサイト運営者は更新が必要で、レンタルサーバーの人は事業者の告知を確かめてください。</p>
+<p class="what">5件はどれも、特定の文字コードやApacheへの組み込みなど既定ではない構成で起きます。8.1以前は修正版が出ず、8.2も12/31でサポートが終わります。</p>
+<p class="ex"><b>たとえると</b>普通に閉めた窓は平気でも、特別な付け方をした窓だけ外から開くと分かったような話です。</p>
+<dl class="facts">
+<dt>修正版</dt><dd>8.6.1、8.5.14、8.4.29、8.3.38、8.2.37</dd>
+<dt>主なCVE</dt><dd>CVE-2026-151070（CVSS 4.0で9.3）、CVE-2026-128988、CVE-2026-151113、CVE-2026-150630、CVE-2026-150691（いずれも9.2）</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（サイト側の対応を待つ）。管理者: 【今週中】PHPを修正版に更新する。8.1以前を使っていれば、新しい版へ移る計画を立てる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>自社のサーバーでPHPを動かしている会社が対象です。とくにApacheにPHPを組み込んだ環境、OPcacheのJITを有効にした環境、MySQLにgb18030でつなぐ環境は急いで確かめます。</p>
+<ul class="todo"><li>サーバーで「php -v」を実行し、今の版を確かめる</li><li>レンタルサーバーの人は事業者の告知を見る（お名前.comは12/17 22時から緊急メンテナンス）</li><li>8.2を使っている場合は、12/31のサポート終了に向けて8.3以降への移行日を決める</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="drupal-jsonapi-kev" data-sev="high" data-tag="重大" data-short="Drupalの穴に攻撃">
+<header><span class="sev">ヤバい</span><h3>サイト作りのDrupalに非公開の情報が見える穴、攻撃も確認。米CISAが悪用リストに追加</h3></header>
+<p class="what">Webサイトを作る仕組み<span class="pn">Drupal</span>の本体に、非公開の情報を見られる穴があり、すでに攻撃に使われています。米政府機関<span class="pn">CISA</span>は12/17、悪用確認済みの一覧KEVに加えました。</p>
+<p class="what">本体の部品JSON:APIを有効にしたサイトが対象で、ログインなしで読まれる恐れがあります。修正版は12/16に出ています。</p>
+<p class="ex"><b>たとえると</b>掲示板の「関係者のみ」の欄が、裏口からのぞくと誰でも読めたような状態です。</p>
+<dl class="facts">
+<dt>修正版</dt><dd>10.6.24、11.4.15、11.5.1、12.0.1（CVE-2026-154269、SA-CORE-2026-020）</dd>
+<dt>同日のKEV追加</dt><dd>Barracuda Email Security Gateway（CVE-2026-151754）、Ping Identity PingAM（CVE-2026-133146）</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（サイト側の対応を待つ）。管理者: 【今日中】Drupalを修正版にし、JSON:APIが有効になっているか確かめる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>Drupal 10〜12で、本体のJSON:APIを有効にしているサイトが対象です。使っていないサイトは対象外です。</p>
+<ul class="todo"><li>管理画面の「拡張機能」で、JSON:APIが有効か確かめる</li><li>アクセス記録で「/jsonapi/」への見覚えのない大量のアクセスがないか確かめる</li><li>BarracudaのメールゲートウェイやPingAMを使っていれば、開発元の案内に沿って対処する</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="dospara-ehimebank-leak" data-sev="high" data-tag="漏洩" data-short="漏えいまとめ 3件">
+<header><span class="sev">ヤバい</span><h3>ドスパラで90万件、愛媛銀行はアプリ停止。個人情報の漏えい公表まとめ（3件）</h3></header>
+<p class="what">PCショップの<span class="pn">ドスパラ</span>は12/16、商品レビューの外部サービスへの不正アクセスで、約90万件のメールアドレスと注文内容の漏えいの恐れを公表しました。今日の3件はどれも外部の会社や機能が入口で、注文や銀行を装う偽の連絡に注意が必要です。</p>
+<ul class="leaks">
+<li><b>ドスパラ（PCの通販、サードウェーブ、12/16公表）</b><span class="n">90万7,217件</span>メールアドレス・注文番号・商品名。レビュー機能のYotpoに侵入 → 該当したら: 注文を装うメールに注意</li>
+<li><b>愛媛銀行（ひめぎんアプリ）</b><span class="n">調査中</span>メールアドレス・振込先の口座・金額・アクセストークン。委託先SBIネオバンキングシステムに侵入 → 該当したら: 銀行を名乗る連絡に注意</li>
+<li><b>ソニー銀行（ネット銀行）</b><span class="n">121名</span>氏名・住所・口座番号。照会サイトの機能に侵入 → 該当したら: 取引履歴を確認</li>
+</ul>
+<p class="ex"><b>たとえると</b>店の金庫ではなく、出入りの業者が持つ控え帳から写しを取られたような状況です。</p>
+<p class="act"><b>やること</b>利用者: 各社を名乗るメール・SMSのリンクは開かず、公式アプリやサイトから確かめる。ひめぎんアプリの人は、急ぎの振込を窓口やATMで行う。管理者: 【計画】レビューや決済などの外部サービスに渡している顧客データの範囲を見直す。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>2015年12月〜2026年11月にドスパラで注文した人、ひめぎんアプリ・ひめぎんビジネスポータルの利用者、ソニー銀行の顧客が対象になり得ます。</p>
+<ul class="todo"><li>ドスパラは対象者に12/17から個別にメールを送る。問い合わせは0120-028-124（24時間）</li><li>愛媛銀行の相談は0120-22-0576（平日9〜17時）。同行は暗証番号やワンタイムパスワードを電話・メール・SMSで聞かない</li><li>ソニー銀行は対象者に個別に連絡する。デビットカードの利用に覚えのないものがないか確かめる</li></ul>
+</section>
+</article>
+
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>
+
+<article class="topic" data-id="claude-quick-write" data-sev="low" data-tag="注目" data-short="Claudeで音声入力">
+<header><span class="sev">注目</span><h3>対話型AIのClaude、どのアプリでも声で文字入力。無料プランから使える</h3></header>
+<p class="what">米AIスタートアップの<span class="pn">Anthropic</span>は12/17（米国時間）、対話型AIの<span class="pn">Claude</span>のデスクトップアプリに、どのアプリでも音声入力できる「Quick write」をベータで加えました。無料プランを含む個人向けのプランで使えます。</p>
+<p class="what">ショートカットキーを押している間だけ聞き取り、言い直しも整えて書き込みます。言語は23から60に増え、英語以外はベータです。</p>
+<p class="ex"><b>たとえると</b>隣に座った速記係に話しかけると、開いている書類にそのまま清書してくれるような形です。</p>
+<dl class="facts">
+<dt>対象</dt><dd>Mac・Windows・Linuxのデスクトップアプリ。Free・Pro・Max・Ultra（Team・Enterpriseはまだ）</dd>
+<dt>音声モード</dt><dd>対応言語が15から50に。スマホでの通訳機能はPro以上</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: デスクトップアプリを最新にし、メールの返信など短い文から試す。管理者: 【計画】個人アカウントのAIで仕事の文章を入力してよいか、ルールを決める。</p>
+</article>
+
+<script type="application/json" id="post-terms">[{"term": "お名前.com レンタルサーバー", "aliases": ["お名前.com"], "full": "", "short": "GMOのレンタルサーバー", "long": "GMOインターネットが提供する、サイトやメールを動かすためのサーバーを借りられるサービス。多くの中小企業や個人が使うため、止まると多数のサイトが一度に見られなくなる。"}, {"term": "ConoHa WING", "aliases": [], "full": "", "short": "GMOの高速レンタルサーバー", "long": "GMOインターネットが提供するレンタルサーバー。WordPressのサイトなどを手軽に動かせるため個人や企業に広く使われ、停止するとサイト表示やメールに影響が出る。"}, {"term": "Cisco Secure Firewall ASA", "aliases": ["ASA", "FTD", "Secure FTD"], "full": "Adaptive Security Appliance / Firepower Threat Defense", "short": "Ciscoの企業向けファイアウォール", "long": "米Ciscoの企業向けファイアウォールとその上で動くソフト。社外との境目に置かれVPNの入口にもなるため、穴を突かれると社内ネットワークへの侵入口にされる。"}, {"term": "リモートアクセスVPN", "aliases": ["リモートアクセス"], "full": "", "short": "社外から社内に入る暗号の通路", "long": "自宅や出先のパソコンから、暗号化した通路で社内のネットワークにつなぐ仕組み。ネットに向けて入口を開けているため、入口の機器に穴があると攻撃者に狙われやすい。"}, {"term": "FTP", "aliases": [], "full": "File Transfer Protocol", "short": "サーバーにファイルを送る仕組み", "long": "パソコンとサーバーの間でファイルをやり取りするための通信の決まり。サイトのファイルを書き換えられるため、パスワードが漏れるとサイトの改ざんに使われる。"}, {"term": "WordPress", "aliases": [], "full": "", "short": "世界で最も使われるサイト作成ソフト", "long": "ブログや企業サイトを手軽に作れる無料のソフト。世界中のサイトで使われるため攻撃者に狙われやすく、管理画面のパスワードや更新の管理が重要になる。"}, {"term": "wp-config.php", "aliases": [], "full": "", "short": "WordPressの接続設定ファイル", "long": "WordPressがデータベースにつなぐためのIDやパスワードを書いた設定ファイル。データベースのパスワードを変えたら、ここも合わせて直さないとサイトが表示されなくなる。"}, {"term": "二段階認証", "aliases": ["2段階認証"], "full": "", "short": "パスワードに加えもう1つ確認", "long": "パスワードのほかに、スマホに届くコードなど別の確認を求めるログインの方法。パスワードが漏れても、それだけでは他人がログインできないようにする。"}, {"term": "コントロールパネル", "aliases": ["コンパネ"], "full": "", "short": "サーバーを設定する管理画面", "long": "レンタルサーバーなどの設定や契約内容を、ブラウザから操作するための管理画面。乗っ取られるとサイトやメールの設定を自由に変えられてしまうため、守りを固める。"}, {"term": "文字コード", "aliases": [], "full": "", "short": "文字を数字で表す決まり", "long": "コンピューターで文字を扱うために、文字ごとに番号を割り当てた決まり。種類によって同じ番号の意味が違うため、変換のすき間を突いて想定外の命令を通される穴が生まれることがある。"}, {"term": "Apache", "aliases": ["Apache HTTP Server"], "full": "", "short": "定番のWebサーバーソフト", "long": "Webサイトを表示するための定番のサーバーソフト。世界中で使われ、PHPを組み込んで動かす構成も多いため、組み合わせ方によってPHP側の穴の影響を受けることがある。"}, {"term": "JSON:API", "aliases": [], "full": "", "short": "データをやり取りする標準の窓口", "long": "サイトの中身を、ほかのアプリからデータとして読み書きするための決まった窓口。外から呼び出せるため、権限の確かめ方に穴があると非公開の情報まで見られてしまう。"}, {"term": "Barracuda Email Security Gateway", "aliases": ["メールゲートウェイ"], "full": "", "short": "Barracudaのメール防御装置", "long": "米Barracudaの、届くメールを調べて迷惑メールや攻撃を止める装置。会社のメールの入口に置かれるため、乗っ取られると社内への侵入の足場にされる恐れがある。"}, {"term": "PingAM", "aliases": [], "full": "", "short": "Ping Identityのログイン管理", "long": "米Ping Identityの、社員や顧客のログインとアクセス権をまとめて管理するソフト。多くのシステムの入口になるため、穴があると認証を回り込まれる恐れがある。"}, {"term": "Yotpo", "aliases": [], "full": "", "short": "通販サイトのレビュー機能サービス", "long": "通販サイトに商品レビューや評価の機能を付ける外部サービス。注文に結びついた客のメールアドレスなどを預かるため、ここが破られると多くの店の客の情報が漏れる。"}, {"term": "Quick write", "aliases": [], "full": "", "short": "Claudeのどこでも音声入力機能", "long": "Claudeのデスクトップアプリで、ほかのアプリの入力欄に声で文字を入れられる機能。ショートカットキーを押している間だけ聞き取り、言い直しも整えて書き込む。"}, {"term": "音声モード", "aliases": [], "full": "", "short": "AIと声で会話する機能", "long": "文字を打たずに、声でAIに話しかけて声で答えを聞ける機能。対応する言語が増えると、英語以外の利用者も手を使わずに相談や作業の指示ができるようになる。"}, {"term": "OPcache", "aliases": [], "full": "", "short": "PHPを速くする仕組み", "long": "PHPのプログラムを一度変換した形でメモリに残し、次から速く動かす仕組み。広く使われるため、ここに穴があるとサーバー全体の動きに影響が出る恐れがある。"}, {"term": "JIT", "aliases": [], "full": "Just-In-Time compilation", "short": "動かしながら機械語に変える仕組み", "long": "プログラムを動かしながら、その場でコンピューターが直接実行できる形に変えて速くする仕組み。PHPでは既定で無効だが、有効にしていると今回の穴の対象になる。"}, {"term": "MySQL", "aliases": [], "full": "", "short": "定番のデータベースソフト", "long": "Webサイトの会員情報や記事などを保存する、世界で広く使われるデータベースのソフト。PHPと組み合わせて使われることが多く、つなぎ方の設定によって穴の対象になる。"}, {"term": "gb18030", "aliases": ["GB18030"], "full": "", "short": "中国語用の文字コード", "long": "中国の標準の文字コード。日本のサイトで使うことはまれだが、この設定でデータベースにつないでいると、文字の変換のすき間を突いた攻撃を受ける恐れがある。"}, {"term": "プログラム言語", "aliases": ["プログラミング言語"], "full": "", "short": "プログラムを書くための言葉", "long": "コンピューターに仕事をさせるための指示を書く言葉。PHPのように多くのサイトを動かす言語に穴があると、それを使う大量のサイトが一度に影響を受ける。"}, {"term": "管理者アカウント", "aliases": ["管理用アカウント"], "full": "", "short": "システムを管理する強い権限のID", "long": "設定の変更やデータの閲覧など、強い権限を持つログインID。攻撃者が勝手に作ると居座りに使われるため、侵入が疑われたら見覚えのないものがないか真っ先に確かめる。"}, {"term": "アクセス記録", "aliases": ["アクセスログ"], "full": "", "short": "サイトへの接続の記録", "long": "いつ、どこから、どのページにアクセスがあったかを残した記録。攻撃を受けたかどうかを後から確かめる手がかりになるため、一定の期間は消さずに残しておく。"}, {"term": "バックアップ", "aliases": [], "full": "", "short": "データの予備の写し", "long": "データを別の場所に写して残しておくこと。壊れたり乗っ取られたりしても元に戻せるが、写しを取った時点より後の変更は戻らないため、取る間隔が大切になる。"}, {"term": "ショートカットキー", "aliases": ["ショートカット"], "full": "", "short": "機能を呼び出すキーの組み合わせ", "long": "複数のキーを同時に押して、特定の機能をすぐ呼び出す操作。マウスで探さずに使えるため、音声入力のように作業の途中で何度も使う機能で便利になる。"}]</script>
+
+<section class="words">
+<h2>今日のキーワード</h2>
+<p><b>回避策：</b>修正版をすぐ入れられないときに、設定の変更などで攻撃を一時的に防ぐ方法です。今日のCiscoの穴のように回避策がない場合は、修正版に更新するしか守る手段がありません。回避策がある場合も、あくまで修正版を入れるまでのつなぎと考えるのが基本です。</p>
+</section>
+
+<section class="src">
+<h2>出典</h2>
+<ul>
+<li><a href="https://www.jpcert.or.jp/at/2026/at260040.html">JPCERT/CC: Cisco Secure Firewall ASAおよびSecure FTDにおけるヒープベースのバッファーオーバーフローの脆弱性（CVE-2026-131524）に関する注意喚起（12/17）</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/cisco-asa-ftd-cve-2026-131524-critical-rce/">セキュリティ対策Lab: Cisco ASA・FTDにCVSS 10.0の重大な脆弱性、実際のサイバー攻撃で悪用</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/">BleepingComputer: Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks</a></li>
+<li><a href="https://www.onamae.com/news/article/11716">お名前.com: 不正アクセスとサービスの再開状況について（2026年12月17日 8:00時点）</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/gmo-onamae-conoha-wing-recovery-10-percent-php-security-update-20261217/">セキュリティ対策Lab: お名前.com・ConoHa WINGの復旧進捗率は10％（12/17）</a></li>
+<li><a href="https://innovatopia.jp/cyber-security/cyber-security-news/123156/">innovaTopia: お名前.com・ConoHa WING、17日8時から順次再開 変えるパスワードと、戻っていない更新の確認（12/17）</a></li>
+<li><a href="https://www.jiji.com/jc/article?k=2026121700528&amp;g=eco">時事ドットコム: GMO、停止サーバーを一部再開（12/17）</a></li>
+<li><a href="https://www.php.net/index.php">PHP: 公式サイト（PHP 8.6.1 / 8.5.14 / 8.4.29 / 8.3.38 / 8.2.37 Released）</a></li>
+<li><a href="https://cycode.com/blog/php-security-release-december-2026/">Cycode: PHP December 2026 Security Release: 5 Critical Flaws, Affected Versions and Fix</a></li>
+<li><a href="https://www.drupal.org/sa-core-2026-020">Drupal: Drupal core - Critical - Information disclosure - SA-CORE-2026-020</a></li>
+<li><a href="https://securityonline.info/drupal-core-vulnerability-cve-2026-154269-exploited/">SecurityOnline: CVE-2026-154269: Drupal Leak Actively Exploited, Patch Now</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA: Known Exploited Vulnerabilities Catalog（12/17追加分）</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/dospara-yotpo-data-breach-907217-20261216/">セキュリティ対策Lab: ドスパラ、90万7,217件のメールアドレスが漏洩した恐れ（12/16公表）</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/ehime-bank-sbi-neobanking-system-data-breach-20261217/">セキュリティ対策Lab: SBIネオバンキングシステムにサイバー攻撃、愛媛銀行の顧客情報が漏洩（12/17）</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/sony-bank-cyberattack-customer-bank-account-data-breach-121-20261217/">セキュリティ対策Lab: ソニー銀行にサイバー攻撃、顧客121名の情報が漏洩（12/17）</a></li>
+<li><a href="https://alphasignal.ai/news/anthropic-s-claude-now-translates-dictates-and-builds-docs-by-voice">AlphaSignal: Claude Quick Write: Free Voice Dictation in Any App（12/17）</a></li>
+<li><a href="https://stockanalysis.com/news/anthropic-claude-quick-write-voice-dictation">Stock Analysis: Anthropic's Claude gets dictation for almost any desktop app as voice mode grows from 15 to 50 languages（12/17）</a></li>
+</ul>
+</section>
