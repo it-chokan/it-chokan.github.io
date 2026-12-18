@@ -1,0 +1,166 @@
+<!--meta {"date": "2026-12-18", "no": 2, "title": "【特番】PHPに3か月連続の「緊急」 今回は日本語の文字コードが穴の入口に", "short": "【特番】PHP 3か月連続の緊急、Shift_JISが穴に", "desc": "12/17のPHP修正（15件・Critical 5件）を特番で解説。Shift_JISなどの文字コードでエスケープがすり抜ける穴を図にし、2008年の修正・2024年の国内悪用・10月のPHP2Shellとのつながりと、今日やる5つの確認をまとめました。", "path": "PHP本体の脆弱性（文字コード）"} -->
+<section class="card">
+<p class="lead"><span class="mbadge">もっとIT朝刊 #2 特番</span> 12月18日(金) 18:30 ／ 中級者向け ／ 約5分</p>
+<h1>PHPに3か月連続の「緊急」<br>今回は日本語の文字コードが、穴の入口に</h1>
+<p class="lead">今回の経路: <b>PHP本体の脆弱性（文字コードのすき間）</b>（PHPが記号を無害化したつもりでも、シェルやDBが別の区切りで読んでしまう）</p>
+</section>
+
+<section class="card">
+<h2><span class="no">0</span>30秒でわかる</h2>
+<ol class="three">
+<li>PHPは12月17日（日本時間 23時台）に全サポート版の修正版を出し、15件の穴を直した。うち5件が最も深刻な「Critical」。どれも<mark>既定ではない設定か、一般的でない構成</mark>のときに起きる（PHP公式の予告）</li>
+<li>日本に関係が深いのは CVE-2026-128988。<mark>Shift_JIS などの2バイト文字</mark>の一部を記号と取り違え、<code>escapeshellcmd()</code> や <code>mail()</code> の第5引数の無害化がすり抜けて、OSのコマンドを実行されるおそれがある。原因は2008年の修正で入った処理</li>
+<li>10月の PHP2Shell（悪用確認・米KEV掲載）、11月の18件に続き3か月連続の「緊急」。PHP 8.2 は<mark>12月31日で修正が終わる</mark>ので、今回が最後の修正になる見込み</li>
+</ol>
+</section>
+
+<section class="card">
+<h2><span class="no">1</span>経路図: 無害化が「すり抜ける」しくみ</h2>
+<figure>
+<svg viewBox="0 0 400 1010" role="img" aria-label="文字コードのずれで記号の無害化がすり抜け、OSコマンドが実行される流れの図">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#14213d"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e11d48"/></marker>
+</defs>
+<style>
+.bx{stroke:#14213d;stroke-width:3}
+.pr{fill:#dbe7ff}.st{fill:#fff6c2}.at{fill:#ffe3ee}
+.t{font:800 21px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#14213d}
+.s{font:500 17px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#14213d}
+.r{font:800 17px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#e11d48}
+.ln{stroke:#14213d;stroke-width:3;fill:none}
+.lr{stroke:#e11d48;stroke-width:4.5;fill:none}
+.hd{font:900 18px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#ffe14d}
+.mono{font:700 17px "Noto Sans Mono","DejaVu Sans Mono",monospace;fill:#14213d}
+</style>
+<rect x="0" y="0" width="400" height="56" rx="10" fill="#14213d"/>
+<text x="14" y="24" class="hd">CVE-2026-128988（CVSS 9.2）</text>
+<text x="14" y="47" class="hd">シェル用の無害化がすり抜ける</text>
+
+<rect x="20" y="76" width="360" height="84" rx="14" class="bx at"/>
+<text x="38" y="106" class="t">攻撃者</text>
+<text x="38" y="134" class="s">記号まじりの文字列を送る</text>
+<text x="38" y="152" class="s" style="font-size:15px">（フォーム・問い合わせ欄など）</text>
+<path d="M120 160 V206" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="190" class="r">① 入力</text>
+
+<rect x="20" y="214" width="360" height="176" rx="14" class="bx st"/>
+<text x="38" y="244" class="t">PHPアプリ</text>
+<text x="38" y="272" class="s">escapeshellcmd()・mail()の</text>
+<text x="38" y="294" class="s">第5引数で、記号を無害化…のはず</text>
+<text x="38" y="326" class="r">⚠ 記号のバイトを2バイト文字の</text>
+<text x="38" y="348" class="r">　一部と見て、そのまま通す</text>
+<text x="38" y="376" class="s" style="font-size:15px">（または区切りがずれて無害化が外れる）</text>
+<path d="M120 390 V436" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="420" class="r">② 記号が生きたまま</text>
+
+<rect x="20" y="444" width="360" height="104" rx="14" class="bx pr"/>
+<text x="38" y="474" class="t">シェル（/bin/sh）</text>
+<text x="38" y="502" class="s">記号を「命令の区切り」と読む</text>
+<text x="38" y="530" class="s" style="font-size:15px">Windowsは popen()・proc_open() など</text>
+<path d="M120 548 V594" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="578" class="r">③ 実行</text>
+
+<rect x="20" y="602" width="360" height="84" rx="14" class="bx at"/>
+<text x="38" y="632" class="t">任意のOSコマンド</text>
+<text x="38" y="660" class="s">PHP・Webサーバーの権限で動く</text>
+
+<rect x="0" y="712" width="400" height="56" rx="10" fill="#14213d"/>
+<text x="14" y="736" class="hd">起きる条件（どちらか側で</text>
+<text x="14" y="759" class="hd">古い2バイト文字コードを使う）</text>
+<rect x="20" y="784" width="360" height="206" rx="14" class="bx st"/>
+<text x="38" y="814" class="t">文字コード</text>
+<text x="38" y="842" class="s">Shift_JIS系・GBK・GB18030・Big5</text>
+<text x="38" y="864" class="s">Windows: コードページ932（日本語）</text>
+<text x="38" y="886" class="s">　　　　 936・949・950</text>
+<text x="38" y="918" class="t">どこで</text>
+<text x="38" y="946" class="s">PHPの setlocale()、またはシェルが</text>
+<text x="38" y="968" class="s">引き継ぐ LANG・LC_ALL など</text>
+</svg>
+<figcaption>PHP公式アドバイザリ GHSA-8w5p-3fr7-83xp（12/17）をもとに作図。PHPとシェルの両方が C か UTF-8 のときは、示された発生条件に当たらない。</figcaption>
+</figure>
+<p>ポイントは「PHPとシェルが、同じバイト列を別の区切りで読む」こと。Shift_JIS は2バイト目に <code>\</code> や <code>|</code> と同じ値を取る文字があり（いわゆる「ダメ文字」）、無害化した側とコマンドを読む側で文字の切れ目がずれると、記号が生き返ります。</p>
+</section>
+
+<section class="card">
+<h2><span class="no">2</span>つながる過去: 時系列</h2>
+<ul class="tl">
+<li><b>2008年5月</b> CVE-2008-2051。<code>escapeshellcmd()</code> の「不完全な2バイト文字」の扱いを PHP 5.2.6 で修正。<b>今回の穴は、このとき加えた2バイト文字の処理に由来</b>（12/17 公式アドバイザリ）</li>
+<li class="red"><b>2024年6月</b> CVE-2024-4577。Windows の PHP-CGI で、日本語・中国語などのコードページの「Best-Fit」変換で文字が記号に化け、PHPの起動オプションを注入された。<b>国内の複数組織で webshell 設置</b>（IPA 2024/7/5）。米KEVにも掲載</li>
+<li class="red"><b>2026年10月21日</b> PHP2Shell（CVE-2026-109618・109619）を修正。10月下旬に<b>悪用が確認され、米CISAがKEVに追加</b>。その後 Check Point・Palo Alto Networks の機器への侵入口にも使われた（<a href="../posts/2026-11-16.html">11/16号</a>・<a href="../posts/2026-11-27.html">11/27号</a>）</li>
+<li><b>2026年11月19日</b> 18件を修正（Critical 7件）。うち1件は10月の修正が<b>不完全だった</b>もの。IPAが11/20に注意喚起（<a href="../posts/2026-11-23.html">11/23号</a>）</li>
+<li><b>2026年12月16日</b> PHP公式が「Critical を含む修正を17日に出す」と予告</li>
+<li><b>2026年12月17日</b> 8.2.37・8.3.38・8.4.29・8.5.14・8.6.1 を公開。15件（Critical 5件）（<a href="../posts/2026-12-18.html">けさの号</a>）</li>
+<li class="red"><b>2026年12月31日</b> PHP 8.2 のセキュリティ修正が終了（<a href="../posts/2026-11-24.html">11/24号</a>）。8.1以前はすでに修正が出ない</li>
+</ul>
+</section>
+
+<section class="card">
+<h2><span class="no">3</span>なぜ起きる: Critical 5件の「条件」</h2>
+<table class="cmp">
+<tr><th>CVE（点数）</th><th>起きる条件</th><th>自社で見るところ</th></tr>
+<tr><td>151070<br>（9.3）</td><td>MySQLへの接続の文字コードが <b>gb18030</b>。エスケープや PDO の「エミュレートprepare」（既定）で値を入れている → SQLインジェクション</td><td>接続の charset・サーバー既定の文字コード。<b>sjis・cp932 の接続は対象外</b>（公式）</td></tr>
+<tr><td>128988<br>（9.2）</td><td>Shift_JIS系などのロケール＋ <code>mail()</code> 第5引数・<code>escapeshellcmd()</code> にリクエストの値 → OSコマンド実行</td><td>setlocale()・LANG・Windows のコードページ、該当関数の呼び出し</td></tr>
+<tr><td>151113<br>（9.2）</td><td>Apache に組み込んだPHP（mod_php）で、エラーページ（ErrorDocument）がPHPを指す</td><td>PHPの動かし方（mod_php か PHP-FPM か）</td></tr>
+<tr><td>150630<br>（9.2）</td><td>mod_php で、<code>virtual()</code> や SSI でPHPを取り込み、途中で止まる</td><td>virtual()・SSI の利用</td></tr>
+<tr><td>150691<br>（9.2）</td><td>OPcache の JIT を有効にし（既定は無効）、コンパイル中にプロセスが強制終了される</td><td>opcache.jit・jit_buffer_size の設定</td></tr>
+</table>
+<p style="margin:10px 0 0">上の2件は、10月・11月のようなメモリ管理の穴ではなく<b>「無害化（エスケープ）が、相手の読み方とずれる」</b>型です。PHPの版を上げれば直りますが、<b>文字コードをUTF-8にそろえること</b>が同じ型の穴をまとめて防ぐ手になります。</p>
+</section>
+
+<section class="card">
+<h2><span class="no">4</span>同じ流れの事例（IT朝刊のバックナンバー）</h2>
+<ul class="tl">
+<li><a href="../posts/2026-11-10.html">11/10号</a> 早稲田大学（MyWaseda）約3,400件: PHPの穴の対応中に侵入の跡を発見</li>
+<li class="red"><a href="../posts/2026-11-16.html">11/16号</a> Check Point の機器: 社外接続の入口を PHP2Shell で破られ、root を奪われた</li>
+<li><a href="../posts/2026-11-23.html">11/23号</a> PHPに重大な穴7件（11月の修正）、JPCERT/CC が注意喚起を更新</li>
+<li><a href="../posts/2026-11-24.html">11/24号</a> PHP 8.2 のサポート終了まであと37日</li>
+<li class="red"><a href="../posts/2026-11-27.html">11/27号</a> Palo Alto Networks の機器: PHP2Shell で管理画面から入られ root まで</li>
+<li><a href="../posts/2026-12-18.html">12/18号</a> PHPに重大な穴5件（今回の修正）</li>
+</ul>
+<p style="margin:6px 0 0;font-size:.88rem">機器の中で動くPHPも狙われる、というのが10月以降の教訓です。自社サーバーだけでなく<b>製品に組み込まれたPHP</b>も棚卸しの対象です。</p>
+</section>
+
+<section class="card">
+<h2><span class="no">5</span>今日やる5つの確認（開発・運用の人向け）</h2>
+<ul class="check">
+<li><b>実際にリクエストを受けているPHP</b>の版を見る<small><code>php -v</code> はコマンド用のPHPだけ。PHP-FPM のプール・Apache のモジュール・コンテナの中を別々に確かめる。目標は 8.5.14／8.4.29／8.3.38／8.2.37／8.6.1 以上（Linux の配布版は独自の番号で直すので配布元の告知も）</small></li>
+<li><b>文字コードを棚卸しして UTF-8 にそろえる</b><small>コードの <code>setlocale()</code>、サーバーの LANG・LC_ALL、Windows のコードページ、DB 接続の charset。Shift_JIS・EUC・gb18030 が残っていないか</small></li>
+<li><b>シェルにリクエストの値を渡していないか</b> grep<small><code>mail()</code> の第5引数・exec・system・shell_exec・popen。mail は <code>mail.force_extra_parameters</code> で固定、コマンドはシェルを通さない配列渡し（<code>proc_open()</code> に配列）へ</small></li>
+<li><b>動かし方と JIT を確かめる</b><small>mod_php なら PHP-FPM への移行を検討、OPcache の JIT は使っていなければ無効のまま。DB は可能ならサーバー側の prepared statement に</small></li>
+<li><b>8.2以下と、製品に組み込まれたPHPを洗い出す</b><small>8.2 は12/31で修正終了、8.1以前は修正なし。移る日を決める。機器・パッケージ製品は開発元の告知を見る</small></li>
+</ul>
+<p style="margin:8px 0 0;font-size:.85rem">レンタルサーバーの人は: 事業者がPHPを更新したかを告知で確かめ、管理画面でPHPの版を 8.3 以降に切り替える。</p>
+</section>
+
+<section class="card">
+<h2><span class="no">6</span>確かなこと／まだ分からないこと</h2>
+<div class="know">
+<div class="ok"><h3>✅ 公式・公的機関が公表済み</h3><ul>
+<li>12/17 に 8.2.37〜8.6.1 を公開。Critical の件は既定ではない設定か一般的でない構成で起きる（PHP公式）</li>
+<li>CVE-2026-128988 は Shift_JIS系などで起き、2008年（CVE-2008-2051）の処理に由来（公式アドバイザリ）</li>
+<li>CVE-2026-151070 は gb18030 接続だけ。sjis・cp932 は対象外（公式アドバイザリ）</li>
+<li>PHP2Shell は悪用され米KEVに掲載／CVE-2024-4577 は国内で悪用（IPA）</li></ul></div>
+<div class="ng"><h3>❓ 公表されていない・未確認</h3><ul>
+<li>今回の15件が攻撃に使われているか（12/18 10:00 時点で公表を確認できず）</li>
+<li>IPA・JPCERT/CC の12月分の注意喚起（同時点で未確認）</li>
+<li>国内で Shift_JIS のまま動くPHPのサーバーがどれだけあるか</li></ul></div>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="no">7</span>出典</h2>
+<ol class="src">
+<li>PHP「PHP 8.2.37, PHP 8.3.38, PHP 8.4.29, PHP 8.5.14, and PHP 8.6.1 Released!」2026-12-17／「Upcoming Critical PHP Security Release」2026-12-16 https://www.php.net/archive/2026.php</li>
+<li>PHP ChangeLog 8.5.14 https://www.php.net/ChangeLog-8.php#8.5.14</li>
+<li>PHP セキュリティアドバイザリ GHSA-8w5p-3fr7-83xp（CVE-2026-128988）https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp</li>
+<li>PHP セキュリティアドバイザリ GHSA-2pc2-jj6q-5rph（CVE-2026-151070）https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph</li>
+<li>IPA「PHPの脆弱性（CVE-2024-4577）を狙う攻撃について」2024-07-05 https://www.ipa.go.jp/security/security-alert/2024/alert_20240705.html</li>
+<li>IPA「PHPの脆弱性対策について（2026年11月）」2026-11-20 https://www.ipa.go.jp/security/security-alert/2026/alert20261120.html</li>
+<li>IPA「PHPの脆弱性対策について（CVE-2026-109618、CVE-2026-109619：PHP2shell）」2026-10-22 https://www.ipa.go.jp/security/security-alert/2026/alert20261022.html</li>
+<li>NVD「CVE-2008-2051」https://nvd.nist.gov/vuln/detail/CVE-2008-2051</li>
+<li>BleepingComputer「CISA confirms PHP2Shell vulnerabilities now exploited in attacks」2026-10-27</li>
+<li>SecurityWeek「PHP Security Updates Resolve Critical Code Execution Vulnerabilities」2026-12-17／Equixly「PHP December 2026 security update: 15 vulnerabilities, five critical」2026-12-17</li>
+</ol>
+<p class="cert">確実性の基準: 穴の中身と条件は PHP 公式のアドバイザリと公的機関の文書にあるものだけを書いています。件数は報道各社による。推測の手口は書きません（2026-12-18 10:00 時点）。</p>
+</section>
