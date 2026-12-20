@@ -1,0 +1,116 @@
+<!--meta {"date": "2026-12-21", "title": "IISの穴、国内で被害／ノジマ1848万件など漏えい／T:ChatGPT、カメラ越しに会話", "summary": "IISの穴で国内に被害、IPAが再び注意喚起。Node.js 26系に重大な穴。お名前.comが全面再開。ノジマ1848万件など漏えい8件。ChatGPTがカメラで会話。", "window": "12/18 05:30 〜 12/21 05:30 JST", "sns": {"hook": "IISの穴、国内で被害複数", "hook_yomi": "アイアイエスの穴、国内で被害複数", "items": [{"voice": "うちのサーバー、もう入られてる…？", "fix": "12月の更新と再起動を確認", "say": "ウィンドウズのウェブサーバーの穴で、国内でも被害の報告。今月の更新と再起動を確かめて。"}, {"voice": "ノジマもドンキも使ってるけど…", "fix": "偽の連絡のリンクは開かない", "say": "ノジマで最大1848万件など、漏えいの公表が8件。各社を名乗る偽の連絡に注意して。"}, {"voice": "カメラを向けたら、AIが教えてくれる？", "fix": "手元を見せてAIに相談する", "say": "チャットジーピーティーが、カメラ越しに見ながら会話できるように。有料プランから順次。"}]}, "scores": [{"id": "nemesiis-ipa-damage", "P": 10, "F": 0, "S": 35, "U": 0, "bonus": 30, "total": 75}, {"id": "nodejs-json-parse-143945", "P": 15, "F": 0, "S": 26, "U": 0, "bonus": 20, "total": 61}, {"id": "gmo-onamae-full-resume", "P": 10, "F": 16, "S": 35, "U": 5, "bonus": 10, "total": 76}, {"id": "nojima-majica-leak", "P": 20, "F": 0, "S": 35, "U": 10, "bonus": 0, "total": 65}, {"id": "chatgpt-gpt-live-1-2", "P": 20, "F": 0, "S": 35, "U": 5, "bonus": 0, "total": 60}], "score_max": 76, "tag": "不正アクセス", "candidates": [{"id": "gemini-helium", "title": "Googleの高速AIモデル「Gemini Helium」を公開", "P": 15, "F": 0, "S": 35, "U": 5, "bonus": 0, "why": "枠", "total": 55}, {"id": "ipa-nco-year-end", "title": "IPAと国家サイバー統括室が年末年始の対策を公開", "P": 10, "F": 0, "S": 18, "U": 0, "bonus": 20, "why": "期間外", "total": 48}, {"id": "mitel-acronis-kev", "title": "米CISAがMitel MiCollabなど10件を悪用リストに追加", "P": 0, "F": 0, "S": 35, "U": 0, "bonus": 0, "why": "足切り", "total": 35}], "yomi": {"AI": "エーアイ", "ChatGPT": "チャットジーピーティー", "GMO": "ジーエムオー", "GPT-Live-1.2": "ジーピーティーライブイチテンニ", "IIS": "アイアイエス", "IPA": "アイピーエー", "NemesIIS": "ネメシス", "Node.js": "ノードジェイエス", "OpenAI": "オープンエーアイ", "Web": "ウェブ", "Windows": "ウィンドウズ", "com": "ドットコム"}} -->
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>
+
+<article class="topic" data-id="nemesiis-ipa-damage" data-sev="high" data-tag="続報" data-short="【続報】IISの穴で国内被害">
+<header><span class="sev">ヤバい</span><h3>【続報】WindowsのWebサーバーIISの穴「NemesIIS」、国内で被害の報告が複数。IPAが再び注意喚起</h3></header>
+<p class="what">国の情報セキュリティ機関<span class="pn">IPA</span>は12/17、Windowsに付くWebサーバー<span class="pn">IIS</span>の穴「NemesIIS」について、国内の企業・組織から被害の可能性がある報告を複数受けたとして、再び注意喚起しました。IISでASP.NETのサイトを動かす会社は、更新済みかを今日中に確かめてください。</p>
+<p class="what">原因は12/9公表の.NET Frameworkの穴です。一度侵入されると、更新したあとも悪用が続く恐れがあります。</p>
+<p class="ex"><b>たとえると</b>鍵を替えても、すでに作られた合鍵が家の中に隠されていれば、また開けられてしまうような状態です。</p>
+<dl class="facts">
+<dt>対象</dt><dd>IISでASP.NETを使うWindows Server（CVE-2026-142748）</dd>
+<dt>修正</dt><dd>2026年12月のセキュリティ更新プログラム（適用後に再起動）</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（管理者の対応を待つ）。管理者: 【今日中】12月の更新と再起動が済んでいるか確かめ、アクセスログやEDRの記録に不審な動きがないか調べる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>IISでASP.NETを使ったサイトや業務システムを動かしている会社が対象です。</p>
+<ul class="todo"><li>資産台帳や担当者への聞き取りで、Windows ServerとIISを使っている場所を洗い出す</li><li>更新済みのサーバーも、Webのフォルダーに見覚えのないプログラムが置かれていないか確かめる</li><li>被害が疑われたらIPAの不正アクセス特別相談窓口に相談する（年末年始は12/29〜1/3休止）</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="nodejs-json-parse-143945" data-sev="high" data-tag="警戒" data-short="Node.jsに重大な穴">
+<header><span class="sev">ヤバい</span><h3>Webアプリを動かすNode.js 26系に重大な穴。データを送るだけで乗っ取りの恐れ、JPCERT/CCが注意喚起</h3></header>
+<p class="what">Webアプリを動かす仕組み<span class="pn">Node.js</span>の26系に、外から細工したデータを送るだけでサーバーを乗っ取られる恐れのある重大な穴が見つかりました。国内の専門機関<span class="pn">JPCERT/CC</span>は12/18に注意喚起し、国内でも多くのサービスが該当しうるとしています。</p>
+<p class="what">原因は同梱のJavaScriptエンジンV8のJSON.parse()で、try/catchで囲んでも防げません。</p>
+<p class="ex"><b>たとえると</b>郵便受けに変な形の封筒を入れられただけで、家の鍵まで開いてしまうような話です。</p>
+<dl class="facts">
+<dt>修正版</dt><dd>26.15.1以降（27系アルファは27.0.0-alpha.0.4.0）</dd>
+<dt>CVE</dt><dd>CVE-2026-143945（深刻度Critical）</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（サービス側の対応を待つ）。管理者: 【今週中】26系を26.15.1以降に更新し、Node.jsのプロセスをすべて再起動する。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>Node.js 26系でWebアプリやAPIを動かしている会社が対象です。24系・22系だけなら対象外です。</p>
+<ul class="todo"><li>各サーバーで「node --version」を実行し、26系の26.15.1より前でないか確かめる</li><li>古いベースイメージから作ったコンテナも、新しい版で作り直す</li><li>長く動き続けているサービスも、更新後に再起動したか確かめる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="gmo-onamae-full-resume" data-sev="high" data-tag="続報" data-short="【続報】お名前.com全面再開">
+<header><span class="sev">ヤバい</span><h3>【続報】お名前.comのレンタルサーバー、7日ぶりに全面再開。12日朝以降の更新は消えている恐れ</h3></header>
+<p class="what"><span class="pn">GMOインターネット</span>は12/20、不正アクセスで止めていた<span class="pn">お名前.com レンタルサーバー</span>が、同日15時30分ごろに全サーバーで全面再開したと発表しました。サイトの中身は12/12朝6時より前のバックアップに戻っており、それ以降の更新は消えている恐れがあります。</p>
+<p class="what">サーバーはOSを入れ直して作り直し、一部のサイトは設定により正しく表示されないといいます。</p>
+<p class="ex"><b>たとえると</b>引っ越し先に荷物を戻したら、最後の1週間分の郵便物だけ届いていなかったような状態です。</p>
+<dl class="facts">
+<dt>変わった点</dt><dd>復元の基準が「12/12 19:50より前」から「12/12 6時より前」に</dd>
+<dt>ConoHa WING</dt><dd>今回の全面再開の発表はお名前.comのみ。同社の案内を確認</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（サイト側の対応を待つ）。管理者: 【今日中】12/12以降に更新した記事や設定、フォームの受付内容が戻っているか確かめ、足りない分を入れ直す。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>お名前.com レンタルサーバー（ベーシック・RS・AIホームページパック）でサイトを動かす人・会社が対象です。</p>
+<ul class="todo"><li>表示やメール、コントロールパネルの不具合はサポート窓口に連絡する</li><li>FTP・データベース・WordPressのパスワードを変えたか、改めて確かめる</li><li>ConoHa WINGの利用者は、同社の最新のお知らせを見る</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="nojima-majica-leak" data-sev="high" data-tag="漏洩" data-short="漏えいまとめ 8件">
+<header><span class="sev">ヤバい</span><h3>ノジマ1848万件、ドンキのmajicaはカード番号も。個人情報の漏えい公表まとめ（8件）</h3></header>
+<p class="what">家電量販店の<span class="pn">ノジマ</span>は12/18、社内のデータ分析用システムへの不正アクセスで、ノジマモバイル会員のメールアドレスなど最大1848万件が漏えいしたと発表しました。同じ日に大手の公表が相次いでおり、各社をかたる偽のメールや電話に注意が必要です。</p>
+<ul class="leaks">
+<li><b>majica（ドン・キホーテの電子マネー、PPIH）</b><span class="n">74万8,515件</span>問い合わせ記録の電話番号・氏名など。カード番号547件・口座番号582件を含む → 該当したら: カード明細を確認</li>
+<li><b>CLUB Impressなど3会員（インプレス・山と溪谷社・リットーミュージック）</b><span class="n">調査中</span>氏名・住所・購入履歴・ハッシュ化パスワード → 該当したら: 同じパスワードを変更</li>
+<li><b>ノジマ（家電量販店）</b><span class="n">最大1848万件</span>メールアドレス・生年月日・町域までの住所など → 該当したら: 不審なメールに注意</li>
+<li><b>ファミマネットワークプリント（コンビニ印刷アプリ）</b><span class="n">36万5,303件</span>印刷番号と縮小画像 → 該当したら: 印刷した内容を確認</li>
+<li><b>マイナポイント第2弾事務局（総務省の事業）</b><span class="n">5万7,795件</span>問い合わせ記録の氏名・電話番号など。権限設定の不備 → 該当したら: 偽の電話に注意</li>
+<li><b>えきねっと（JR東日本のきっぷ予約）</b><span class="n">1万3,336人</span>JRE IDのメールアドレスなど → 該当したら: 不審なメールに注意</li>
+<li><b>KDDI SUMMIT 2026（KDDIのイベント）</b><span class="n">最大1万2,887件</span>氏名・電話番号など。委託先に侵入 → 該当したら: 不審な連絡に注意</li>
+<li><b>メルカリ（フリマアプリ）</b><span class="n">7,216名</span>管理メモの氏名・住所など。社内APIが外から使える設定 → 該当したら: セルフチェックで確認</li>
+</ul>
+<p class="ex"><b>たとえると</b>家の鍵は無事でも、町内会の名簿や配達票の控えが次々と持ち出されているような状況です。</p>
+<p class="act"><b>やること</b>利用者: 各社を名乗るメール・SMS・電話のリンクや番号は使わず、公式アプリやサイトから確かめる。majica利用者は明細を、インプレス系の会員は使い回したパスワードを確かめる。管理者: 【計画】外部に公開しているシステムと委託先のサービスを洗い出し、要らないデータを消す。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>ノジマモバイル会員、majica利用者、CLUB Impressなど3会員、ファミマネットワークプリントのアプリ利用者（11/30〜12/16）、マイナポイント第2弾の問い合わせ者、えきねっとのJRE ID利用者、KDDI SUMMIT 2026参加者、メルカリ利用者が対象になり得ます。</p>
+<ul class="todo"><li>えきねっとのJRE IDでのログインは一時停止中で、合言葉を設定してから入る</li><li>メルカリは公式のセルフチェックのページで対象か確かめる</li><li>マイナポイントの件にマイナンバーと暗証番号は含まれないので、それらを聞く連絡は詐欺と考える</li></ul>
+</section>
+</article>
+
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>
+
+<article class="topic" data-id="chatgpt-gpt-live-1-2" data-sev="low" data-tag="話題" data-short="ChatGPTがカメラで会話">
+<header><span class="sev">注目</span><h3>ChatGPTの音声会話、カメラ越しに見て答えるように。有料プランから順次</h3></header>
+<p class="what">米<span class="pn">OpenAI</span>は12/18（米国時間）、新しい音声モデル「GPT-Live-1.2」を発表し、対話型AIの<span class="pn">ChatGPT</span>でスマホのカメラ越しに見ながら会話できるようにしました。カメラと画面共有はPlus以上の有料プランで、iOS・Android版のアプリから順次使えます。</p>
+<p class="what">無料とGoのプランは軽量版「Quip」で、声だけの会話です。</p>
+<p class="ex"><b>たとえると</b>詳しい友人にビデオ通話で手元を見せながら、教えてもらうような形です。</p>
+<dl class="facts">
+<dt>使える場面</dt><dd>家具の組み立て、看板や書類の翻訳、機械の不具合の相談など</dd>
+<dt>対象外</dt><dd>Web版・PC版では映像と画面共有は使えない</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: アプリを最新にし、カメラは必要なときだけオンにする。管理者: 【計画】社内の書類や画面をAIに映してよいか、ルールを決める。</p>
+</article>
+
+<script type="application/json" id="post-terms">[{"term": "JSON.parse()", "aliases": ["JSON.parse"], "full": "", "short": "文字のデータを読み込む命令", "long": "JSON形式の文字列を、プログラムで扱える値に変える命令。外から届いたデータの読み込みに広く使われるため、ここに穴があると細工したデータを送るだけで攻撃できてしまう。"}, {"term": "V8", "aliases": [], "full": "", "short": "Googleが作るJavaScriptエンジン", "long": "Chromeや Node.jsの中でJavaScriptを実行する部品。多くのサーバーやブラウザーの土台になっているため、ここに穴があると同じ部品を使うソフトが一斉に影響を受ける。"}, {"term": "try/catch", "aliases": ["try-catch"], "full": "", "short": "エラーを受け止める書き方", "long": "プログラムでエラーが起きたときに、止まらず受け止めて処理を続けるための書き方。今回の穴はエラーを受け止めても内部のメモリが壊れたままになるため、これでは防げない。"}, {"term": "majica", "aliases": [], "full": "", "short": "ドン・キホーテの電子マネー", "long": "ドン・キホーテなどで使える電子マネーとポイントのサービス。問い合わせ記録にカード番号や口座番号が含まれていたため、漏れると不正利用や本物らしい詐欺の連絡に使われる恐れがある。"}, {"term": "CLUB Impress", "aliases": ["CLUB YAMAKEI"], "full": "", "short": "インプレスの会員サービス", "long": "出版社インプレスの会員サービス。本の購入履歴やハッシュ化されたパスワードを預かっており、同じパスワードをほかで使い回していると、別のサービスへの不正ログインに使われる恐れがある。"}, {"term": "ファミマネットワークプリント", "aliases": ["ネットワークプリント"], "full": "", "short": "コンビニで印刷できるアプリ", "long": "スマホの写真や書類をアップロードし、ファミリーマートのコピー機で印刷できるサービス。証明写真や書類の画像も扱うため、縮小画像でも中身が読み取られる恐れがある。"}, {"term": "えきねっと", "aliases": [], "full": "", "short": "JR東日本のきっぷ予約サイト", "long": "JR東日本の新幹線や特急のきっぷをネットで予約できるサービス。利用者が多く、会員情報が漏れると、予約や払い戻しを装う偽のメールに使われやすい。"}, {"term": "JRE ID", "aliases": [], "full": "", "short": "JR東日本の共通ログインID", "long": "JR東日本グループのネットサービスで共通に使えるログインID。メールアドレスをIDにしている人が多く、漏れると不正ログインの試みや偽メールの宛先に使われる恐れがある。"}, {"term": "Quip", "aliases": ["GPT-Live-1.2 Quip"], "full": "", "short": "ChatGPTの無料向け軽量音声", "long": "ChatGPTの無料プランとGoプランで使われる軽量版の音声モデル。声での会話はできるが、カメラの映像や画面共有を見ながら答える機能は含まれない。"}, {"term": "ライブ映像", "aliases": [], "full": "", "short": "カメラの映像をそのまま送る機能", "long": "スマホのカメラに映るものを、その場でAIに見せながら話せる機能。手元の作業の相談に便利な一方、映した書類や部屋の様子もAIに送られるため、映すものに注意が要る。"}]</script>
+
+<section class="words">
+<h2>今日のキーワード</h2>
+<p><b>ハッシュ化：</b>パスワードを、元に戻せない別の文字列に変えて保存する方法です。漏れてもすぐには元のパスワードが分かりませんが、短く単純なパスワードは総当たりで割り出されることがあります。同じパスワードを使い回している場合は、漏えいの知らせを受けたら他のサービスでも変えておくのが安全です。</p>
+</section>
+
+<section class="src">
+<h2>出典</h2>
+<ul>
+<li><a href="https://internet.watch.impress.co.jp/docs/news/2166033.html">INTERNET Watch: IPA、IISとASP.NETの脆弱性「NemesIIS」について再度注意喚起（12/18）</a></li>
+<li><a href="https://www.ipa.go.jp/security/security-alert/2026/alert20261217.html">IPA: 【再度周知】IISとASP.NETに関連する脆弱性「NemesIIS」（CVE-2026-142748）に関する対応について</a></li>
+<li><a href="https://www.jpcert.or.jp/at/2026/at260041.html">JPCERT/CC: Node.js同梱のV8が実装するJSON.parse()におけるメモリ破損の脆弱性（CVE-2026-143945）に関する注意喚起（12/18）</a></li>
+<li><a href="https://nodejs.org/ja/blog/vulnerability/december-2026-json-parse-vulnerability">Node.js: Node.js 26.15.1 fixes a critical vulnerability in JSON.parse</a></li>
+<li><a href="https://www.sbbit.jp/article/cont1/189438">ビジネス+IT: Node.js 26系に重大な脆弱性 認証なしでコード実行の恐れ、JPCERT/CCが注意喚起</a></li>
+<li><a href="https://www.onamae.com/news/article/11718">お名前.com: 不正アクセスとサービスの再開のお知らせ</a></li>
+<li><a href="https://www.sbbit.jp/article/cont1/189485">ビジネス+IT: お名前.com、停止7日で全面再開（12/20）</a></li>
+<li><a href="https://www.nojima.co.jp/wp-content/uploads/2026/12/f18edc97d7e138b81e170d5d83077e63.pdf">ノジマ: 社内データ分析用システムへの不正アクセスに伴う個人情報漏えいに関するお詫びとお知らせ（12/18）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/19/2000004205/">ITmedia NEWS: ノジマ、モバイル会員のメアドなど最大1848万件漏えい</a></li>
+<li><a href="https://www.sbbit.jp/article/cont1/189463">ビジネス+IT: PPIHの電子マネーmajicaで74.9万名の個人情報が漏えい</a></li>
+<li><a href="https://internet.watch.impress.co.jp/docs/news/2166312.html">INTERNET Watch: インプレスグループで不正アクセス、「CLUB Impress」などの会員情報漏えいの可能性</a></li>
+<li><a href="https://www.family.co.jp/info/info_20261218.html">ファミリーマート: 「ファミマネットワークプリント」スマートフォンアプリにおける不正アクセスに関するお知らせ（12/18）</a></li>
+<li><a href="https://www.soumu.go.jp/menu_news/s-news/01gyosei07_02000190.html">総務省: マイナポイント第2弾事務局における情報漏えい事案（12/18）</a></li>
+<li><a href="https://internet.watch.impress.co.jp/docs/news/2166125.html">INTERNET Watch: JR東日本、「えきねっと」への不正アクセスで1万3336人分のJRE IDが漏えい</a></li>
+<li><a href="https://smartscope.blog/blog/kddi-summit-2026-up-12-887-participant-records-2026/">SmartScope: KDDI SUMMIT 2026の参加者情報、最大12,887件が漏えい</a></li>
+<li><a href="https://www.sbbit.jp/article/cont1/189436">ビジネス+IT: メルカリ、7,216名分の氏名や住所が流出した可能性</a></li>
+<li><a href="https://openai.com/ja-JP/index/introducing-gpt-live-1-2/">OpenAI: GPT-Live-1.2 のご紹介（12/18）</a></li>
+<li><a href="https://www.sbbit.jp/article/cont1/189449">ビジネス+IT: OpenAI、ライブ映像に対応した音声モデル「GPT-Live-1.2」</a></li>
+</ul>
+</section>
