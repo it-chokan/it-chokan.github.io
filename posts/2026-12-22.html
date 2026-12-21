@@ -1,0 +1,98 @@
+<!--meta {"date": "2026-12-22", "title": "iPhoneに悪用の穴、更新を／損保ジャパン最大2757万件漏えい／T:Claude最新版、無料でも", "summary": "iPhoneに悪用の穴、iOS 27.3.1で修正。損保ジャパン最大2757万件など漏えい4件。マイナポータルで障害。Claudeに最新版。", "window": "12/21 05:30 〜 12/22 05:30 JST", "sns": {"hook": "iPhoneに悪用の穴、今すぐ更新", "hook_yomi": "アイフォーンに悪用の穴、今すぐ更新", "items": [{"voice": "iPhone、知らないうちに乗っ取られる…？", "fix": "iPhoneを27.3.1に更新", "say": "アイフォーンに、攻撃で使われた恐れのある穴。設定から最新版に更新して。"}, {"voice": "損保のアンケート、答えたことあるけど…", "fix": "偽の連絡のリンクは開かない", "say": "損保ジャパンで最大2757万件など、漏えいの公表が4件。各社を名乗る偽の連絡に注意して。"}, {"voice": "無料でも、賢くなったAIが使える？", "fix": "資料読みを新しいAIに任せる", "say": "クロードの最新版が登場。無料プランでも、新しいソネットが標準になります。"}]}, "scores": [{"id": "ios-27-3-1-mobilebackup", "P": 15, "F": 30, "S": 35, "U": 10, "bonus": 15, "total": 105}, {"id": "sompo-i-entry-leak", "P": 15, "F": 24, "S": 35, "U": 10, "bonus": 10, "total": 94}, {"id": "mynaportal-moving-outage", "P": 15, "F": 16, "S": 26, "U": 10, "bonus": 0, "total": 67}, {"id": "mackerel-agent-jvn", "P": 0, "F": 16, "S": 18, "U": 0, "bonus": 10, "total": 44}, {"id": "claude-opus-5-6", "P": 20, "F": 30, "S": 35, "U": 5, "bonus": 0, "total": 90}], "score_max": 105, "tag": "iPhone", "candidates": [{"id": "2nd-street-2nd-report", "title": "セカンドストリート不正アクセス第2報、漏えい確認されず", "P": 0, "F": 16, "S": 8, "U": 0, "bonus": 0, "total": 24, "why": "足切り"}], "yomi": {"AI": "エーアイ", "Anthropic": "アンソロピック", "Apple": "アップル", "Claude": "クロード", "Linux": "リナックス", "Mackerel": "マカレル", "mackerel-agent": "マカレルエージェント", "Opus": "オーパス", "Sonnet": "ソネット", "Web": "ウェブ", "iOS": "アイオーエス", "iPhone": "アイフォーン"}} -->
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>
+
+<article class="topic" data-id="ios-27-3-1-mobilebackup" data-sev="high" data-tag="重大" data-short="iPhoneに悪用の穴">
+<header><span class="sev">ヤバい</span><h3>iPhone・iPadに悪用された恐れのある穴、Appleが「iOS 27.3.1」で修正。今日中に更新を</h3></header>
+<p class="what"><span class="pn">Apple</span>は12/21（米国時間）、iPhone向けの最新版<span class="pn">iOS 27.3.1</span>を公開し、特定の人を狙った攻撃で悪用された恐れのある穴を修正しました。iPhone 11以降を使う人は、今日中に更新してください。</p>
+<p class="what">穴はバックアップの仕組みMobileBackupにあり、細工したデータベースを読み込ませると、勝手にプログラムを動かされる恐れがあります。米AI企業の<span class="pn">OpenAI</span>と、カナダの研究機関<span class="pn">Citizen Lab</span>が報告しました。</p>
+<p class="ex"><b>たとえると</b>玄関の鍵は無事でも、宅配ボックスの裏から家に入れる抜け道が見つかり、すでに狙われた家があったような話です。</p>
+<dl class="facts">
+<dt>対象</dt><dd>iPhone 11以降、iPad（第9世代以降・iPad Air 第4世代以降など）</dd>
+<dt>修正版</dt><dd>iOS 27.3.1 / iPadOS 27.3.1（ほかに通信の盗み見、Private Relayの不具合の2件も修正）</dd>
+<dt>CVE</dt><dd>CVE-2026-145459（悪用の恐れあり）、CVE-2026-114015、CVE-2026-145443</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 「設定」→「一般」→「ソフトウェアアップデート」で27.3.1に更新する。管理者: 【今日中】社用のiPhone・iPadに27.3.1を配り、更新が済んだか確かめる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>iOS 27・iPadOS 27を使うiPhone 11以降と対応のiPadが対象です。悪用の報告は27.3より前の版についてのものです。</p>
+<ul class="todo"><li>「設定」→「一般」→「情報」で、iOSのバージョンが27.3.1になっているか確かめる</li><li>「ソフトウェアアップデート」の「自動アップデート」をオンにしておく</li><li>MacやApple Watchにも同じ日に27.3.1が出ているので、あわせて更新する</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="sompo-i-entry-leak" data-sev="high" data-tag="漏洩" data-short="漏えいまとめ 4件">
+<header><span class="sev">ヤバい</span><h3>損保ジャパン最大2757万件、同じ委託先で2度目。カインズは175万件に。個人情報の漏えい公表まとめ（4件）</h3></header>
+<p class="what">損害保険大手の<span class="pn">損保ジャパン</span>は12/21、Webアンケートの委託先システムへの不正アクセスで、契約者の氏名や生年月日など最大2757万件が漏えいした恐れがあると発表しました。この委託先は10月にも別のシステムに侵入されており、各社を名乗る偽の連絡に注意が必要です。</p>
+<ul class="leaks">
+<li><b>【続報】損保ジャパン（損害保険、委託先のアンケートシステムi-entry）</b><span class="n">最大2757万件</span>契約者の氏名・生年月日・証券番号など。自由記述に健康情報の恐れ → 該当したら: 個別の連絡を確認</li>
+<li><b>【続報】カインズ（ホームセンター）</b><span class="n">最大175万8,036件</span>会員の氏名・住所・電話番号など。第3報で件数が拡大 → 該当したら: 不審なメールに注意</li>
+<li><b>ファンケルオンライン（化粧品・健康食品の通販）</b><span class="n">67万712名</span>氏名・住所・生年月日など。10月の件とは別の不正アクセス → 該当したら: 身に覚えのない注文を確認</li>
+<li><b>JRE MALL（JR東日本の通販サイト）</b><span class="n">最大15万268人</span>氏名・住所・購入商品など。JRE IDも423件 → 該当したら: 不審なメールに注意</li>
+</ul>
+<p class="ex"><b>たとえると</b>自宅の鍵は無事なのに、アンケートの回収を頼んだ業者の倉庫から、回答用紙の束が持ち出されたような状況です。</p>
+<p class="act"><b>やること</b>利用者: 各社を名乗るメール・SMS・電話のリンクは開かず、公式サイトやアプリから確かめる。ファンケルの会員は、登録内容と注文の履歴を確かめる。管理者: 【計画】アンケートなど外部のサービスに預けた顧客データを洗い出し、要らないものを消す。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>損保ジャパンの契約者（アンケートに答えた人を含む）、カインズの会員とネット通販の利用者、ファンケルオンラインの会員、JRE MALLの会員が対象になり得ます。</p>
+<ul class="todo"><li>損保ジャパンの件の問い合わせは代理店ではなく専用ダイヤル（0120-565-855、平日9〜17時）へ</li><li>カインズはinfo@ma.cainz.comから案内メールが届く。メール未登録の人にはダイレクトメールなどで知らせる</li><li>JRE MALLは停止中で、マイページの電子チケットも表示できない。再開時期は公式のお知らせで確かめる</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="mynaportal-moving-outage" data-sev="mid" data-tag="身近" data-short="マイナポータルで障害">
+<header><span class="sev">注意</span><h3>マイナポータルで障害、引っ越しのオンライン届が出せず。急ぐ人は役所の窓口へ</h3></header>
+<p class="what">行政手続きのサイト<span class="pn">マイナポータル</span>で12/21、引っ越しの転出・転入届や、公金受取口座の登録・変更ができない障害が起きました。同日夕方の時点で復旧の目途は示されておらず、急ぐ人は市区町村の窓口で手続きしてください。</p>
+<p class="what">運営する<span class="pn">デジタル庁</span>は原因を明らかにしていません。東京都台東区は、12/18の17時以降にマイナポータルで転出届を出した人に、窓口での出し直しを求めています。</p>
+<p class="ex"><b>たとえると</b>役所の受付の発券機が止まり、窓口に並び直すしかないような状態です。</p>
+<p class="act"><b>やること</b>利用者: 引っ越しの届けを急ぐ人は窓口へ行く。12/18夕方以降にオンラインで転出届を出した人は、住んでいる自治体のお知らせを確かめる。</p>
+</article>
+
+<article class="topic" data-id="mackerel-agent-jvn" data-sev="mid" data-tag="日本" data-short="サーバー監視ツールに穴">
+<header><span class="sev">注意</span><h3>サーバー監視のmackerel-agentに穴。ログインできる人にファイルを書き換えられる恐れ、0.89.0へ</h3></header>
+<p class="what"><span class="pn">はてな</span>のサーバー監視サービス<span class="pn">Mackerel</span>で使う<span class="pn">mackerel-agent</span>のLinux版に、サーバーにログインできる人が別のファイルを書き換えられる穴が見つかりました。国内の脆弱性情報サイト<span class="pn">JVN</span>が12/21に公表し、修正版の0.89.0が出ています。</p>
+<p class="ex"><b>たとえると</b>社員証で建物に入れる人が、本来は触れない書類棚の中身まで書き換えられるような話です。</p>
+<dl class="facts">
+<dt>対象</dt><dd>Linuxパッケージ版 0.35.1以上・0.89.0未満</dd>
+<dt>CVE</dt><dd>CVE-2026-154848（CVSS 3.1で7.1）</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（サービス側の対応を待つ）。管理者: 【計画】Linuxのサーバーのmackerel-agentを0.89.0に更新する。</p>
+</article>
+
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>
+
+<article class="topic" data-id="claude-opus-5-6" data-sev="low" data-tag="最新" data-short="Claude最新版が無料でも">
+<header><span class="sev">注目</span><h3>対話型AIのClaudeに最新版「Opus 5.6」「Sonnet 5.6」。無料プランでも標準はSonnet 5.6に</h3></header>
+<p class="what">米AIスタートアップの<span class="pn">Anthropic</span>は12/21（米国時間）、対話型AIの<span class="pn">Claude</span>の最新版「Opus 5.6」と「Sonnet 5.6」を公開しました。無料プランでも、標準のモデルがSonnet 5.6に変わります。</p>
+<p class="what">Opus 5.6は資料を深く読み、自分の答えを確かめる力が伸びたといいます。APIの料金は前の版から据え置きです。</p>
+<p class="ex"><b>たとえると</b>同じ料金のまま、頼れる先輩が一段ベテランになって戻ってきたような話です。</p>
+<dl class="facts">
+<dt>使える人</dt><dd>有料プランは両方、無料プランはSonnet 5.6</dd>
+<dt>年末の特典</dt><dd>有料プランは1/4朝まで利用上限の消費が半分（無料プランとAPIは対象外）</dd>
+<dt>API料金</dt><dd>100万トークンあたり Opus 5.6 入力4ドル・出力20ドル、Sonnet 5.6 入力2ドル・出力10ドル</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: アプリやサイトで、使うモデルが5.6になっているか確かめる。管理者: 【計画】APIで使う場合は料金が同じなので、社内で試してから切り替える。</p>
+</article>
+
+<script type="application/json" id="post-terms">[{"term": "MobileBackup", "aliases": [], "full": "", "short": "iPhoneのバックアップの仕組み", "long": "iPhoneやiPadのデータをバックアップしたり戻したりするときに働く部品。今回はここに穴があり、細工したデータを読み込ませると勝手にプログラムを動かされる恐れがあった。"}, {"term": "Citizen Lab", "aliases": ["シチズンラボ"], "full": "", "short": "カナダの人権・監視の研究機関", "long": "トロント大学にある研究機関で、記者や活動家などを狙うスパイウェアの調査で知られる。ここが関わる報告は、特定の人を狙った高度な攻撃であることが多い。"}, {"term": "Private Relay", "aliases": ["iCloud Private Relay"], "full": "", "short": "閲覧元を隠すAppleの機能", "long": "iCloud+の機能で、Safariでの通信を中継してサイト側から自分のIPアドレスや場所を隠す。不具合があると、隠したつもりの本当のアドレスがサイトに知られてしまう。"}, {"term": "公金受取口座", "aliases": ["公金受取口座の登録"], "full": "", "short": "給付金などを受け取る口座", "long": "給付金や還付金を国や自治体から受け取るために、マイナンバーと結び付けて登録しておく銀行口座。マイナポータルで登録・変更でき、障害中はその手続きができない。"}, {"term": "転出届", "aliases": ["転入届"], "full": "", "short": "引っ越し前に役所へ出す届け", "long": "別の市区町村へ引っ越すときに、今住んでいる自治体へ出す届け。マイナポータルからオンラインで出せるが、障害で届けが正しく受け付けられないと窓口での出し直しが必要になる。"}, {"term": "mackerel-agent", "aliases": ["Mackerel"], "full": "", "short": "Mackerelの監視用プログラム", "long": "はてなのサーバー監視サービスMackerelで、監視したいサーバーに入れて動かすプログラム。サーバーの奥深くで動くため、穴があると中のファイルを書き換えられる恐れがある。"}, {"term": "Opus 5.6", "aliases": ["Claude Opus 5.6"], "full": "", "short": "Claudeの最上位の最新モデル", "long": "Anthropicの対話型AI Claudeのうち、難しい作業向けの最上位モデルの最新版。資料を深く読み、自分の答えを確かめる力が伸びたとされ、有料プランとAPIで使える。"}, {"term": "Sonnet 5.6", "aliases": ["Claude Sonnet 5.6"], "full": "", "short": "Claudeの標準の最新モデル", "long": "Claudeの中位モデルの最新版で、日々の文章作りや大量の処理向け。無料プランの標準モデルになったため、多くの人が普段のやりとりで使うことになる。"}, {"term": "JRE ID", "aliases": [], "full": "", "short": "JR東日本の共通ログインID", "long": "JR東日本グループのネットサービスで共通に使えるログインID。メールアドレスをIDにしている人が多く、漏れると不正ログインの試みや偽メールの宛先に使われる恐れがある。"}, {"term": "JRE MALL", "aliases": [], "full": "", "short": "JR東日本の通販サイト", "long": "JR東日本が運営するネット通販サイトで、駅や地域の名産品などを買える。氏名や住所、購入した商品の情報を預かるため、漏れると本物らしい配送の偽連絡に使われやすい。"}, {"term": "マイナポータル", "aliases": [], "full": "", "short": "国の行政手続きのサイト", "long": "マイナンバーカードを使って、引っ越しの届けや給付金の口座登録などをオンラインでできる国のサイト。止まると、窓口へ出向くしかない手続きが一気に増える。"}, {"term": "デジタル庁", "aliases": [], "full": "", "short": "行政のデジタル化を担う省庁", "long": "国の行政のデジタル化を進める省庁で、マイナンバーカードやマイナポータルを担当する。障害の原因や復旧の見通しは、ここの発表で確かめるのが確実。"}, {"term": "証券番号", "aliases": [], "full": "", "short": "保険契約ごとの番号", "long": "保険会社が契約ごとに付ける番号。氏名や生年月日と一緒に漏れると、保険会社を名乗る詐欺の連絡がより本物らしく見えてしまう。"}, {"term": "iPadOS", "aliases": [], "full": "", "short": "iPad用のOS", "long": "AppleのタブレットiPadで動く基本ソフト。iPhoneのiOSと中身の多くが共通なので、iOSで見つかった穴はiPadOSでも同時に直されることが多い。"}]</script>
+
+<section class="words">
+<h2>今日のキーワード</h2>
+<p><b>ゼロデイ：</b>開発元が穴に気づいて直す前から、攻撃に使われている状態の穴のことです。今回のiPhoneの穴のように、特定の人を狙う攻撃で先に使われ、あとから修正版が出ることがあります。修正版が出たら、一般の人も早めに更新するのがいちばんの対策です。</p>
+</section>
+
+<section class="src">
+<h2>出典</h2>
+<ul>
+<li><a href="https://support.apple.com/en-us/150281">Apple: About the security content of iOS 27.3.1 and iPadOS 27.3.1</a></li>
+<li><a href="https://www.macrumors.com/2026/12/21/ios-27-3-1-vulnerability-fix/">MacRumors: Update Now: iOS 27.3.1 Fixes Flaw Possibly Used in Attacks（12/21）</a></li>
+<li><a href="https://9to5mac.com/2026/12/21/apple-releases-ios-27-3-1-for-iphone-heres-whats-new/">9to5Mac: Apple releases iOS 27.3.1 for iPhone</a></li>
+<li><a href="https://www.sompo-japan.co.jp/-/media/SJNK/files/news/2026/20261221_1.pdf?la=ja-JP">損保ジャパン: 外部委託先システムへの不正アクセスによるお客さま情報の漏えいについて（第2報、12/21）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/21/2000004258/">ITmedia NEWS: 損保ジャパン、顧客情報など最大2757万件漏えいか</a></li>
+<li><a href="https://www.cainz.co.jp/news/19400">カインズ: 第三者による不正アクセスに伴うお客様情報の漏えいに関するお詫びとお知らせ（第三報、12/21）</a></li>
+<li><a href="https://www.fancl.jp/news/pdf/20261221_1.pdf">ファンケル: 「ファンケルオンライン」への不正アクセスに関するお詫びとお知らせ（12/21）</a></li>
+<li><a href="https://www.jreast.co.jp/press/2026/20261221_ho02.pdf">JR東日本: 「JRE MALL」における不正アクセスによるお客さま情報の漏えいについて（12/21）</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/21/2000004252/">ITmedia NEWS: JR東の通販サイト「JRE MALL」、最大約15万人分の会員情報漏えい</a></li>
+<li><a href="https://myna.go.jp/html/info/index.html">マイナポータル: 障害・メンテナンス情報</a></li>
+<li><a href="https://news.ksb.co.jp/ann/article/17150772">KSB（ANN）: 「マイナポータル」システム障害 引っ越し手続きなどサービス停止（12/21）</a></li>
+<li><a href="https://www.city.taito.lg.jp/kurashi/todokede/jyuminhyo/hikkoshi/mentenansu.html">台東区: マイナポータルの緊急メンテナンスの実施により引っ越しの手続きができません（12/21）</a></li>
+<li><a href="https://jvn.jp/vu/JVNVU96673373/">JVN: mackerel-agentにおけるアクセス制限不備の脆弱性（JVNVU#96673373、12/21）</a></li>
+<li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic: Introducing Claude Opus 5.6 and Claude Sonnet 5.6（12/21）</a></li>
+<li><a href="https://gori.me/it/174110">ゴリミー: Claude Opus 5.6、Sonnet 5.6も提供開始</a></li>
+</ul>
+</section>
