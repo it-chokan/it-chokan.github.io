@@ -4,44 +4,88 @@
   "body": "yellow",
   "rays": "red",
   "legs": 1.0,
-  "head": "none",
+  "head": "earmuffs",
   "neck": "none",
   "hand": "none"
  },
- "history": [],
- "theme_i": 1,
- "round": 1,
+ "history": [
+  {
+   "round": 1,
+   "poll": "w20261209",
+   "date": "2026-12-22",
+   "theme": "冬じたく",
+   "winner": "c",
+   "label": "耳あて",
+   "how": "kun",
+   "total": 0,
+   "votes": {
+    "a": {
+     "site": 0,
+     "bsky": 0,
+     "threads": 0,
+     "total": 0
+    },
+    "b": {
+     "site": 0,
+     "bsky": 0,
+     "threads": 0,
+     "total": 0
+    },
+    "c": {
+     "site": 0,
+     "bsky": 0,
+     "threads": 0,
+     "total": 0
+    }
+   },
+   "options": [
+    {
+     "key": "a",
+     "label": "マフラー"
+    },
+    {
+     "key": "b",
+     "label": "ニット帽"
+    },
+    {
+     "key": "c",
+     "label": "耳あて"
+    }
+   ],
+   "img": "h_001.png"
+  }
+ ],
+ "theme_i": 2,
+ "round": 2,
  "poll": {
-  "id": "w20261209",
-  "round": 1,
-  "theme": "冬じたく",
-  "q": "寒くなってきたよむ。どれを身につける？",
-  "start": "2026-12-09T23:01+09:00",
-  "end": "2026-12-21T06:00+09:00",
+  "id": "w20261222",
+  "round": 2,
+  "theme": "体の色",
+  "q": "ぼくの紙の色、変えてみるよむ？",
+  "start": "2026-12-22T06:02+09:00",
+  "end": "2026-12-28T06:00+09:00",
   "options": [
    {
     "key": "a",
-    "label": "マフラー",
+    "label": "空色",
     "set": {
-     "neck": "scarf"
+     "body": "sky"
     }
    },
    {
     "key": "b",
-    "label": "ニット帽",
+    "label": "ミント",
     "set": {
-     "head": "knit_hat"
+     "body": "mint"
     }
    },
    {
     "key": "c",
-    "label": "耳あて",
+    "label": "ピンク",
     "set": {
-     "head": "earmuffs"
+     "body": "pink"
     }
    }
-  ],
-  "bsky_uri": "at://did:plc:65qvibyyc3b5qpekofqvpl7g/app.bsky.feed.post/3n4ajoqw4qw2p",
-  "threads_id": "18111296726217099"
+  ]
  }
 }
