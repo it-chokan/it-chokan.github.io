@@ -1,0 +1,153 @@
+<!--meta {"date": "2026-12-22", "no": 3, "title": "社内用のAPIが外から使えた、登録しただけで管理者に 「設定と権限」が漏えいの入口になる", "short": "設定の不備が入口に（メルカリ・マイナポイント）", "desc": "メルカリは社内APIが外から使える設定、マイナポイント事務局は自分で作ったアカウントが管理者権限に。12/18に公表された2つの事例から、設定と権限の不備が漏えいの入口になる仕組みと、今日やる5つの確認を図で解説。", "path": "設定・権限の不備（アクセス制御）"} -->
+<section class="card">
+<p class="lead"><span class="mbadge">もっとIT朝刊 #3</span> 12月22日(火) 18:30 ／ 中級者向け ／ 約5分</p>
+<h1>社内用のAPIが外から使えた、登録しただけで管理者に<br>「設定と権限」が、漏えいの入口になる</h1>
+<p class="lead">今回の経路: <b>設定・権限の不備（アクセス制御）</b>（穴を突かれたのではなく、<mark>開いたままの扉</mark>や<mark>上がってしまう権限</mark>から入られる）</p>
+</section>
+
+<section class="card">
+<h2><span class="no">0</span>30秒でわかる</h2>
+<ol class="three">
+<li>メルカリは12月18日、社内システムの記録を見るためのAPIの一部が<mark>外部から利用できる設定</mark>になっていたと公表。管理メモに書かれた7,216名分の氏名・住所などが流出した可能性がある</li>
+<li>同じ12月18日、総務省はマイナポイント第2弾の事務局のシステムで漏えいがあったと公表。第三者が<mark>利用者アカウントを作り、権限設定の不備を悪用して管理者権限を取った</mark>とされる。漏えいを確認した個人情報は5区分で計65,139件</li>
+<li>どちらも原因は当事者・総務省が書いている。共通点は「攻撃の高度さ」ではなく、<b>誰が・どこから使えるか</b>の設定が想定とずれていたこと</li>
+</ol>
+</section>
+
+<section class="card">
+<h2><span class="no">1</span>経路図: 2つの「入られ方」</h2>
+<figure>
+<svg viewBox="0 0 400 1120" role="img" aria-label="社内APIが外から使える設定だった型と、自分で作ったアカウントが管理者権限になった型の図">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#14213d"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e11d48"/></marker>
+</defs>
+<style>
+.bx{stroke:#14213d;stroke-width:3}
+.pr{fill:#dbe7ff}.st{fill:#fff6c2}.at{fill:#ffe3ee}
+.t{font:800 21px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#14213d}
+.s{font:500 17px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#14213d}
+.r{font:800 17px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#e11d48}
+.ln{stroke:#14213d;stroke-width:3;fill:none;stroke-dasharray:8 6}
+.lr{stroke:#e11d48;stroke-width:4.5;fill:none}
+.hd{font:900 18px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#ffe14d}
+</style>
+<rect x="0" y="0" width="400" height="56" rx="10" fill="#14213d"/>
+<text x="14" y="24" class="hd">型A 社内用のAPIが</text>
+<text x="14" y="47" class="hd">外から使える設定だった（メルカリ）</text>
+<rect x="20" y="76" width="360" height="66" rx="14" class="bx at"/>
+<text x="38" y="105" class="t">外部の第三者</text>
+<text x="38" y="130" class="s">記録を外から取得した可能性</text>
+<path d="M120 142 V198" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="176" class="r">① 外からAPIを使う</text>
+<rect x="20" y="206" width="360" height="104" rx="14" class="bx pr"/>
+<text x="38" y="236" class="t">記録を見るためのAPI</text>
+<text x="38" y="264" class="s">社内システムの記録を参照</text>
+<text x="38" y="294" class="r">⚠ 外部から利用できる設定</text>
+<path d="M120 310 V366" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="344" class="r">② 記録を引き出す</text>
+<rect x="20" y="374" width="360" height="104" rx="14" class="bx pr"/>
+<text x="38" y="404" class="t">社内システム</text>
+<text x="38" y="432" class="s">サービス利用状態の管理記録</text>
+<text x="38" y="460" class="s">管理メモに7,216名分の個人情報</text>
+
+<rect x="0" y="520" width="400" height="56" rx="10" fill="#14213d"/>
+<text x="14" y="544" class="hd">型B 自分で作ったアカウントが</text>
+<text x="14" y="567" class="hd">管理者になれた（マイナポイント事務局）</text>
+<rect x="20" y="596" width="360" height="66" rx="14" class="bx at"/>
+<text x="38" y="625" class="t">第三者</text>
+<text x="38" y="650" class="s">12/8 に事務局が検知</text>
+<path d="M120 662 V718" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="696" class="r">① 利用者アカウントを作る</text>
+<rect x="20" y="726" width="360" height="66" rx="14" class="bx pr"/>
+<text x="38" y="755" class="t">利用者アカウント</text>
+<text x="38" y="780" class="s">事務局が管理するシステム</text>
+<path d="M120 792 V848" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="818" class="r">② 権限設定の不備を悪用</text>
+<rect x="20" y="856" width="360" height="66" rx="14" class="bx pr"/>
+<text x="38" y="885" class="t">管理者権限</text>
+<text x="38" y="910" class="r">⚠ 不正に取得された</text>
+<path d="M120 922 V978" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="956" class="r">③ 情報を持ち出す</text>
+<rect x="20" y="986" width="360" height="124" rx="14" class="bx pr"/>
+<text x="38" y="1016" class="t">漏えいを確認（12/17時点）</text>
+<text x="38" y="1044" class="s">問い合わせ記録 57,795件など</text>
+<text x="38" y="1069" class="s">5区分で計65,139件</text>
+<text x="38" y="1094" class="s">マイナンバーは含まれない</text>
+</svg>
+<figcaption>出典の公表文をもとに IT朝刊が作図。番号は攻撃の順番。型Bの「不備」の中身は公表されていない。</figcaption>
+</figure>
+</section>
+
+<section class="card">
+<h2><span class="no">2</span>何が起きたか（時系列）</h2>
+<ul class="tl">
+<li><b>12/2</b> メルカリが社内点検で、記録が外部から取得されている可能性に気づく。同日、対策チームを作り、外からAPIを使えないよう遮断</li>
+<li class="red"><b>12/8</b> マイナポイント第2弾の事務局（キャッシュレス推進協議会）が不正アクセスを検知。システムを止め、ネットワークから切り離す</li>
+<li><b>12/9</b> 事務局が漏えいの可能性を確認し、総務省に連絡、個人情報保護委員会に報告</li>
+<li><b>12/16</b> 事務局が対象者への個別連絡と問い合わせ窓口を始める</li>
+<li class="red"><b>12/18</b> 総務省・事務局とメルカリが、それぞれ公表。原因はメルカリ「APIの一部が外部から利用できる設定」、総務省「利用者アカウントを作成し、権限設定の不備を悪用して管理者権限を不正に取得」（事務局から聴取、詳細は調査中）</li>
+</ul>
+<p style="margin:8px 0 0;font-size:.9rem">マイナポイント第2弾は総務省が「過去に実施した」事業。事業が終わったあとも、事務手続きのシステムは動いていた。漏えいの可能性がある提出ファイルは163,808件（個人情報を含む可能性）とされる。</p>
+</section>
+
+<section class="card">
+<h2><span class="no">3</span>なぜ起きる: 「想定」と「実際の設定」の差</h2>
+<table class="cmp">
+<tr><th></th><th>作った人の想定</th><th>実際の設定（今回の型）</th></tr>
+<tr><td>使える場所</td><td>社内からだけ</td><td><b>外部からも使えた</b>（メルカリのAPI）</td></tr>
+<tr><td>登録した人の権限</td><td>一般の利用者のまま</td><td><b>管理者まで上がれた</b>（マイナポイント事務局）</td></tr>
+<tr><td>委託先の保存先</td><td>関係者だけが見る</td><td><b>アクセス制限なし</b>（ディノスの委託先）</td></tr>
+<tr><td>気づくきっかけ</td><td>攻撃の警報</td><td>点検・検知まで、外から見える状態が続く</td></tr>
+</table>
+<p style="margin:8px 0 0;font-size:.9rem">パスワードを破られたわけでも、ソフトの穴を突かれたわけでもない。<b>扉は最初から開いていた</b>ので、防御の機器では止めにくく、点検で見つけるしかない。</p>
+</section>
+
+<section class="card">
+<h2><span class="no">4</span>同じ経路の事例（IT朝刊 漏えい年表より）</h2>
+<ul class="same">
+<li><b>サツドラ</b>（<a href="../posts/2026-11-26.html">11/26号</a>）公式LINE・アプリ連携。委託先の設定ミスで約1年4か月、公開状態だった。22万9,026件</li>
+<li><b>ディノス</b>（<a href="../posts/2026-12-17.html">12/17号</a>）LINE配信の委託先のデータ受け渡しシステムに適切なアクセス制限がなかった（2019年3月〜2026年10月8日）。最大4,036,002人分、氏名やカード情報は含まない。残る記録（2024年10月以降）では外部からのアクセスは確認されていない</li>
+<li><b>マイナポイント第2弾事務局</b>・<b>メルカリ</b>（<a href="../posts/2026-12-21.html">12/21号</a>）上の通り</li>
+</ul>
+<p style="margin:6px 0 0;font-size:.85rem"><a href="../leaks/">漏えい年表で全件を見る</a>（この4週間で4件。うち2件は委託先の設定）</p>
+</section>
+
+<section class="card">
+<h2><span class="no">5</span>今日やる5つの確認（開発・運用の人向け）</h2>
+<ul class="check">
+<li>外から届くAPI・管理画面を<b>一覧にして、認証なしで呼んでみる</b><small>社内用のつもりのものが応答したら即遮断。メルカリも再発防止に「APIの点検」を挙げている</small></li>
+<li>社内用のAPIは<b>ネットワークと認証の二重</b>で閉じる<small>「外から届かないはず」だけに頼らない。設定の変更1つで外に出る</small></li>
+<li>自分で登録できるアカウントの<b>権限をサーバー側で固定</b>する<small>登録やプロフィール更新で権限の項目を受け付けない、管理者への昇格は別の承認を通す。テストで「一般アカウントで管理画面を開く」を試す</small></li>
+<li>委託先の<b>保存先がURLだけで読めないか</b>を委託先に確かめる<small>受け渡し用のストレージ・ファイル置き場。ディノス・サツドラはどちらも委託先の設定</small></li>
+<li><b>終わった事業・使わないシステムを止める</b><small>動いている限り扉は残る。止められないなら個人データを消す</small></li>
+</ul>
+<p style="margin:8px 0 0;font-size:.85rem">利用者の人は: メルカリは公式のセルフチェックページで対象か確かめる。マイナポイント事務局はマイナンバーも暗証番号も持っていないので、それらを聞く連絡は詐欺と考える。</p>
+</section>
+
+<section class="card">
+<h2><span class="no">6</span>確かなこと／まだ分からないこと</h2>
+<div class="know">
+<div class="ok"><h3>✅ 当事者・公的機関が公表済み</h3><ul>
+<li>メルカリ: 原因は「APIの一部が外部から利用できる設定」。12/2に把握・遮断、対象7,216名（12/18）</li>
+<li>総務省: 利用者アカウントの作成 → 権限設定の不備の悪用 → 管理者権限の不正取得。漏えい確認65,139件（12/17時点、12/18公表）</li>
+<li>ディノス: 委託先のシステムで適切なアクセス制限がなかった（12/15）</li></ul></div>
+<div class="ng"><h3>❓ 公表されていない・調査中</h3><ul>
+<li>マイナポイント事務局の「権限設定の不備」の具体的な中身と、侵入した第三者</li>
+<li>メルカリのAPIがいつから外部から使える状態だったか</li>
+<li>提出ファイル163,808件のうち、実際に持ち出されたものの範囲</li></ul></div>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="no">7</span>出典</h2>
+<ol class="src">
+<li>総務省「マイナポイント第2弾事務局における情報漏えい事案」2026-12-18 https://www.soumu.go.jp/menu_news/s-news/01gyosei07_02000190.html ／報道資料 https://www.soumu.go.jp/main_content/001107676.pdf</li>
+<li>メルカリ 公式発表（社内システムのAPIによる情報流出の可能性）2026-12-18 https://about.mercari.com/press/news/articles/20261218_incidentreport/</li>
+<li>ディノス 公式のお知らせ（委託先システムの設定不備）2026-12-15 https://dinos-corp.co.jp/whatsnew/2026/12/post-61.html</li>
+<li>ビジネス+IT「検知から公表まで10日 マイナポイント事務局、権限設定の不備で管理者権限を不正取得」2026-12-18 https://www.sbbit.jp/article/cont1/189442</li>
+<li>ビジネス+IT「メルカリ、7,216名分の氏名や住所が流出した可能性 社内APIが外部から使える設定に」2026-12-18 https://www.sbbit.jp/article/cont1/189436</li>
+<li>INTERNET Watch「メルカリ、一部APIが意図せず外部からアクセスできる状態だった」2026-12-18 https://internet.watch.impress.co.jp/docs/news/2166126.html</li>
+</ol>
+<p class="cert">確実性の基準: 原因は当事者または公的機関の公表文にあるものだけを書いています。推測は書きません（2026-12-22 14:00 時点）。</p>
+</section>
