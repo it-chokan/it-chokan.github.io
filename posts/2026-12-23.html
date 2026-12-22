@@ -1,0 +1,116 @@
+<!--meta {"date": "2026-12-23", "title": "Movable Typeに攻撃、再更新／542万人分など漏えい4件／T:PHP 8.2、あと8日で終了", "summary": "Movable Typeに新たな穴と攻撃。ユナイテッドアローズ約542万人分など漏えい4件。ServiceNowの穴がKEV入り。e-Taxは26日朝に停止。PHP 8.2はあと8日。", "window": "12/22 05:30 〜 12/23 05:30 JST", "sns": {"hook": "Movable Typeに攻撃、再更新", "hook_yomi": "ムーバブルタイプに攻撃、再更新", "items": [{"voice": "12月に更新したのに、また穴…？", "fix": "Movable Typeを今日中に更新", "say": "ムーバブルタイプに新たな穴、攻撃も確認。12月1日に更新したサイトも今日中に再更新を。"}, {"voice": "ユナイテッドアローズで服を買ったけど…", "fix": "各社を名乗る連絡のリンクは押さない", "say": "ユナイテッドアローズの約542万人分など、漏えいの公表が4件。各社を名乗る偽の連絡に注意して。"}, {"voice": "PHPの古い版、年明けも使って大丈夫？", "fix": "PHPを8.3以降へ移す", "say": "ピーエイチピー8.2のサポートが12月31日で終了。サイトの運営者は年内に新しい版へ移して。"}]}, "scores": [{"id": "movabletype-jvn87281170", "P": 10, "F": 16, "S": 35, "U": 0, "bonus": 20, "total": 81}, {"id": "unitedarrows-starbucks-leak", "P": 15, "F": 24, "S": 35, "U": 10, "bonus": 0, "total": 84}, {"id": "servicenow-ai-platform-kev", "P": 10, "F": 24, "S": 35, "U": 0, "bonus": 0, "total": 69}, {"id": "etax-cert-stop-1226", "P": 10, "F": 16, "S": 18, "U": 10, "bonus": 10, "total": 64}, {"id": "xbox-live-signin-outage", "P": 15, "F": 24, "S": 18, "U": 5, "bonus": 0, "total": 62}, {"id": "php-8-2-eol-8days", "P": 0, "F": 0, "S": 18, "U": 0, "bonus": 0, "total": 18}], "score_max": 84, "tag": "情報漏えい", "candidates": [{"id": "ntt-east-hokkaido-snow", "title": "北海道東部で大雪による通信障害、6000件超が復旧途中", "P": 10, "F": 16, "S": 18, "U": 5, "bonus": 0, "why": "枠", "total": 49}, {"id": "yoast-seo-jvn", "title": "WordPress用Yoast SEOに権限チェック欠如の穴", "P": 0, "F": 16, "S": 8, "U": 0, "bonus": 10, "why": "足切り", "total": 34}], "yomi": {"Movable Type": "ムーバブルタイプ", "JPCERT/CC": "ジェイピーサートシーシー", "JPCERT": "ジェイピーサート", "CC": "シーシー", "PHP": "ピーエイチピー", "ServiceNow": "サービスナウ", "KEV": "ケブ", "Microsoft": "マイクロソフト", "Xbox": "エックスボックス", "Game Pass": "ゲームパス", "e-Tax": "イータックス", "Web": "ウェブ", "SMS": "エスエムエス", "NHK ONE": "エヌエイチケーワン", "URL": "ユーアールエル", "Discover Your Favorite": "ディスカバーユアフェイバリット", "JPRS": "ジェイピーアールエス", "Data API": "データエーピーアイ"}} -->  
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>  
+  
+<article class="topic" data-id="movabletype-jvn87281170" data-sev="high" data-tag="警戒" data-short="Movable Typeに攻撃">  
+<header><span class="sev">ヤバい</span><h3>Movable Typeに新たな穴4件、1件は攻撃を確認。12/1に更新したサイトも今日中に再更新を</h3></header>  
+<p class="what">サイト作りのソフト<span class="pn">Movable Type</span>に新たな穴4件が見つかり、うち1件はすでに攻撃に使われています。国内のセキュリティ調整機関<span class="pn">JPCERT/CC</span>が12/22に注意喚起し、12/1の修正版に更新したサイトも再更新が必要です。</p>  
+<p class="what">最も深刻な穴は、ログインなしで外から好きなプログラムを動かせるものです。攻撃が確認された穴は、データを出し入れする窓口Data APIから、隠した情報を読み取られるものです。</p>  
+<p class="ex"><b>たとえると</b>先月直した玄関の鍵とは別に、勝手口と窓にも欠陥が見つかり、窓はもう開けられた家があったような話です。</p>  
+<dl class="facts">  
+<dt>直った版</dt><dd>Movable Type 9.3.3 / 9.0.13 / 8.8.9、Premium 9.3.3 / 9.0.13 / 2.21（クラウド版は12/22に修正済み）</dd>  
+<dt>対象</dt><dd>9.3.2以前・9.0.12以前・8.8.8以前など。サポートが終わった5.1以降の版も影響</dd>  
+<dt>CVE</dt><dd>CVE-2026-139968（CVSS 3.0で9.8）、CVE-2026-144980（悪用を確認）、CVE-2026-150519、CVE-2026-154040</dd>  
+</dl>  
+<p class="act"><b>やること</b>利用者: 特になし（サービス側の対応を待つ）。管理者: 【今日中】9.3.3・9.0.13・8.8.9などに更新し、ログでData APIへの不審な要求を確かめる。</p>  
+<section class="deep">  
+<p class="chk"><b>あなたは対象？</b>自社でMovable Type（Premiumを含む）を動かすサイトが対象です。12/1の修正版（9.3.2・9.0.12・8.8.8など）も今回の穴の影響を受けます。</p>  
+<ul class="todo"><li>管理画面でバージョンを確かめ、9.3.3・9.0.13・8.8.9（Premiumは9.3.3・9.0.13・2.21）以上になっているか見る</li><li>サポートが終わった版を使っている場合は、修正版が出ている系列へ移す</li><li>アクセスログで、mt-data-api.cgiへの見覚えのないリクエストを探す</li></ul>  
+</section>  
+</article>  
+  
+<article class="topic" data-id="unitedarrows-starbucks-leak" data-sev="high" data-tag="漏洩" data-short="漏えいまとめ 4件">  
+<header><span class="sev">ヤバい</span><h3>ユナイテッドアローズ約542万人、カード番号の一部も。スタバ・はてなブログ・NHK ONEも。個人情報の漏えい公表まとめ（4件）</h3></header>  
+<p class="what">衣料品大手の<span class="pn">ユナイテッドアローズ</span>は12/22、通販サイトのシステムへの侵入で、会員など約542万人分の情報が持ち出されたと公表しました。同じ日に有名サービスの公表が続き、漏えいは4件です。管理用の認証情報や、パスワードの再設定の仕組みを突かれた事案が目立ちます。</p>  
+<ul class="leaks">  
+<li><b>【第2報】ユナイテッドアローズ（衣料品の通販）</b><span class="n">約542万人</span>氏名・住所・ハッシュ化したパスワード・カード番号の一部など → 該当したら: 偽の連絡に注意</li>  
+<li><b>スターバックス（会員サービス「Discover Your Favorite」）</b><span class="n">延べ約93万件</span>識別コード・ニックネーム・投稿内容。休止中の管理用アカウントを悪用 → 該当したら: 個別の連絡を確認</li>  
+<li><b>【第2報】はてなブログ（ブログサービス）</b><span class="n">最大1万8,893名</span>ログイン状態の情報や下書きなど。129名はなりすまし利用 → 該当したら: 設定の変更を確認</li>  
+<li><b>NHK ONE（NHKのネット配信サービス）</b><span class="n">1,871件</span>メールアドレス・電話番号・視聴した番組のURLなど。パスワードを勝手に再設定 → 該当したら: 不審なメールに注意</li>  
+</ul>  
+<p class="ex"><b>たとえると</b>店の帳簿だけでなく、裏口の合鍵や「鍵の作り直し」の窓口まで悪用されたような状況です。</p>  
+<p class="act"><b>やること</b>利用者: 各社を名乗るメール・SMS・電話のリンクは開かず、公式サイトやアプリで確かめる。管理者: 【計画】使っていない管理用アカウントを止め、管理画面に入れる場所を絞る。</p>  
+<section class="deep">  
+<p class="chk"><b>あなたは対象？</b>ユナイテッドアローズの通販の会員（退会者の一部を含む）、スターバックスのDiscover Your Favoriteにコメントした人、はてなブログの一部の利用者、NHK ONEの一部のアカウントが対象になり得ます。</p>  
+<ul class="todo"><li>ユナイテッドアローズは12/22から対象者へ順次メールで連絡。同社がパスワードやカード番号を尋ねることはない</li><li>NHK ONEは、12/22の13時までに「パスワード再設定完了のお知らせ【NHK ONE】」が届いていなければ対象外。届いた人のアカウントは削除され、作り直しの案内が出る予定</li><li>はてなの正規の連絡はcs@hatena.ne.jpから届く。パスワードは漏れていないが、念のための変更はできる</li></ul>  
+</section>  
+</article>  
+  
+<article class="topic" data-id="servicenow-ai-platform-kev" data-sev="high" data-tag="重大" data-short="業務クラウドの穴に悪用">  
+<header><span class="sev">ヤバい</span><h3>企業向け業務クラウドServiceNowの穴に悪用、米KEVに登録。自社で動かす環境は今日中に更新を</h3></header>  
+<p class="what">企業の業務管理クラウド<span class="pn">ServiceNow</span>に、ログインなしで外からプログラムを動かせる穴があり、米政府の「悪用確認済みリスト」KEVに12/22登録されました。開発元のクラウドは修正済みで、自社などで動かす環境は更新が必要です。</p>  
+<p class="what">穴は、プログラムを閉じ込めて動かす仕組みから抜け出せるもので、深刻度はCVSS 9.3です。開発元は、修正前に限られた悪用を確認したとしています。</p>  
+<p class="ex"><b>たとえると</b>子どもの遊び場の柵を外から乗り越えて、事務所の中まで入れてしまうような穴です。</p>  
+<dl class="facts">  
+<dt>対象</dt><dd>ServiceNow AI Platform（Zurich・Australia・Brazilなどの系列）</dd>  
+<dt>CVE</dt><dd>CVE-2026-138442（CVSS 4.0で9.3）</dd>  
+<dt>KEVの期限</dt><dd>12/25（米政府機関向け）</dd>  
+</dl>  
+<p class="act"><b>やること</b>利用者: 特になし（サービス側の対応を待つ）。管理者: 【今日中】自社やパートナーが運用する環境を、開発元の告知KB3241765にある修正済みの版に更新する。</p>  
+<section class="deep">  
+<p class="chk"><b>あなたは対象？</b>自社やパートナー企業の環境でServiceNowを動かしている会社が対象です。ServiceNowが運用するクラウドの環境は、すでに更新されています。</p>  
+<ul class="todo"><li>検証用の複製も含め、すべての環境の版が修正済みか確かめる</li><li>12/17より前のログで、見覚えのないスクリプトの変更や管理者アカウントがないか確かめる</li><li>悪用を否定できなければ、保存している認証情報を入れ替える</li></ul>  
+</section>  
+</article>  
+  
+<article class="topic" data-id="etax-cert-stop-1226" data-sev="mid" data-tag="続報" data-short="【続報】e-Taxが26日朝停止">  
+<header><span class="sev">注意</span><h3>【続報】証明書の失効問題で、e-Taxが12/26の0時〜10時に停止</h3></header>  
+<p class="what">税の電子申告の<span class="pn">e-Tax</span>は、12/26（土）の0時から10時まで止まります。12/14号で伝えたサーバー証明書の一斉失効に合わせて証明書を入れ替えるためで、<span class="pn">国税庁</span>が発表しました。</p>  
+<p class="what">発行元の<span class="pn">セコムトラストシステムズ</span>の不備で約14万件が失効の対象になり、延ばされた分も日本時間12/27の9時が最終期限です。証明書の一部を出した<span class="pn">JPRS</span>は12/22、対象の失効をすべて終えたと発表しました。</p>  
+<p class="ex"><b>たとえると</b>役所の窓口の身分証が作り直しになり、入れ替えの間だけ窓口を閉めるようなものです。</p>  
+<dl class="facts">  
+<dt>停止</dt><dd>12/26（土）0:00〜10:00</dd>  
+<dt>最終期限</dt><dd>日本時間12/27 9:00（延期分の失効）</dd>  
+</dl>  
+<p class="act"><b>やること</b>利用者: 年末の申告や納付でe-Taxを使う人は、12/26の朝10時より前を避ける。管理者: 【今週中】自社のサイトでセコム系・JPRSの対象の証明書を使っていないか、入れ替えが済んだか確かめる。</p>  
+</article>  
+  
+<article class="topic" data-id="xbox-live-signin-outage" data-sev="mid" data-tag="世界" data-short="Xboxにサインイン障害">  
+<header><span class="sev">注意</span><h3>Xboxでサインインできない障害、ダウンロード版のゲームが遊べず。12/23未明に復旧</h3></header>  
+<p class="what"><span class="pn">Microsoft</span>のゲームサービス<span class="pn">Xbox</span>で12/22、サインインできない障害が起き、ダウンロード版のゲームや定額制のGame Passが遊べなくなりました。日本時間12/22の夜に障害を認め、12/23未明に解消したと発表しています。</p>  
+<p class="ex"><b>たとえると</b>鍵は持っているのに、玄関の認証機が壊れて家に入れなかったような状態です。</p>  
+<p class="act"><b>やること</b>利用者: 特になし（復旧済み。遊べないときはXboxの公式の状況ページを確かめる）。</p>  
+</article>  
+  
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>  
+  
+<article class="topic" data-id="php-8-2-eol-8days" data-sev="low" data-tag="期限" data-short="PHP 8.2はあと8日">  
+<header><span class="sev">注目</span><h3>PHP 8.2のサポート、あと8日で終了。年内に8.3以降へ</h3></header>  
+<p class="what">Webサイト作りの定番言語<span class="pn">PHP</span>の8.2系は、12/31でセキュリティの修正が終了します。あと8日で、年明け以降に穴が見つかっても直されません。</p>  
+<p class="what">サポートが続くのは8.3（2027年末まで）、8.4、8.5などの系列です。</p>  
+<p class="ex"><b>たとえると</b>車検の切れた車に乗り続けるようなもので、故障しても整備工場が見てくれなくなります。</p>  
+<dl class="facts">  
+<dt>終了日</dt><dd>2026-12-31（セキュリティ修正の終了）</dd>  
+<dt>移行先</dt><dd>PHP 8.3（2027-12-31まで）/ 8.4（2028-12-31まで）/ 8.5</dd>  
+</dl>  
+<p class="act"><b>やること</b>利用者: 特になし（サービス側の対応を待つ）。管理者: 【今週中】PHP 8.2で動くサイトを洗い出し、8.3以降へ移す日を決める。レンタルサーバーは事業者の案内を確かめる。</p>  
+</article>  
+  
+<script type="application/json" id="post-terms">[{"term": "Data API", "aliases": ["mt-data-api.cgi"], "full": "", "short": "Movable Typeのデータ窓口", "long": "外部のプログラムからMovable Typeの記事や設定を読み書きするための窓口。今回はここから、ログインなしで隠した情報を読み取られる穴があり、実際に攻撃が確認された。"}, {"term": "ServiceNow", "aliases": ["ServiceNow AI Platform"], "full": "", "short": "企業向けの業務管理クラウド", "long": "社内の問い合わせ対応やIT資産の管理などをまとめて扱う米国の業務クラウド。大企業の基幹業務が集まるため、穴を突かれると社内の多くのデータに届く恐れがある。"}, {"term": "Discover Your Favorite", "aliases": ["DYF"], "full": "", "short": "スタバの会員向け投稿サービス", "long": "スターバックスの会員が好みのカスタマイズなどを投稿・共有するサービス。10月末から停止中だったが、休止中の管理用アカウントの認証情報を悪用され、投稿データを読み取られた。"}, {"term": "NHK ONE", "aliases": [], "full": "", "short": "NHKのネット配信サービス", "long": "NHKの番組をネットで見たりニュースを読んだりできるサービス。今回はパスワードを勝手に再設定され、メールアドレスや視聴した番組のURLなどが漏れた。"}, {"term": "JPRS", "aliases": ["日本レジストリサービス"], "full": "Japan Registry Services", "short": ".jpドメインの管理会社", "long": ".jpドメインを管理する会社で、サーバー証明書も発行している。セコム系の不備に関わる証明書の一部を出しており、12/22に対象の失効を終えたと発表した。"}, {"term": "Game Pass", "aliases": ["Xbox Game Pass"], "full": "", "short": "Xboxのゲーム定額サービス", "long": "月額料金で多くのゲームを遊び放題にできるMicrosoftのサービス。サインインの仕組みが止まると、手元にダウンロードしたゲームでも起動できなくなることがある。"}, {"term": "サインイン", "aliases": [], "full": "", "short": "アカウントに入ること", "long": "IDとパスワードなどで、サービスに自分のアカウントとして入る操作。ログインとほぼ同じ意味。サインインの仕組みが止まると、買ったゲームなども使えなくなることがある。"}, {"term": "KB3241765", "aliases": [], "full": "", "short": "ServiceNowの告知の番号", "long": "ServiceNowが今回の穴について出した告知（ナレッジ記事）の番号。どの版が修正済みかの一覧が載っており、自社で動かす会社はこれを見て更新先を決める。"}]</script>  
+  
+<section class="words">  
+<h2>今日のキーワード</h2>  
+<p><b>サポート終了（EOL）：</b>開発元が、その版の修正版を出すのをやめることです。PHP 8.2のように、終了後に穴が見つかっても直されません。サポートが続く版へ早めに移すのが、いちばん確かな対策です。</p>  
+</section>  
+  
+<section class="src">  
+<h2>出典</h2>  
+<ul>  
+<li><a href="https://www.jpcert.or.jp/at/2026/at260042.html">JPCERT/CC: Movable Typeにおける複数の脆弱性に関する注意喚起（12/22）</a></li>  
+<li><a href="https://jvn.jp/jp/JVN87281170/">JVN: JVN#87281170 Movable Typeにおける複数の脆弱性（12/22）</a></li>  
+<li><a href="https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html">シックス・アパート: Movable Type 9.3.3 / 9.0.13 / 8.8.9 の提供を開始（12/22）</a></li>  
+<li><a href="https://forest.watch.impress.co.jp/docs/news/2166885.html">窓の杜: 「Movable Type」に“緊急”を含む4件の脆弱性、一部はすでに攻撃を観測</a></li>  
+<li><a href="https://www.sbbit.jp/article/cont1/189556">ビジネス+IT: ユナイテッドアローズ、個人情報約542万人分が持ち出される（12/22）</a></li>  
+<li><a href="https://www.sbbit.jp/article/cont1/189566">ビジネス+IT: スターバックス会員サービスで延べ約93万件を読み取り（12/22）</a></li>  
+<li><a href="https://www.nikkei.com/article/DGXZQOUC228220S6A221C2000000/">日本経済新聞: スターバックス、会員サービスに不正アクセス データ93万件読み取り</a></li>  
+<li><a href="https://hatena-announce.hatenastaff.com/entry/2026/12/22/173000">はてな: 「はてなブログ」の脆弱性を悪用した不正アクセスに関するお詫びとご報告（第二報、12/22）</a></li>  
+<li><a href="https://news.web.nhk/newsweb/na/nd-20261222de95967">NHK: 「NHK ONE」システムに不正アクセス 1800件余の個人情報漏えい（12/22）</a></li>  
+<li><a href="https://www.nikkei.com/article/DGXZQOUC228VS0S6A221C2000000/">日本経済新聞: 「NHK ONE」個人情報漏洩1871件</a></li>  
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA: Known Exploited Vulnerabilities Catalog（CVE-2026-138442、12/22追加）</a></li>  
+<li><a href="https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html">The Hacker News: Critical ServiceNow AI Platform Bug Exploited in Attacks</a></li>  
+<li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-servicenow-cve-2026-138442-sandbox-escape/">Cloud Security Alliance: ServiceNow CVE-2026-138442 research note</a></li>  
+<li><a href="https://www.itmedia.co.jp/news/article/2612/22/2000004294/">ITmedia NEWS: 「e-Tax」26日に一時停止 セコムトラストのサーバ証明書更新（12/22）</a></li>  
+<li><a href="https://www.e-tax.nta.go.jp/topics/index.htm">e-Tax: お知らせ</a></li>  
+<li><a href="https://www.windowscentral.com/gaming/xbox/players-are-having-issues-logging-into-xbox-live-and-being-cut-off-from-digital-games-like-gta6-but-microsoft-is-aware-and-on-the-case-to-fix-the-issue">Windows Central: Xbox Live sign-in was down most of the day — resolved（12/22）</a></li>  
+<li><a href="https://www.php.net/supported-versions.php">PHP: Supported Versions</a></li>  
+</ul>  
+</section>  
