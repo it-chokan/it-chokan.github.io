@@ -1,0 +1,86 @@
+<!--meta {"date": "2026-12-24", "title": "KFC最大1745万人分漏えい／映像管理ソフトCatDVに攻撃／T:AIが1年の買い物を振り返り", "summary": "KFC最大1745万人分など漏えい5件。映像管理ソフトCatDVの穴に攻撃、KEV入り。EC-CUBEの3系に管理画面の穴。Yahoo!ショッピングでAIが1年の買い物を振り返り。", "window": "12/23 05:30 〜 12/24 05:30 JST", "sns": {"hook": "KFC1745万人分が漏えいか", "hook_yomi": "ケーエフシー1745万人分が漏えいか", "items": [{"voice": "ケンタッキーのアプリ、入れてるけど…", "fix": "暗証番号を聞く連絡には答えない", "say": "ケーエフシーの最大1745万人分など、漏えいの公表が5件。暗証番号を聞く連絡には答えないで。"}, {"voice": "映像の管理サーバー、乗っ取られるの…？", "fix": "CatDVを今日中に10.8.1へ", "say": "映像管理ソフトのキャットディーブイの穴に攻撃。使っている会社は今日中に更新を。"}, {"voice": "今年いくら使ったか、AIが教えてくれる？", "fix": "1年の買い物をAIで振り返る", "say": "ヤフーショッピングで、エーアイが今年の買い物を振り返る機能。12月31日まで使えます。"}]}, "scores": [{"id": "kfc-cocos-janpara-leak", "P": 20, "F": 24, "S": 35, "U": 10, "bonus": 0, "total": 89}, {"id": "quantum-catdv-kev", "P": 0, "F": 16, "S": 35, "U": 0, "bonus": 0, "total": 51}, {"id": "ec-cube3-jvn03446866", "P": 0, "F": 16, "S": 18, "U": 0, "bonus": 10, "total": 44}, {"id": "yahoo-shopping-ai-highlight", "P": 10, "F": 16, "S": 35, "U": 5, "bonus": 0, "total": 66}], "score_max": 89, "tag": "CatDV", "tags": ["CatDV", "委託先", "Yahooショッピング"], "candidates": [{"id": "casio-yotpo-leak", "title": "カシオ、レビュー機能Yotpo経由で135万件漏えいの可能性", "P": 10, "F": 8, "S": 35, "U": 10, "bonus": 0, "total": 63, "why": "既出"}, {"id": "movabletype-kev-add", "title": "Movable Typeの穴2件が米KEVに登録", "P": 10, "F": 16, "S": 35, "U": 0, "bonus": 0, "total": 61, "why": "既出"}, {"id": "umamusume-resume", "title": "ウマ娘、AWSへ移してサービス再開", "P": 20, "F": 16, "S": 18, "U": 5, "bonus": 0, "total": 59, "why": "既出"}, {"id": "impress-leak-2nd", "title": "インプレスの漏えい懸念、Watch+とインプレスIDに拡大", "P": 10, "F": 16, "S": 18, "U": 10, "bonus": 0, "total": 54, "why": "既出"}, {"id": "openssl-20261222", "title": "OpenSSLに深刻度Lowの穴3件", "P": 0, "F": 16, "S": 8, "U": 0, "bonus": 0, "total": 24, "why": "足切り"}], "yomi": {"KFC": "ケーエフシー", "CatDV": "キャットディーブイ", "AI": "エーアイ", "KEV": "ケブ", "EC-CUBE": "イーシーキューブ", "Yahoo": "ヤフー", "LINE": "ライン", "SMS": "エスエムエス", "REALITY": "リアリティ", "ID": "アイディー", "KFC1745": "ケーエフシー1745", "JVN": "ジェイブイエヌ"}} -->
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>
+
+<article class="topic" data-id="kfc-cocos-janpara-leak" data-sev="high" data-tag="漏洩" data-short="漏えいまとめ 5件">
+<header><span class="sev">ヤバい</span><h3>KFCアプリ最大約1745万人分、プリペイドカードの暗証番号も。ココス・じゃんぱらも。個人情報の漏えい公表まとめ（5件）</h3></header>
+<p class="what">外食大手の<span class="pn">日本KFC</span>は12/23、アプリ会員の最大約1745万人分の情報が漏えいした恐れがあると公表しました。プリペイドの<span class="pn">KFCカード</span>の番号と暗証番号も含みます。今日の5件は、外部のサービスや委託先を経由した事案が目立ちます。</p>
+<ul class="leaks">
+<li><b>KFCアプリ（日本ケンタッキー・フライド・チキン）</b><span class="n">最大約1745万人</span>会員番号・氏名・電話番号・生年月日、KFCカードの番号と暗証番号。外部のデータ分析サービスに侵入 → 該当したら: 暗証番号を聞く連絡は無視</li>
+<li><b>ココスのテイクアウト（ファミレスの持ち帰り注文、12/22公表）</b><span class="n">約115万件</span>カード番号の一部（上6桁と下2桁）、変換済みのメール・電話番号など → 該当したら: カード明細を確認</li>
+<li><b>じゃんぱら（中古パソコン・スマホの店）</b><span class="n">78万673件</span>氏名・住所・銀行口座・本人確認書類の番号・ハッシュ化したパスワードなど。委託先の開発環境から侵入 → 該当したら: 同じパスワードを変更</li>
+<li><b>REALITY（アバターで配信するアプリ、12/22公表）</b><span class="n">ユーザーID最大700万件</span>ユーザーID・端末の識別情報・購入したコイン数など → 該当したら: 偽のメッセージに注意</li>
+<li><b>伊予鉄高島屋（松山の百貨店の通販）</b><span class="n">1万5千人超</span>会員の氏名・住所。オンラインストアに不正アクセス → 該当したら: なりすましの連絡に注意</li>
+</ul>
+<p class="ex"><b>たとえると</b>店の金庫は無事でも、名簿を預けた外の倉庫や、改装業者の作業場から客の名簿が持ち出されたような状況です。</p>
+<p class="act"><b>やること</b>利用者: 各社を名乗る電話・SMS・メールで暗証番号やパスワードを聞かれても答えない。じゃんぱらと同じパスワードを使う他のサービスは変える。管理者: 【計画】委託先や外部サービスに渡す顧客データを必要な分に絞り、開発環境への入口を見直す。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>KFCアプリの会員、ココスのテイクアウト・じゃんぱら・REALITY・伊予鉄高島屋の通販の利用者が対象になり得ます。KFCの1745万人は調べる対象の規模で、実際に流出した人数はまだ確定していません。</p>
+<ul class="todo"><li>KFCは調査の結果に応じて対象者へ連絡する予定。KFCカードは不正利用に備えて一部の機能を止めている。アプリの注文やクリスマス予約の受け取りは通常どおり</li><li>じゃんぱらは12/15に全会員の古いパスワードを無効にした。次のログインで変更が必要で、対象者には順次個別に連絡する</li><li>REALITYは緊急メンテナンス中で、再開の目安は公式SNSで案内される</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="quantum-catdv-kev" data-sev="high" data-tag="重大" data-short="映像管理ソフトに攻撃">
+<header><span class="sev">ヤバい</span><h3>映像管理ソフトCatDVに攻撃、管理者アカウントを勝手に作られる穴。米KEVに登録</h3></header>
+<p class="what">放送や映像制作の会社が使う映像管理ソフト<span class="pn">CatDV</span>の穴が攻撃に使われ、米政府の「悪用確認済みリスト」KEVに12/23登録されました。ログインなしで、外から管理者のアカウントを作れてしまう穴です。</p>
+<p class="what">深刻度はCVSS 9.1です。開発元の米<span class="pn">Quantum</span>は、10.8.0を使う顧客の被害の中で悪用を確かめ、12/4に修正版10.8.1を出しています。もう1件は、データベースを不正に操作できるSQLインジェクションの穴です。</p>
+<p class="ex"><b>たとえると</b>受付で名乗るだけで、誰でも「館長」の名札を作ってもらえる倉庫のような状態です。</p>
+<dl class="facts">
+<dt>対象</dt><dd>CatDV Server 10.8.1より前の版</dd>
+<dt>直った版</dt><dd>CatDV Server 10.8.1（2026-12-04公開）</dd>
+<dt>CVE</dt><dd>CVE-2026-156441（CVSS 3.1で9.1）、CVE-2026-156442（同7.7）</dd>
+<dt>KEVの期限</dt><dd>12/26（米政府機関向け）</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（サービス側の対応を待つ）。管理者: 【今日中】CatDV Serverを10.8.1に更新し、見覚えのない管理者アカウントを消す。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>自社でCatDV Serverを動かす放送・映像制作などの会社が対象です。更新だけでは、攻撃者が作ったアカウントは消えません。</p>
+<ul class="todo"><li>ユーザーの一覧と管理者の役割を見て、覚えのないアカウントを消す</li><li>侵入が疑われるなら、管理者のパスワード・APIトークン・データベースの認証情報を入れ替える</li><li>更新が済むまでは、管理画面やAPIをインターネットから見えなくする（VPNやIP制限）</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="ec-cube3-jvn03446866" data-sev="mid" data-tag="日本" data-short="EC-CUBE 3系に穴">
+<header><span class="sev">注意</span><h3>通販サイト作りのEC-CUBE 3系に、ログインなしで管理画面を使われる穴</h3></header>
+<p class="what">国産の通販サイト作りのソフト<span class="pn">EC-CUBE</span>の3系に、ログインなしで外から管理画面の機能を使われる穴があると、脆弱性の情報サイトJVNが12/23に公表しました。データを見られたり、書き換えられたりする恐れがあります。</p>
+<p class="what">対象は3.0.2〜3.0.18-p7で、深刻度はCVSS 4.0で8.3です。開発元の<span class="pn">イーシーキューブ</span>が修正ファイルを出しています。</p>
+<p class="ex"><b>たとえると</b>店の裏口の鍵が、決まった回り道をして近づくと開いてしまうような状態です。</p>
+<dl class="facts">
+<dt>対象</dt><dd>EC-CUBE 3.0.2〜3.0.18-p7</dd>
+<dt>CVE</dt><dd>CVE-2026-154041（CVSS 4.0で8.3、3.0で6.5）</dd>
+<dt>対策</dt><dd>開発元の修正ファイルを適用</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: 特になし（サービス側の対応を待つ）。管理者: 【今週中】EC-CUBE 3系で動く通販サイトに、開発元の修正ファイルを当てる。</p>
+</article>
+
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>
+
+<article class="topic" data-id="yahoo-shopping-ai-highlight" data-sev="low" data-tag="日本" data-short="AIが買い物を振り返り">
+<header><span class="sev">注目</span><h3>Yahoo!ショッピング、AIが1年の買い物を振り返る「お買い物ハイライト」。12/31まで</h3></header>
+<p class="what"><span class="pn">LINEヤフー</span>は12/23、通販サイト<span class="pn">Yahoo!ショッピング</span>で、AIが今年1年の買い物を振り返り、まとめて見せる「お買い物ハイライト」を始めました。使えるのは12/31までの期間限定です。</p>
+<p class="what">注文と閲覧の履歴から、注文回数や合計金額、よく見たジャンル、繰り返し買った商品の購入の間隔などを表示します。仕組みには<span class="pn">OpenAI</span>のAIを使い、同社は内容の正確さを保証しないとしています。</p>
+<p class="ex"><b>たとえると</b>1年分のレシートの束を、AIが家計簿にまとめて見せてくれるようなものです。</p>
+<p class="act"><b>やること</b>利用者: 興味があれば12/31までに試し、金額などは注文履歴でも確かめる。</p>
+</article>
+
+<script type="application/json" id="post-terms">[{"term": "KFCカード", "aliases": [], "full": "", "short": "KFCのプリペイドカード", "long": "日本KFCがお店で使えるように出している、前払い式のカード。番号と暗証番号がそろうと残高を使われる恐れがあり、今回は両方が流出の対象に含まれた。"}, {"term": "プリペイド", "aliases": ["プリペイドカード"], "full": "", "short": "先にお金を入れて使う方式", "long": "先にお金をチャージしておき、その残高で支払う方式のこと。カード番号と暗証番号が漏れると、持ち主でない人に残高を使われる恐れがある。"}, {"term": "データ分析サービス", "aliases": ["クラウド型データ分析サービス"], "full": "", "short": "顧客データを集計する外部サービス", "long": "会員や購買のデータを集めて分析する、外部の事業者のサービス。多くの顧客データがまとまって置かれるため、侵入されると一度に大量の情報が抜かれやすい。"}, {"term": "REALITY", "aliases": [], "full": "", "short": "アバターで配信するアプリ", "long": "自分の分身のアバターを使ってライブ配信や交流ができるスマホアプリ。今回はサーバーに侵入され、ユーザーIDや端末の識別情報などが漏れた恐れがある。"}, {"term": "端末の識別情報", "aliases": [], "full": "", "short": "スマホなどを見分ける番号", "long": "アプリが利用者のスマホなどを区別するために使う番号や情報。名前ではないが、他の情報と結びつくと誰の端末かを推測される手がかりになる。"}, {"term": "CatDV", "aliases": ["CatDV Server"], "full": "", "short": "映像素材を管理するソフト", "long": "放送局や映像制作の会社が、大量の映像素材を整理・検索するための米Quantumのソフト。乗っ取られると、未公開の映像や社内の作業データに届く恐れがある。"}, {"term": "APIトークン", "aliases": [], "full": "", "short": "プログラム用の合言葉", "long": "プログラム同士がやりとりするときに、パスワードの代わりに使う文字列。漏れると、持ち主になりすまして外からデータを操作される恐れがある。"}, {"term": "IP制限", "aliases": [], "full": "", "short": "接続元を絞る設定", "long": "決まった場所（IPアドレス）からの接続だけを受け付ける設定。管理画面などを外から見えなくでき、穴の修正が終わるまでの間の守りとして役立つ。"}, {"term": "EC-CUBE", "aliases": ["EC-CUBE 3系"], "full": "", "short": "国産の通販サイト作りのソフト", "long": "日本で多くの通販サイトに使われている、無料で使えるサイト作りのソフト。管理画面を乗っ取られると、注文や顧客の情報を見られたり書き換えられたりする。"}, {"term": "修正ファイル", "aliases": [], "full": "", "short": "穴をふさぐための差し替え部品", "long": "ソフト全体を新しい版にせず、問題のある部分だけを差し替えて穴をふさぐためのファイル。古い系列のソフトでは、この形で修正が配られることがある。"}, {"term": "お買い物ハイライト", "aliases": ["Yahoo!ショッピング お買い物ハイライト"], "full": "", "short": "買い物をAIで振り返る機能", "long": "Yahoo!ショッピングの注文と閲覧の履歴をもとに、AIが1年の買い物をまとめて見せる機能。12/31までの期間限定で、AIの出力の正確さは保証されない。"}, {"term": "委託先経由の漏えい", "aliases": [], "full": "", "short": "預け先から情報が漏れること", "long": "会社が仕事やデータを預けた外部の業者やサービスが攻撃され、そこから客の情報が漏れること。自社のシステムが無事でも起き、気づくのが遅れやすい。"}]</script>
+
+<section class="words">
+<h2>今日のキーワード</h2>
+<p><b>委託先経由の漏えい：</b>会社が仕事やデータを預けた外部の業者やサービスが攻撃され、そこから客の情報が漏れることです。今日のKFCやじゃんぱらのように、自社のシステムが無事でも起こります。預けるデータを必要な分に絞るのが基本の対策です。</p>
+</section>
+
+<section class="src">
+<h2>出典</h2>
+<ul>
+<li><a href="https://www.sbbit.jp/article/cont1/189612">ビジネス+IT: 日本KFC、アプリ会員情報の流出可能性は最大約1,745万人分 カード暗証番号も対象（12/23）</a></li>
+<li><a href="https://www.oricon.co.jp/news/2501911/full/">ORICON NEWS: ケンタッキー、不正アクセスで最大1745万人分の会員情報流出の可能性（12/23）</a></li>
+<li><a href="https://www.nikkei.com/article/DGXZQOUC239TC0T21C26A2000000/">日本経済新聞: 日本KFC、アプリ会員の個人情報など流出の疑い 不正アクセス</a></li>
+<li><a href="https://www.oanda.jp/lab-education/market_news/kn_2026122201000792/">共同通信: ココス客情報115万件漏えいか（12/22）</a></li>
+<li><a href="https://nextlabs.jp/insights/security-log-2026-12/">ネクストラボ: サイバー攻撃・情報漏洩を公表した企業の一覧（2026年12月）</a></li>
+<li><a href="https://akiba-pc.watch.impress.co.jp/docs/news/news/2167483.html">AKIBA PC Hotline!: じゃんぱらで78万件超の個人情報が漏えい、業務委託先を経由した不正アクセスで（12/23）</a></li>
+<li><a href="https://reality.inc/news/000596/">REALITY: 不正アクセスに関するお知らせ（12/22）</a></li>
+<li><a href="https://news.web.nhk/newsweb/na/nd-20261223de96502">NHK: 「いよてつ高島屋」サイト不正アクセス 個人情報漏えいか 松山（12/23）</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA: Known Exploited Vulnerabilities Catalog（CVE-2026-156441 / 156442、12/23追加）</a></li>
+<li><a href="https://www.rescana.com/post/quantum-catdv-server-cve-2026-156441-cve-2026-156442-admin-account-creation-sql-injection-upgrade-now">Rescana: Quantum CatDV Server Flaws Exploited to Create Admin Accounts and Inject SQL</a></li>
+<li><a href="https://jvn.jp/jp/JVN03446866/">JVN: JVN#03446866 EC-CUBE 3系における代替パスまたはチャネルを使用した認証回避の脆弱性（12/23）</a></li>
+<li><a href="https://ai.watch.impress.co.jp/docs/news/2167344.html">AI Watch: Yahoo!ショッピング、生成AIで2026年の買い物を振り返る新機能（12/23）</a></li>
+</ul>
+</section>
