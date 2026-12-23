@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Build the static site into _site/. (v23)
+"""Build the static site into _site/. (v24)
+v24: reach. One share card (1200x630) per issue / article / week / leak week / motto -> _site/static/cards/ (Pillow,
+     redrawn each build; any failure falls back to static/ogp.png) / og:image size + alt / max-image-preview:large /
+     share bar on issue + motto pages (shared URLs carry ?ref=share) / "read every morning" box on motto + leak week pages /
+     glossary JSON inlined per page holds only the terms found on that page (page size about 1/4) / RSS pubDate in RFC 822.
 v23: もっとIT朝刊 /motto/ (motto/YYYY-MM-DD.html = <!--meta {json}--> + body fragment, written by the VPS task it-chokan-motto)
      -> /motto/<date>.html wrapped with head/foot + /motto/ list + band under the issue cover + footer link + sitemap.
 v22: 号外「個人情報 漏えい年表」/leaks/ (every <ul class="leaks"> line, newest first, search + filter chips,
@@ -57,6 +61,7 @@ import json, os, re, shutil, html, pathlib, unicodedata, hashlib
 from urllib.parse import quote
 from datetime import datetime, date, timedelta, timezone
 from html.parser import HTMLParser
+from email.utils import format_datetime
 
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "_site"
@@ -278,12 +283,13 @@ def asset(rel, name):
 def jsonld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
-def head(title, desc, url, rel, og_type="article", extra="", robots=""):
+def head(title, desc, url, rel, og_type="article", extra="", robots="", card=""):
     tw = f'<meta name="twitter:site" content="@{esc(cfg["x_handle"])}">' if cfg.get("x_handle") else ""
     gsv = f'<meta name="google-site-verification" content="{esc(GSV)}">' if GSV else ""
     gsv += f'<meta name="msvalidate.01" content="{esc(BSV)}">' if BSV else ""
     gc = f'<script data-goatcounter="https://{esc(GC)}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>' if GC else ""
-    rb = f'<meta name="robots" content="{robots}">' if robots else ""
+    rb = f'<meta name="robots" content="{robots or "max-image-preview:large"}">'   # v24
+    img = CARD_URL.get(card) or f"{BASE}static/ogp.png"
     canon = f'<link rel="canonical" href="{url}">' if url else ""
     icons = (f'<link rel="manifest" href="{BASE}manifest.webmanifest"><meta name="theme-color" content="#FDD446">'
              + (f'<link rel="icon" type="image/png" href="{BASE}static/icon/icon-192.png"><link rel="apple-touch-icon" href="{BASE}static/icon/icon-192.png">' if HAS_ICON else ""))
@@ -300,7 +306,10 @@ def head(title, desc, url, rel, og_type="article", extra="", robots=""):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url or BASE}">
-<meta property="og:image" content="{BASE}static/ogp.png">
+<meta property="og:image" content="{img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(title)}">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">{tw}{gsv}
 <link rel="alternate" type="application/rss+xml" title="{esc(cfg['site_title'])}" href="{BASE}feed.xml">
@@ -358,6 +367,156 @@ def recovered_note(p):
     when = f"（{esc(when)} 掲載）" if when else ""
     return f'<p class="recovered">この号は配信トラブルのため、遅れて掲載しました{when}。</p>\n'
 
+# ---- v24: share cards (og:image) / per-page glossary / morning box ----
+CARD_URL = {}   # key -> absolute url. keys: i-<date> issue, t-<slug> article, w-<monday>, l-<monday>, m-<slug>
+_NO_HEAD = set("、。，．・：；！？!?)）」』】〕％%ーぁぃぅぇぉっゃゅょァィゥェォッャュョ々〜")
+_NO_TAIL = set("（(「『【〔")
+
+def gl_for(gl, page):
+    """Glossary JSON with only the terms whose name or alias is on this page (glossary.js matches the same way)."""
+    txt = html.unescape(re.sub(r"<[^>]+>", "", page))
+    terms = [t for t in gl["terms"] if any(k in txt for k in [t["term"], *(t.get("aliases") or [])])]
+    return json.dumps(dict(gl, terms=terms), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+def morning_box(rel):
+    return ('<section class="fbox" aria-label="毎朝読む"><p class="fb-h">ITニュースは、毎朝5分で。</p>'
+            '<p class="fb-s">IT朝刊は平日の朝7時に、その日に知るべきセキュリティ事件と新技術を、用語解説つきで届けます。</p>'
+            f'<div class="fb-cta"><a class="fb-main" href="{rel}">今日の朝刊を読む<small>毎朝7時に更新</small></a></div>'
+            f'<p class="kd-follow-h">明日の朝刊も受け取る</p><div class="kd-follow">{follow_links()}</div></section>\n')
+
+def make_cards(posts):
+    try:
+        _make_cards(posts)
+    except Exception as e:   # never fail the build: pages fall back to static/ogp.png
+        CARD_URL.clear()
+        print(f"WARN cards skipped: {type(e).__name__}: {e}")
+
+def _make_cards(posts):
+    import glob
+    from PIL import Image, ImageDraw, ImageFont
+    fonts = sorted(glob.glob("/usr/share/fonts/**/*Sans*CJK*Bold*", recursive=True)) or sorted(glob.glob("/usr/share/fonts/**/*CJK*Bold*", recursive=True))
+    if not fonts:
+        print("WARN cards skipped: no CJK font")
+        return
+    fcache = {}
+    def F(n):
+        if n not in fcache:
+            fcache[n] = ImageFont.truetype(fonts[0], n, index=0)
+        return fcache[n]
+    INK, YEL, DOT, RED, BLUE, NAVY = "#14213d", "#fdd446", "#f6c21c", "#e5262b", "#2563ff", "#14213d"
+    W, H = 1200, 630
+    cdir = OUT / "static" / "cards"
+    cdir.mkdir(parents=True, exist_ok=True)
+    kun = None
+    kp = ROOT / "static" / "kun" / "current.png"
+    if kp.exists():
+        kun = Image.open(kp).convert("RGBA")
+        kun = kun.crop(kun.getbbox())
+    def base(bg, dot):
+        im = Image.new("RGB", (W, H), bg)
+        d = ImageDraw.Draw(im)
+        for j, y in enumerate(range(0, H + 30, 30)):
+            for x in range(0 if j % 2 else 15, W + 30, 30):
+                d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=dot)
+        d.rounded_rectangle([44, 116, 1172, 602], 28, fill=INK if bg != NAVY else "#000000")
+        d.rounded_rectangle([32, 104, 1160, 590], 28, fill="#ffffff", outline=INK, width=6)
+        return im
+    bases = {"y": base(YEL, DOT), "n": base(NAVY, "#22345c"), "r": base(RED, "#cf1b20")}
+    def wrap(text, font, width):
+        toks = re.findall(r"[A-Za-z0-9][A-Za-z0-9.,+#/_-]*[万億件人%]?|[ァ-ヴー]{2,9}|.", text)
+        lines, cur = [], ""
+        for t in toks:
+            if cur and font.getlength(cur + t) > width and t[0] not in _NO_HEAD:
+                back = ""
+                while len(cur) > 1 and cur[-1] in _NO_TAIL:
+                    back, cur = cur[-1] + back, cur[:-1]
+                lines.append(cur.strip())
+                cur = back + t.lstrip()
+            else:
+                cur += t
+        return lines + ([cur.strip()] if cur.strip() else [])
+    def fit(text, width, sizes, maxl):
+        for n in sizes:
+            ls = wrap(text, F(n), width)
+            if len(ls) <= maxl and all(F(n).getlength(x) <= width + n for x in ls):
+                return n, ls
+        ls = ls[:maxl]
+        ls[-1] = ls[-1][:-1] + "…"
+        return n, ls
+    def card(key, theme, badge, right, draw):
+        im = bases[theme].copy()
+        d = ImageDraw.Draw(im)
+        fg = INK if theme == "y" else "#ffffff"
+        d.text((36, 52), badge, font=F(50), fill=fg, anchor="lm")
+        d.text((1156, 54), right, font=F(34), fill=fg, anchor="rm")
+        sig = draw(im, d)
+        if kun:
+            k = kun.resize((round(kun.width * 236 / kun.height), 236), Image.LANCZOS)
+            im.paste(k, (1146 - k.width, 346), k)
+        d.text((68, 556), "it-chokan.github.io", font=F(26), fill="#5d6b85", anchor="lm")
+        name = re.sub(r"[^A-Za-z0-9-]", "-", key) + ".png"
+        im.quantize(64, dither=Image.Dither.NONE).save(cdir / name)
+        CARD_URL[key] = f"{BASE}static/cards/{name}?v=" + hashlib.sha1((theme + badge + right + sig).encode()).hexdigest()[:8]
+    def rows(items, y0=140, step=128, size=56):
+        """items: [(text, color)] numbered lines; lines beside the character are kept clear of it"""
+        def draw(im, d):
+            for i, (t, col) in enumerate(items):
+                y = y0 + i * step
+                wid = 960 if y + 90 < 346 else 780
+                n, ls = fit(t, wid, range(size, 35, -2), 1) if F(size - 14).getlength(t) <= wid else fit(t, wid, range(44, 29, -2), 2)
+                d.ellipse([64, y + 8, 124, y + 68], fill=col)
+                d.text((94, y + 37), str(i + 1), font=F(38), fill="#ffffff", anchor="mm")
+                for k, x in enumerate(ls):
+                    d.text((146, y + 38 + (k * 2 - len(ls) + 1) * n * .62), x, font=F(n), fill=INK, anchor="lm")
+            return "|".join(t for t, _ in items)
+        return draw
+    def headline(tag, col, text):
+        def draw(im, d):
+            w = F(32).getlength(tag) + 40
+            d.rounded_rectangle([64, 134, 64 + w, 186], 26, fill=col)
+            d.text((64 + w / 2, 159), tag, font=F(32), fill="#ffffff", anchor="mm")
+            for n in range(72, 37, -4):   # the lower lines are narrower: the character stands there
+                ls = wrap(text, F(n), 806)
+                if len(ls) * n * 1.32 <= 330:
+                    break
+            for i, x in enumerate(ls[:6]):
+                d.text((66, 206 + i * n * 1.32), x, font=F(n), fill=INK)
+            return tag + text
+        return draw
+    for p in posts:
+        ls = title_lines(p["title"])
+        card("i-" + p["slug"], "y", "けさのIT朝刊", jdate(p["date"]), rows([(t, BLUE if k == "tech" else RED) for t, k in ls]))
+        for t in topics_of(p):
+            tech = t["cat"] == "cat-tech"
+            card("t-" + t["slug"], "y", "IT朝刊", jdate(p["date"]), headline(CAT_JA.get(t["cat"], "ニュース"), BLUE if tech else RED, t["head"]))
+    weeks = {}
+    for p in posts:
+        dd = date.fromisoformat(p["date"])
+        weeks.setdefault((dd - timedelta(days=dd.weekday())).isoformat(), []).append(p)
+    for mon, ps in weeks.items():
+        ps = sorted(ps, key=lambda p: p["date"])
+        a, b = date.fromisoformat(ps[0]["date"]), date.fromisoformat(ps[-1]["date"])
+        tp = [t for p in ps for t in topics_of(p)]
+        card("w-" + mon, "y", f"ITニュース 週まとめ {len(tp)}件", f"{a.month}/{a.day}〜{b.month}/{b.day}",
+             rows([(t["short"], BLUE if t["cat"] == "cat-tech" else RED) for t in tp[:3]]))
+    lw = {}
+    for x in LEAKS:
+        lw.setdefault(x["wk"], []).append(x)
+    for mon, its in lw.items():
+        big, seen = [], set()
+        for x in sorted(its, key=lambda x: -x["v"]):
+            if x["org"] not in seen:
+                seen.add(x["org"])
+                big.append(x)
+        card("l-" + mon, "r", f"号外 個人情報の漏えい {len(its)}件", leak_span(mon, its),
+             rows([(f'{x["org"]} {x["n"] or "件数不明"}', RED) for x in big[:3]]))
+    for m in MOTTO:
+        card("m-" + m["slug"], "n", f"もっとIT朝刊 #{m.get('no', '')}", jdate(m["date"]), headline("図で解説", NAVY, m["title"]))
+    # default card for the other pages
+    card("site", "y", "IT朝刊", "平日 毎朝7時", headline("無料・5分で読める", RED, "ITニュースを毎朝5分で。専門用語はタップで解説"))
+    shutil.copy(cdir / "site.png", OUT / "static" / "ogp.png")
+    print(f"cards: {len(CARD_URL)} images")
+
 # ---- v10: cover / kandoku card / reading bar ----
 def _txt(fragment):
     t = re.sub(r"<script\b.*?</script>", "", fragment, flags=re.S)
@@ -405,6 +564,7 @@ def cover_html(p, body, items, rel, is_current, latest):
 """, mins
 
 def kandoku_html(p, rel, is_current):
+    share = share_html(f"{BASE}posts/{p['slug']}.html", f"IT朝刊 {jdate(p['date'])}号｜{title_plain(p['title'])}", "この号")   # v24
     fl = [(k, lab) for k, lab in (("x", "X"), ("threads", "Threads"), ("instagram", "Instagram"), ("facebook", "Facebook"), ("tiktok", "TikTok"), ("bluesky", "Bluesky")) if FOLLOW.get(k)]
     btns = "".join(f'<a href="{esc(FOLLOW[k])}" rel="noopener" target="_blank">{lab}</a>' for k, lab in fl)
     btns += f'<a href="{BASE}feed.xml">RSS</a>'
@@ -421,7 +581,7 @@ def kandoku_html(p, rel, is_current):
 {note}<p class="kd-note">記録はこの端末のブラウザだけに保存されます。プライベートブラウズでは、閉じると消えます。</p>
 </div>
 <div class="kun" id="kunpoll" hidden></div>
-<p class="kd-follow-h">明日の朝刊も受け取る</p>
+{share}<p class="kd-follow-h">明日の朝刊も受け取る</p>
 <div class="kd-follow">{btns}</div>
 <p class="kd-bm">ブックマークは <a href="{BASE}">トップページ</a> へ。毎朝7時に最新号へ切り替わります。</p>
 <div class="kd-btns"><button type="button" id="kdshare" hidden>けさの3行をシェア</button>
@@ -433,7 +593,7 @@ def kandoku_html(p, rel, is_current):
 def issue_data(p, rel, is_current, mins, issue_dates):
     d = {"date": p["date"], "current": is_current, "min": mins, "issues": issue_dates,
          "top": BASE, "icon": f"{rel}static/icon/" if HAS_ICON else "",
-         "url": f"{BASE}posts/{p['slug']}.html",
+         "url": f"{BASE}posts/{p['slug']}.html?ref=share",
          "share": "けさのIT朝刊（" + jdate(p["date"]) + "）\n" + "\n".join(f"{i}. {t}" for i, (t, _) in enumerate(title_lines(p["title"]), 1))}
     return '<script type="application/json" id="issue-data">' + json.dumps(d, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
 
@@ -461,7 +621,7 @@ def render_issue(p, rel, url, gl_json, is_top=False, extra_head="", latest=None,
         "inLanguage": "ja",
         "mainEntityOfPage": f"{BASE}posts/{p['slug']}.html",
         "url": f"{BASE}posts/{p['slug']}.html",
-        "image": [f"{BASE}static/ogp.png"],
+        "image": [CARD_URL.get("i-" + p["slug"]) or f"{BASE}static/ogp.png"],
         "author": {"@type": "Organization", "name": cfg["site_title"], "url": BASE},
         "publisher": PUBLISHER,
         "about": [re.sub(r"<[^>]+>", "", s) for _, _, s, _ in items],
@@ -469,10 +629,10 @@ def render_issue(p, rel, url, gl_json, is_top=False, extra_head="", latest=None,
     meta_date = f'<meta name="it-chokan-date" content="{p["date"]}">'
     if is_top:
         page = head(f"{cfg['site_title']}｜{title_plain(p['title'])}", p["summary"], url, rel, "website",
-                    extra=extra_head + ld + meta_date)
+                    extra=extra_head + ld + meta_date, card="i-" + p["slug"])
     else:
         page = head(f"{title_plain(p['title'])}｜{cfg['site_title']} {p['date']}", p["summary"], url, rel,
-                    extra=ld + meta_date)
+                    extra=ld + meta_date, card="i-" + p["slug"])
     cover, mins = cover_html(p, body, items, rel, is_current, latest)
     page += recovered_note(p)
     page += corrections_html(p)
@@ -486,10 +646,10 @@ def render_issue(p, rel, url, gl_json, is_top=False, extra_head="", latest=None,
              + static_terms(set().union(*[t["terms"] for t in topics_of(p)]), rel) + '</section>\n')
     page += kandoku_html(p, rel, is_current)
     page += f'<p class="more-issues"><a href="{rel}archive/">過去の朝刊を見る</a> ・ <a href="{rel}glossary/">IT用語集</a></p>\n'
-    tail = (f'</div>{SHEET}{RBAR}<script type="application/json" id="glossary-data">{gl_json}</script>'
+    tail = (f'</div>{SHEET}{RBAR}<script type="application/json" id="glossary-data">{gl_for(gl_json, page)}</script>'
             + issue_data(p, rel, is_current, mins, issue_dates) +
             f'<script src="{asset(rel, "glossary.js")}"></script><script src="{asset(rel, "nav.js")}"></script><script src="{asset(rel, "stamp.js")}"></script>'
-            f'<script src="{asset(rel, "kun.js")}" data-rel="{rel}"></script>'
+            f'<script src="{asset(rel, "kun.js")}" data-rel="{rel}"></script><script src="{asset(rel, "topic.js")}"></script>'
             '<a href="#" class="totop" id="totop" hidden aria-label="上へ戻る">▲</a></body>')
     page += foot(rel).replace("</div></body>", tail)
     return page
@@ -756,17 +916,18 @@ def follow_links():
     fl = [(k, lab) for k, lab in (("x", "X"), ("threads", "Threads"), ("instagram", "Instagram"), ("facebook", "Facebook"), ("tiktok", "TikTok"), ("bluesky", "Bluesky")) if FOLLOW.get(k)]
     return "".join(f'<a href="{esc(FOLLOW[k])}" rel="noopener" target="_blank">{lab}</a>' for k, lab in fl) + f'<a href="{BASE}feed.xml">RSS</a>'
 
-def share_html(url, text):
+def share_html(url, text, what="この記事"):
     q = quote
+    base, url = url, url + "?ref=share"   # v24: count visits that come from readers' shares
     tx = f"{text} #IT朝刊"
     links = [("X", f"https://x.com/intent/post?text={q(tx)}&url={q(url)}"),
              ("LINE", f"https://social-plugins.line.me/lineit/share?url={q(url)}"),
-             ("はてブ", f"https://b.hatena.ne.jp/add?mode=confirm&url={q(url)}"),
+             ("はてブ", f"https://b.hatena.ne.jp/add?mode=confirm&url={q(base)}"),
              ("Threads", f"https://www.threads.net/intent/post?text={q(tx + ' ' + url)}"),
              ("Bluesky", f"https://bsky.app/intent/compose?text={q(tx + ' ' + url)}"),
              ("Facebook", f"https://www.facebook.com/sharer/sharer.php?u={q(url)}")]
     a = "".join(f'<a href="{esc(h)}" rel="noopener" target="_blank">{lab}</a>' for lab, h in links)
-    return (f'<section class="share" aria-label="共有"><p class="sh-h">この記事を共有</p><div class="sh-btns">{a}'
+    return (f'<section class="share" aria-label="共有"><p class="sh-h">{what}を共有</p><div class="sh-btns">{a}'
             f'<button type="button" id="shcopy" data-url="{esc(url)}">リンクをコピー</button>'
             f'<button type="button" id="shnative" data-url="{esc(url)}" data-text="{esc(tx)}" hidden>その他</button></div>'
             f'<p class="sh-msg" id="shmsg" aria-live="polite"></p></section>\n')
@@ -799,7 +960,7 @@ def render_topic(p, t, latest, gl_json, all_topics):
     pub = p["date"] + PUB_TIME
     ld = jsonld({"@context": "https://schema.org", "@type": "NewsArticle", "headline": t["head"][:110],
                  "description": first, "datePublished": pub, "dateModified": modified_of(p, pub), "inLanguage": "ja",
-                 "mainEntityOfPage": url, "url": url, "image": [f"{BASE}static/ogp.png"],
+                 "mainEntityOfPage": url, "url": url, "image": [CARD_URL.get("t-" + t["slug"]) or f"{BASE}static/ogp.png"],
                  "author": {"@type": "Organization", "name": cfg["site_title"], "url": BASE}, "publisher": PUBLISHER,
                  "articleSection": CAT_JA.get(t["cat"], ""), "keywords": sorted(t["pn"] | t["terms"])[:20],
                  "isPartOf": {"@type": "CreativeWork", "name": f"{cfg['site_title']} {jdate(p['date'])}号", "url": f"{BASE}posts/{p['slug']}.html"}}) + jsonld({
@@ -807,7 +968,7 @@ def render_topic(p, t, latest, gl_json, all_topics):
                     {"@type": "ListItem", "position": 1, "name": cfg["site_title"], "item": BASE},
                     {"@type": "ListItem", "position": 2, "name": f"{jdate(p['date'])}号", "item": f"{BASE}posts/{p['slug']}.html"},
                     {"@type": "ListItem", "position": 3, "name": t["short"], "item": url}]})
-    page = head(f"{t['head']}｜{cfg['site_title']}", first, url, "../", "article", extra=ld)
+    page = head(f"{t['head']}｜{cfg['site_title']}", first, url, "../", "article", extra=ld, card="t-" + t["slug"])
     if latest and latest["date"] != p["date"]:
         page += (f'<a class="latest-band" href="../">これは{jdate(p["date"])}の記事です。'
                  f'<b>最新号（{jdate(latest["date"])}）はこちら →</b></a>\n')
@@ -841,7 +1002,7 @@ def render_topic(p, t, latest, gl_json, all_topics):
              f'<p class="kd-bm">ブックマークは <a href="{BASE}">トップページ</a> へ。いつ開いても最新号が読めます。</p>'
              '<details class="kd-home"><summary>ホーム画面に追加する方法</summary><p>iPhone（Safari）: 共有ボタン → 「ホーム画面に追加」<br>Android（Chrome）: 右上の︙ → 「ホーム画面に追加」</p></details>'
              '</section>\n')
-    tail = (f'</div>{SHEET}<script type="application/json" id="glossary-data">{gl_json}</script>'
+    tail = (f'</div>{SHEET}<script type="application/json" id="glossary-data">{gl_for(gl_json, page)}</script>'
             f'<script src="{asset("../", "glossary.js")}"></script><script src="{asset("../", "topic.js")}"></script>'
             '<a href="#" class="totop" id="totop" hidden aria-label="上へ戻る">▲</a></body>')
     page += foot("../").replace("</div></body>", tail)
@@ -1199,7 +1360,7 @@ def build_weekly(posts):
                      "mainEntity": {"@type": "ItemList", "numberOfItems": n, "itemListElement": [
                          {"@type": "ListItem", "position": i, "url": f"{BASE}t/{t['slug']}.html", "name": t["head"]}
                          for i, (_, t) in enumerate(items, 1)]}})
-        page = head(title, desc, url, "../", "website", extra=ld)
+        page = head(title, desc, url, "../", "website", extra=ld, card="w-" + slug)
         page += f'<p class="crumb"><a href="../">{esc(cfg["site_title"])}</a> › <a href="./">週まとめ</a></p>\n'
         page += f'<h1 class="title"><span class="line sec">{esc(span)}のITニュース</span></h1>\n'
         page += f'<p class="lead">{fd.year}年{esc(span)}に IT朝刊で取り上げた{n}件を、1行ずつまとめました。気になる記事から読めます。</p>\n'
@@ -1413,8 +1574,10 @@ def build_motto():
     urls = []
     for m in MOTTO:
         url = f"{BASE}motto/{m['slug']}.html"
-        page = head(f"{m['title']}｜もっとIT朝刊", m.get("desc", ""), url, "../")
-        page += '<article class="motto">' + m["body"] + '</article>\n' + foot("../")
+        page = head(f"{m['title']}｜もっとIT朝刊", m.get("desc", ""), url, "../", card="m-" + m["slug"])
+        page += '<article class="motto">' + m["body"] + '</article>\n'
+        page += share_html(url, f"もっとIT朝刊｜{m['title']}") + morning_box("../")
+        page += foot("../").replace("</div></body>", f'</div><script src="{asset("../", "topic.js")}"></script></body>')
         (mdir / f"{m['slug']}.html").write_text(page, encoding="utf-8")
         urls.append((url, m["date"]))
     page = head(f"もっとIT朝刊｜{cfg['site_title']}", "漏えいの経路や原因を1つに絞って、IT中級者向けに図で深掘りする IT朝刊の夕方版（火・金 18:30）。", f"{BASE}motto/", "../", "website")
@@ -1597,14 +1760,15 @@ def build_leaks(posts, leaks):
         ld = jsonld({"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": url, "inLanguage": "ja",
                      "description": desc, "dateModified": max(x["d"] for x in its) + PUB_TIME, "publisher": PUBLISHER,
                      "isPartOf": {"@type": "WebSite", "name": cfg["site_title"], "url": BASE}})
-        page = head(title, desc, url, "../", "website", extra=ld)
+        page = head(title, desc, url, "../", "website", extra=ld, card="l-" + mon)
         page += f'<p class="crumb"><a href="../">{esc(cfg["site_title"])}</a> › <a href="./">漏えい年表</a></p>\n'
         page += (f'<section class="lk-hero"><span class="stamp">号外</span><h1>{esc(span)}の<br>個人情報 漏えい {len(its)}件</h1>'
                  f'<p>この週に IT朝刊で取り上げた漏えいの公表を、件数の大きい順に並べました。カードをタップすると記事が開きます。</p></section>\n')
         page += '<ul class="lk-list">' + "".join(leak_card(x, "../") for x in big) + "</ul>\n"
         page += ('<p class="lk-note">件数は各社の公表値（「最大」「おそれ」を含む）です。続報は前に載せた件の更新です。</p>'
                  f'<p class="more-issues"><a href="./">漏えい年表（全期間）</a> ・ <a href="../weekly/{mon}.html">この週の週まとめ</a> ・ <a href="../">今日の朝刊</a></p>\n'
-                 + share_html(url, f"号外｜{span}の個人情報漏えい {len(its)}件") + foot("../"))
+                 + share_html(url, f"号外｜{span}の個人情報漏えい {len(its)}件", "この号外")
+                 + morning_box("../") + foot("../").replace("</div></body>", f'</div><script src="{asset("../", "topic.js")}"></script></body>'))
         (ldir / f"{mon}.html").write_text(page, encoding="utf-8")
         urls.append((url, max(x["d"] for x in its)))
         wdata.append({"mon": mon, "span": span, "url": url, "n": len(its),
@@ -1612,7 +1776,7 @@ def build_leaks(posts, leaks):
     # index: every week, newest first, cards in date order (newest first)
     title = f"号外｜個人情報 漏えい年表｜{cfg['site_title']}"
     desc = f"IT朝刊で取り上げた個人情報の漏えい公表{len(leaks)}件を、新しい順に一覧に。会社名で検索でき、タップで記事へ。平日の毎朝7時に更新。"
-    page = head(title, desc, f"{BASE}leaks/", "../", "website")
+    page = head(title, desc, f"{BASE}leaks/", "../", "website", card=("l-" + mons[0]) if mons else "")
     top = max(leaks, key=lambda x: x["v"]) if leaks else None
     this = weeks.get(mons[0], []) if mons else []
     page += (f'<section class="lk-hero"><span class="stamp">号外</span><h1>個人情報 漏えい年表</h1>'
@@ -1644,6 +1808,7 @@ def build():
         (OUT / "static" / "counter.js").write_text(COUNTER_JS % GC, encoding="utf-8")
     (OUT / "static" / "stamp.js").write_text(STAMP_JS, encoding="utf-8")
     (OUT / "static" / "kun.js").write_text(KUN_JS, encoding="utf-8")   # v21
+    (OUT / "static" / "topic.js").write_text(TOPIC_JS, encoding="utf-8")   # v24: also used by issue / motto / leak week pages
     with open(OUT / "static" / "style.css", "a", encoding="utf-8") as f:   # v18
         f.write(GL_CSS + VS_CSS + KUN_CSS + LEAK_CSS + MOTTO_CSS)
     make_icons()
@@ -1657,11 +1822,12 @@ def build():
     # v19: keep the per-page glossary JSON small (easy / comparisons are only used on glossary pages)
     gl_out = {k: v for k, v in glossary.items() if k != "comparisons"}
     gl_out["terms"] = [dict({k: v for k, v in t.items() if k != "easy"}, u=f"{BASE}glossary/{quote(TERM_URL[t['term']])}.html") for t in glossary["terms"]]
-    gl_json = json.dumps(gl_out, ensure_ascii=False).replace("</", "<\\/")
+    gl_json = gl_out   # v24: cut down per page by gl_for()
     latest = posts[0] if posts else None
     LEAKS[:] = leaks_of(posts)   # v22
     MOTTO[:] = load_motto()   # v23
     issue_dates = sorted(p["date"] for p in posts)
+    make_cards(posts)   # v24
 
     # issues
     for p in posts:
@@ -1734,15 +1900,13 @@ def build():
 
     # RSS
     items = "".join(
-        f"<item><title>{esc(title_plain(p['title']))}</title><link>{BASE}posts/{p['slug']}.html</link><guid>{BASE}posts/{p['slug']}.html</guid><pubDate>{p['date']}</pubDate><description>{esc(p['summary'])}</description></item>"
+        f"<item><title>{esc(title_plain(p['title']))}</title><link>{BASE}posts/{p['slug']}.html</link><guid>{BASE}posts/{p['slug']}.html</guid><pubDate>{format_datetime(datetime.fromisoformat(p['date'] + PUB_TIME))}</pubDate><description>{esc(p['summary'])}</description></item>"
         for p in posts[:30])
     (OUT / "feed.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{esc(cfg["site_title"])}</title><link>{BASE}</link><description>{esc(cfg["site_description"])}</description>{items}</channel></rss>',
         encoding="utf-8")
 
     # article pages (v14)
-    (OUT / "static" / "topic.js").write_text(TOPIC_JS, encoding="utf-8")
-    VER["topic.js"] = hashlib.sha1(TOPIC_JS.encode()).hexdigest()[:8]
     tp_urls = build_topics(posts, latest, gl_json)
 
     # glossary (v13)
