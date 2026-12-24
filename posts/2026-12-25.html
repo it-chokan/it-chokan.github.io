@@ -1,0 +1,91 @@
+<!--meta {"date":"2026-12-25","title":"アイリス875万人など漏えい／競輪に不正アクセス、全8場中止／T:圏外でもスマホ高速通信へ","summary":"アイリス875万人など漏えい4件。競輪は不正アクセスで全8場中止。米Yahooのメールに世界的な障害。衛星で圏外でもスマホ高速通信へ。","window":"12/24 05:30 〜 12/25 05:30 JST","sns":{"hook":"アイリス875万人分漏えいか","hook_yomi":"アイリス875万人分漏えいか","items":[{"voice":"アイリスの通販、使ったことあるけど…","fix":"使い回したパスワードを変える","say":"アイリスプラザの最大875万人分など、漏えいの公表が4件。使い回したパスワードは変えて。"},{"voice":"競輪のネット投票、私の情報も…？","fix":"競輪を名乗る連絡には答えない","say":"競輪の基幹システムに不正アクセス。24日の全8場が中止に。会員情報の漏えいの恐れも。"},{"voice":"山の上でもスマホで動画が見られる？","fix":"圏外でもスマホで高速通信","say":"ソフトバンクが次世代衛星の契約。圏外の山や海でも、スマホで高速通信を目指します。"}]},"scores":[{"id":"irisplaza-fujita-leak","P":20,"F":16,"S":35,"U":10,"bonus":0,"total":81},{"id":"jka-keirin-2022vis","P":15,"F":16,"S":35,"U":10,"bonus":0,"total":76},{"id":"yahoo-aol-mail-outage","P":10,"F":16,"S":35,"U":5,"bonus":0,"total":66},{"id":"softbank-starlink-v2","P":10,"F":16,"S":24,"U":5,"bonus":0,"total":55},{"id":"mercari-mobile-end","P":10,"F":16,"S":18,"U":10,"bonus":0,"total":54}],"score_max":81,"tag":"競輪","tags":["競輪","学校","Starlink"],"candidates":[{"id":"livepocket-mmds-leak","title":"LivePocket、委託先経由で約1040万件のメアド漏えいの恐れ","P":10,"F":8,"S":35,"U":10,"bonus":0,"total":63,"why":"既出"},{"id":"movabletype-jpcert-update","title":"Movable Typeの注意喚起が更新","P":0,"F":16,"S":35,"U":0,"bonus":0,"total":51,"why":"既出"},{"id":"docomo-smtb-ios-old","title":"ドコモSMTBネット銀行、iOS 18.7.7未満でアプリ終了","P":10,"F":0,"S":8,"U":10,"bonus":0,"total":28,"why":"足切り"},{"id":"astempo-jvn57662308","title":"スマホアプリASTEMPO SMART plusに認証情報の保護不足の穴","P":0,"F":16,"S":8,"U":0,"bonus":0,"total":24,"why":"足切り"}],"yomi":{"JKA":"ジェイケーエー","KEIRIN.JP":"ケイリンドットジェーピー","Yahoo":"ヤフー","AOL":"エーオーエル","SpaceX":"スペースエックス","Starlink Mobile V2":"スターリンクモバイルブイツー","Starlink":"スターリンク","LINE":"ライン"}} -->
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>
+
+<article class="topic" data-id="irisplaza-fujita-leak" data-sev="high" data-tag="漏洩" data-short="漏えいまとめ 4件">
+<header><span class="sev">ヤバい</span><h3>アイリスプラザ最大約875万人、パスワードも。藤田医科大・大宮中央高校も。個人情報の漏えい公表まとめ（4件）</h3></header>
+<p class="what">生活用品大手の<span class="pn">アイリスオーヤマ</span>は12/24、通販サイト<span class="pn">アイリスプラザ</span>への不正アクセスで、最大約875万人分の情報が漏えいした恐れがあると公表しました。前回の約770万人から増えています。今日の4件は、学校や病院、外部の業者のシステムを経由した事案が目立ちます。</p>
+<ul class="leaks">
+<li><b>アイリスプラザ（アイリスオーヤマの通販、第3報）</b><span class="n">最大約875万人</span>氏名・住所・電話番号・パスワードなど。レビュー投稿機能の穴を悪用 → 該当したら: 同じパスワードを変更</li>
+<li><b>パンジョポイント（堺市の商業施設のポイント）</b><span class="n">約8万4千人</span>氏名・住所・パスワード・ポイント残高など。委託先のサーバー経由 → 該当したら: パスワードを変更</li>
+<li><b>藤田医科大学（愛知の医科大学・病院）</b><span class="n">約6万3千人</span>患者・教職員・学生の氏名など。一部は口座や本人確認書類の画像も → 該当したら: 口座の明細を確認</li>
+<li><b>埼玉県立大宮中央高校（通信制の高校）</b><span class="n">3万5757人</span>生徒の氏名・住所・成績、教職員のパスワードなど。校務支援システム経由 → 該当したら: なりすまし連絡に注意</li>
+</ul>
+<p class="ex"><b>たとえると</b>店の口コミ投稿箱にこっそり仕掛けを入れられ、そこから顧客名簿までのぞかれたような状況です。</p>
+<p class="act"><b>やること</b>利用者: 各社や学校を名乗るメール・SMS・電話のリンクは開かず、使い回したパスワードは変える。管理者: 【計画】ファイルや投稿を受け付ける機能と、外部の業者に任せたシステムの入口を点検する。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>アイリスプラザの会員と非会員の購入者、ホームセンター「ユニディ」への問い合わせ者、パンジョポイントの会員、藤田医科大学の患者・教職員・学生と家族、大宮中央高校の2019年度以降の在籍者と教職員が対象になり得ます。人数はまだ増える可能性があります。</p>
+<ul class="todo"><li>アイリスオーヤマは対象者へ順次メールなどで連絡する。メールやSMSのリンク先でパスワードを入力させることはない</li><li>パンジョポイントのパスワードは、メールのリンクではなく公式アプリかサイトから変える。1月下旬に郵送でも案内される予定</li><li>藤田医科大学は、運転免許証や口座などの情報が漏れた人に個別に連絡する</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="jka-keirin-2022vis" data-sev="high" data-tag="重大" data-short="競輪が全場中止">
+<header><span class="sev">ヤバい</span><h3>競輪の基幹システムに不正アクセス、12/24の全8場が中止に。ネット投票の会員情報が漏えいの恐れ</h3></header>
+<p class="what">競輪を運営する<span class="pn">JKA</span>は12/24、競輪の基幹システムに不正アクセスがあったと公表し、その日の全8場の開催を中止しました。公式の投票サイト<span class="pn">KEIRIN.JP</span>も止まり、会員の情報が漏えいした恐れがあります。</p>
+<p class="what">被害を受けたのは、レースの運営に使う「車両情報システム（2022VIS）」の一部のサーバーです。24日の開催は25日に順延され、26日以降は調査の進み具合を見て発表するとしています。</p>
+<p class="ex"><b>たとえると</b>競技場の裏の制御室に侵入され、念のため全国の会場の扉を閉めたような状態です。</p>
+<dl class="facts">
+<dt>中止</dt><dd>12/24の全8場（松山・岸和田・宇都宮・玉野・武雄・西武園・松阪・別府）→ 12/25に順延</dd>
+<dt>停止</dt><dd>KEIRIN.JP（調査のため停止中）</dd>
+<dt>返還</dt><dd>中止レースの車券は全額返還</dd>
+</dl>
+<p class="act"><b>やること</b>利用者: KEIRIN.JPの会員は、JKAや競輪を名乗る連絡でパスワードや口座を聞かれても答えない。中止レースの返還は、使っている投票サイトの案内を確かめる。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>KEIRIN.JPでネット投票をする会員が、漏えいの恐れの対象です。漏れた項目と人数は、まだ公表されていません。</p>
+<ul class="todo"><li>JKAの公式サイトのお知らせで、調査の結果と26日以降の開催予定を確かめる</li><li>返還の方法は投票サイトごとに違い、ポイントや電子マネーの残高で戻るものもある。使っている投票サイトのお知らせを確かめる</li><li>一部の投票サイトは、システムの復旧を待ってから順次返還する</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="yahoo-aol-mail-outage" data-sev="mid" data-tag="重大" data-short="米Yahooメールに障害">
+<header><span class="sev">注意</span><h3>米Yahoo!のメールとAOLメールで世界的な障害。日本のYahoo!メールとは別のサービス</h3></header>
+<p class="what">米<span class="pn">Yahoo</span>のメールサービスで12/24の夕方（日本時間）から、ログインやメールの送受信ができない障害が世界で起きました。同じ基盤を使う<span class="pn">AOL</span>のメールにも、不具合の報告が出ています。</p>
+<p class="what">英紙によると、Yahooは欧州のデータセンターの停電が原因と説明し、電源は戻って回復に向かっているとしています。日本の「Yahoo!メール」は、<span class="pn">LINEヤフー</span>が運営する別のサービスです。</p>
+<p class="ex"><b>たとえると</b>郵便局の仕分け場が停電し、手紙を出すことも受け取ることもしばらくできなくなったような状態です。</p>
+<p class="act"><b>やること</b>利用者: 米YahooやAOLのメールを使う人は、何度も送り直さずに回復を待つ。日本のYahoo!メールの人は特になし。</p>
+</article>
+
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>
+
+<article class="topic" data-id="softbank-starlink-v2" data-sev="low" data-tag="日本" data-short="衛星でスマホ高速通信へ">
+<header><span class="sev">注目</span><h3>ソフトバンク、次世代衛星「Starlink Mobile V2」の活用で契約。圏外でもスマホで高速通信へ</h3></header>
+<p class="what"><span class="pn">ソフトバンク</span>は12/24、米宇宙企業の<span class="pn">SpaceX</span>と、次世代衛星<span class="pn">Starlink Mobile V2</span>を使う契約を結んだと発表しました。山間部や離島、海の上など圏外の場所でも、スマホで高速通信を使えるようにする計画です。</p>
+<p class="what">今の衛星サービスは、文字のメッセージと一部のアプリの通信が中心で、通話はできません。新しい衛星は今の約20倍の通信能力があるとされ、音声通話やIoT機器にも順に広げます。開始日と料金はまだ決まっていません。</p>
+<p class="ex"><b>たとえると</b>水道の届かない山小屋に、空から太いホースで水を届けるようなものです。</p>
+<p class="act"><b>やること</b>利用者: 特になし（開始時期と料金の発表を待つ）。</p>
+</article>
+
+<article class="topic" data-id="mercari-mobile-end" data-sev="low" data-tag="身近" data-short="メルカリモバイル終了へ">
+<header><span class="sev">注目</span><h3>格安スマホの「メルカリモバイル」、2027年6月末で終了。5/31までに乗り換えを</h3></header>
+<p class="what">フリマアプリの<span class="pn">メルカリ</span>が提供する格安スマホの回線<span class="pn">メルカリモバイル</span>は、2027年6月30日でサービスを終えると12/24に発表しました。期限までに他社へ移らないと自動で解約され、電話番号も使えなくなります。</p>
+<p class="what">新規の受付はすでに終わっています。番号をそのまま移す手続きMNPは、5/31までに済ませるよう案内しています。</p>
+<p class="ex"><b>たとえると</b>住んでいるアパートの取り壊しが決まり、半年前に引っ越しの案内が届いたようなものです。</p>
+<p class="act"><b>やること</b>利用者: メルカリモバイルを使う人は、5/31までに乗り換え先を決めてMNPの手続きをする。</p>
+</article>
+
+<script type="application/json" id="post-terms">[{"term":"レビュー投稿機能","aliases":["レビュー投稿"],"full":"","short":"商品の感想を書き込む機能","long":"通販サイトで、買った人が商品の感想や写真を投稿できる機能。外からファイルを受け付けるため、作りに穴があると、攻撃者に不審なファイルを置かれる入口になる。"},{"term":"校務支援システム","aliases":["SchoolDB"],"full":"","short":"学校の事務をまとめる仕組み","long":"生徒の名簿や成績、出欠などを学校がまとめて管理するシステム。外部の業者が提供することが多く、侵入されると多くの生徒と保護者の情報が一度に漏れる恐れがある。"},{"term":"車両情報システム","aliases":["2022VIS"],"full":"","short":"競輪の運営を支える基幹システム","long":"競輪のレースの運営や投票に関わる情報を扱う、JKAの中心となるシステム。今回は一部のサーバーに侵入され、安全を確かめるため全国の開催を止めることになった。"},{"term":"KEIRIN.JP","aliases":[],"full":"","short":"競輪の公式の投票サイト","long":"競輪の車券をネットで買える公式のサイト。会員の氏名や連絡先、口座などを預かるため、侵入されると個人情報や投票の情報が漏れる恐れがある。"},{"term":"車券","aliases":[],"full":"","short":"競輪の投票券","long":"競輪で、どの選手が上位に入るかを予想して買う投票券。ネットの投票サイトでも買える。レースが中止になると、買った車券の代金は全額が返される。"},{"term":"AOL","aliases":["AOLメール"],"full":"America Online","short":"米国の老舗のネット・メール企業","long":"米国で古くから続くネットサービスとメールの会社。Yahooのメールと同じ基盤を使っているとされ、片方の障害がもう片方にも及ぶことがある。"},{"term":"Starlink Mobile V2","aliases":["Starlink","Starlink Mobile"],"full":"","short":"スマホと直接つながる次世代衛星","long":"米SpaceXの衛星通信のうち、スマホと地上の基地局なしで直接つながる次世代の衛星。今の衛星より通信能力が大きく、圏外での高速通信や音声通話を目指す。"},{"term":"圏外","aliases":[],"full":"","short":"携帯の電波が届かない場所","long":"携帯電話の基地局の電波が届かず、通話や通信ができない場所や状態のこと。山間部や離島、海の上に多く、災害時の連絡手段の確保が課題になっている。"},{"term":"MNP","aliases":["MNP転出"],"full":"Mobile Number Portability","short":"番号そのままで乗り換える手続き","long":"今の電話番号を変えずに、別の携帯会社へ乗り換える手続き。サービス終了までに済ませないと、契約が解約されて番号も使えなくなることがある。"},{"term":"格安スマホ","aliases":["格安SIM"],"full":"","short":"安い料金の携帯回線","long":"大手の携帯会社の回線を借りて、安い料金で提供される携帯電話のサービス。事業者が撤退すると、利用者は期限までに別の会社へ移る必要がある。"},{"term":"なりすまし","aliases":["なりすまし連絡"],"full":"","short":"他人や会社のふりをすること","long":"実在の会社や学校、本人のふりをして連絡し、お金や情報をだまし取る手口。漏れた名前や住所を使うと本物らしく見えるため、漏えいの後に増えやすい。"}]</script>
+
+<section class="words">
+<h2>今日のキーワード</h2>
+<p><b>基幹システム：</b>会社や団体の仕事の中心を動かすシステムです。今日の競輪のように、ここが攻撃されると、安全を確かめるためにサービス全体を止めることになります。重要なシステムほど、外からの入口を少なくするのが基本です。</p>
+</section>
+
+<section class="src">
+<h2>出典</h2>
+<ul>
+<li><a href="https://www.irisohyama.co.jp/news/2026/?date=1224">アイリスオーヤマ: （第3報）株式会社アイリスプラザECサイト 不正アクセスに関する調査結果と再発防止策のお知らせ（12/24）</a></li>
+<li><a href="https://www.sbbit.jp/article/cont1/189663">ビジネス+IT: アイリスプラザの漏えい、約875万人に拡大 原因は投稿機能の脆弱性</a></li>
+<li><a href="https://news.web.nhk/newsweb/na/nd-20261224de97213">NHK: アイリスオーヤマ 不正アクセスでの情報漏えい 約875万人分か（12/24）</a></li>
+<li><a href="https://www.panjo.co.jp/pdf/oshirase.pdf">パンジョ: パンジョポイントに関するお知らせ</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/panjo-point-japan-retail-system-data-breach-84000-20261224/">セキュリティ対策Lab: パンジョポイント、委託先へのサイバー攻撃で約8万4,000人の個人情報漏洩の恐れ（12/24）</a></li>
+<li><a href="https://www.fujita-hu.ac.jp/admission/vsfo8q000002ngnr.html">藤田医科大学: 不正アクセスによる個人情報漏えいに関するお詫びとご報告（第1報、12/24）</a></li>
+<li><a href="https://www.pref.saitama.lg.jp/f2208/news/page/news2026122401.html">埼玉県: 県立大宮中央高等学校の校務支援システムへの不正アクセスについて（12/24）</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/omiya-chuo-high-school-schooldb-cyberattack-data-breach-35757-20261224/">セキュリティ対策Lab: 埼玉県立大宮中央高校にサイバー攻撃、3万5,757人の個人情報漏洩の恐れ（12/24）</a></li>
+<li><a href="https://atmarkit.itmedia.co.jp/ait/articles/2612/24/news085.html">@IT: 競輪の基幹システムに不正アクセス、全8場の開催順延 「KEIRIN.JP」も停止（12/24）</a></li>
+<li><a href="https://www.watch.impress.co.jp/docs/news/2167624.html">Impress Watch: 競輪の基幹システムに不正アクセス 24日は全開催中止（12/24）</a></li>
+<li><a href="https://www.sbbit.jp/article/cont1/189633">ビジネス+IT: 競輪の基幹システムに不正アクセス 全8開催が順延、KEIRIN.JP会員の情報漏えいの恐れ</a></li>
+<li><a href="https://theinference.org/article/yahoo-and-aol-go-dark-on-christmas-eve-and-the-owner-is-bending-spoons">The Inference: Yahoo Mail and AOL suffer global Christmas Eve outage（12/24）</a></li>
+<li><a href="https://www.outlookindia.com/international/yahoo-mail-down-today-christmas-eve-outage-login-problems-missing-emails-service-status-december-24-2026">Outlook India: Yahoo Mail Down Today: Christmas Eve Outage（12/24）</a></li>
+<li><a href="https://www.softbank.jp/corp/news/press/sbkk/2026/20261224_01/">ソフトバンク: 「Starlink Mobile V2」の活用に関するプレスリリース（12/24）</a></li>
+<li><a href="https://k-tai.watch.impress.co.jp/docs/news/2167580.html">ケータイ Watch: ソフトバンク、「Starlink Mobile V2」活用へ（12/24）</a></li>
+<li><a href="https://k-tai.watch.impress.co.jp/docs/news/2167771.html">ケータイ Watch: 「メルカリモバイル」サービス終了へ（12/24）</a></li>
+</ul>
+</section>
