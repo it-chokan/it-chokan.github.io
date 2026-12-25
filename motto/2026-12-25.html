@@ -1,0 +1,161 @@
+<!--meta {"date": "2026-12-25", "no": 4, "title": "自社のサイトは無事でも、預けた先から漏れる 「外部サービスとの連携」が漏えいの入口になる", "short": "外部サービス経由の漏えい（KFC・ドスパラ・ヨドバシ）", "desc": "KFCは外部のデータ分析サービス、ドスパラはレビューサービスのYotpo、ヨドバシとゴールドウインは外部との連携用システムが入口に。12月に公表が続いた4件から、外部サービスとの連携が漏えいの入口になる仕組みと、今日やる5つの確認を図で解説。", "path": "外部サービス・連携の仕組み"} -->
+<section class="card">
+<p class="lead"><span class="mbadge">もっとIT朝刊 #4</span> 12月25日(金) 18:30 ／ 中級者向け ／ 約5分</p>
+<h1>自社のサイトは無事でも、預けた先から漏れる<br>「外部サービスとの連携」が、漏えいの入口になる</h1>
+<p class="lead">今回の経路: <b>外部サービス・連携の仕組み</b>（自社のサイト本体ではなく、<mark>データを預けた外部サービス</mark>や<mark>外とデータをつなぐ自社の仕組み</mark>から入られる）</p>
+</section>
+
+<section class="card">
+<h2><span class="no">0</span>30秒でわかる</h2>
+<ol class="three">
+<li>日本KFCは12月23日、利用する<mark>外部事業者のクラウド型データ分析サービス</mark>に不正アクセスがあったと公表。アプリ会員の最大約1,745万人分が調査対象で、KFCカードの番号と暗証番号も含まれる</li>
+<li>ドスパラ（サードウェーブ）は12月16日、商品レビューに使う<mark>Yotpo社の内部データシステム</mark>への不正アクセスで、メールアドレス907,217件などが漏えいした可能性があると公表。Yotpo社からの報告で知った</li>
+<li>ヨドバシカメラ（12/14）とゴールドウイン（12/16 第3報）は、<b>自社が外部サービスとの連携に使うシステム</b>が入口だったと公表。どの4件も、経路は当事者が公表文に書いている</li>
+</ol>
+</section>
+
+<section class="card">
+<h2><span class="no">1</span>経路図: 2つの「入られ方」</h2>
+<figure>
+<svg viewBox="0 0 400 1090" role="img" aria-label="データを預けた外部サービスに入られた型と、自社の外部連携用システムに入られた型の図">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#14213d"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e11d48"/></marker>
+</defs>
+<style>
+.bx{stroke:#14213d;stroke-width:3}
+.pr{fill:#dbe7ff}.st{fill:#fff6c2}.at{fill:#ffe3ee}
+.t{font:800 21px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#14213d}
+.s{font:500 17px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#14213d}
+.r{font:800 17px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#e11d48}
+.ln{stroke:#14213d;stroke-width:3;fill:none;stroke-dasharray:8 6}
+.lr{stroke:#e11d48;stroke-width:4.5;fill:none}
+.hd{font:900 18px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#ffe14d}
+</style>
+<rect x="0" y="0" width="400" height="56" rx="10" fill="#14213d"/>
+<text x="14" y="24" class="hd">型A データを預けた外部サービスに</text>
+<text x="14" y="47" class="hd">入られた（KFC・ドスパラ）</text>
+<rect x="20" y="76" width="360" height="66" rx="14" class="bx at"/>
+<text x="38" y="105" class="t">第三者</text>
+<text x="38" y="130" class="s">KFC: 12/18 データ抽出の操作</text>
+<path d="M120 142 V198" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="176" class="r">① 外部サービスに入る</text>
+<rect x="20" y="206" width="360" height="156" rx="14" class="bx pr"/>
+<text x="38" y="236" class="t">外部事業者のサービス</text>
+<text x="38" y="264" class="s">自社が会員・注文の情報を預ける</text>
+<text x="38" y="290" class="s">KFC: クラウド型データ分析</text>
+<text x="38" y="316" class="s">ドスパラ: レビューのYotpo</text>
+<text x="38" y="346" class="r">⚠ ここに不正アクセス</text>
+<path d="M120 362 V418" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="396" class="r">② 預けた情報を抜き出す</text>
+<rect x="20" y="426" width="360" height="104" rx="14" class="bx pr"/>
+<text x="38" y="456" class="t">流出の可能性</text>
+<text x="38" y="484" class="s">KFC 最大約1,745万人分（調査対象）</text>
+<text x="38" y="512" class="s">ドスパラ メール907,217件など</text>
+
+<rect x="0" y="570" width="400" height="56" rx="10" fill="#14213d"/>
+<text x="14" y="594" class="hd">型B 外とつなぐ自社のシステムに</text>
+<text x="14" y="617" class="hd">入られた（ヨドバシ・ゴールドウイン）</text>
+<rect x="20" y="646" width="360" height="66" rx="14" class="bx at"/>
+<text x="38" y="675" class="t">第三者</text>
+<text x="38" y="700" class="s">ヨドバシ: 11/18〜12/6</text>
+<path d="M120 712 V768" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="746" class="r">① 連携用システムに入る</text>
+<rect x="20" y="776" width="360" height="104" rx="14" class="bx pr"/>
+<text x="38" y="806" class="t">外部連携用のシステム</text>
+<text x="38" y="834" class="s">外部サービスとデータをつなぐ</text>
+<text x="38" y="862" class="r">⚠ ここに不正アクセス</text>
+<path d="M120 880 V936" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="914" class="r">② 情報を持ち出す</text>
+<rect x="20" y="944" width="360" height="130" rx="14" class="bx pr"/>
+<text x="38" y="974" class="t">漏えい・流出の可能性</text>
+<text x="38" y="1002" class="s">ヨドバシ メール10,432,119件</text>
+<text x="38" y="1030" class="s">ゴールドウイン 最大7,443,198件</text>
+<text x="38" y="1058" class="s">（データの件数。人数ではない）</text>
+</svg>
+<figcaption>出典の公表文をもとに IT朝刊が作図。番号は攻撃の順番。どの事例も、侵入の手口（どの穴・どの鍵か）は公表されていない。</figcaption>
+</figure>
+</section>
+
+<section class="card">
+<h2><span class="no">2</span>何が起きたか（時系列）</h2>
+<ul class="tl">
+<li class="red"><b>11/18〜12/6</b> ヨドバシカメラが外部サービスとの連携に使うシステムに、第三者が不正アクセス（判明は12/10）</li>
+<li><b>12/4 22時ごろ</b> ゴールドウインがECシステムへの不正アクセスを確認。12/5未明に外部からのアクセスを遮断</li>
+<li><b>12/10</b> ヨドバシが不正アクセスを把握し、当該システムを停止</li>
+<li><b>12/11</b> ゴールドウイン: 外部の調査会社が、データベースから顧客データが抽出され、一部は外部に持ち出された可能性が高いと結論</li>
+<li><b>12/13</b> Yotpo社がサードウェーブ（ドスパラ）に顧客情報の流出の可能性を報告</li>
+<li><b>12/14</b> ヨドバシが公表（メールアドレスのみ、10,432,119件）</li>
+<li><b>12/16</b> ドスパラが公表。ゴールドウインは第3報で原因を「ECシステムと外部システムのデータ連携に使用するシステムへの不正アクセス」と記載</li>
+<li class="red"><b>12/18</b> KFCが使う外部事業者のクラウド型データ分析サービスで不正アクセスが発生、個人情報を対象としたデータ抽出の操作</li>
+<li><b>12/19</b> KFCが事実を把握。事業者と連携して経路を遮断、KFCカードの一部機能を停止</li>
+<li class="red"><b>12/23</b> KFCが公表（最大約1,745万人分が調査対象、実際の流出人数は未確定）</li>
+</ul>
+<p style="margin:8px 0 0;font-size:.9rem">ドスパラの対象は2015年12月28日〜2026年11月20日の注文。<b>約11年分</b>の注文の情報が、レビューサービス側に残っていたことになる。</p>
+</section>
+
+<section class="card">
+<h2><span class="no">3</span>なぜ起きる: 「自社の守り」と「つないだ先」の差</h2>
+<table class="cmp">
+<tr><th></th><th>想定しがちなこと</th><th>今回わかったこと</th></tr>
+<tr><td>守る範囲</td><td>自社のサイト本体</td><td><b>周辺の分析・レビュー・連携の仕組み</b>が入口</td></tr>
+<tr><td>気づき方</td><td>自社の監視で気づく</td><td>ドスパラは<b>事業者からの報告</b>で把握</td></tr>
+<tr><td>気づくまで</td><td>すぐ止められる</td><td>ヨドバシは<b>約3週間</b>入られていた（11/18〜12/6、判明12/10）</td></tr>
+<tr><td>預けた量</td><td>使う分だけ</td><td>ドスパラは約11年分の注文、KFCは<b>カード番号と暗証番号</b>まで</td></tr>
+</table>
+<p style="margin:8px 0 0;font-size:.9rem">外部サービスは便利な分、<b>自社と同じ大事なデータが、自社の監視の外</b>に置かれやすい。入られる場所が増えるほど、守りの薄いところから漏れる。</p>
+</section>
+
+<section class="card">
+<h2><span class="no">4</span>同じ経路の事例（IT朝刊 漏えい年表より）</h2>
+<ul class="same">
+<li><b>日清食品</b>（<a href="../posts/2026-11-17.html">11/17号</a>）委託先が使うLINE連携サービス「COMSBI」が不正アクセスを受けた。137万4,157件</li>
+<li><b>東京都の事業「鮨 東京Sushi TOKYO-」</b>（<a href="../posts/2026-11-18.html">11/18号</a>）予約サービスの委託先が使う外部の分析ツールに不正アクセス。97件</li>
+<li><b>applog・ジョーシス</b>（<a href="../posts/2026-12-08.html">12/8号</a>・<a href="../posts/2026-12-11.html">12/11号</a>）クラウドサービスの管理ツール。連携先のID・パスワード・APIキーが対象に（applogは261社・495件）</li>
+<li><b>ヨドバシカメラ</b>（<a href="../posts/2026-12-15.html">12/15号</a>）・<b>ゴールドウイン</b>（<a href="../posts/2026-12-17.html">12/17号</a>）・<b>ドスパラ</b>（<a href="../posts/2026-12-18.html">12/18号</a>）・<b>KFC</b>（<a href="../posts/2026-12-24.html">12/24号</a>）上の通り</li>
+</ul>
+<p style="margin:6px 0 0;font-size:.85rem"><a href="../leaks/">漏えい年表で全件を見る</a>（この6週間で、外部サービス・連携の仕組みが入口の事例は8件）</p>
+</section>
+
+<section class="card">
+<h2><span class="no">5</span>今日やる5つの確認（開発・運用の人向け）</h2>
+<ul class="check">
+<li>顧客データを渡している<b>外部サービスを一覧にする</b><small>分析・レビュー・LINE配信・メール配信・タグ管理など。サービスごとに「何の項目を、いつから」渡しているかまで書く</small></li>
+<li>渡すデータを<b>使う項目と期間だけに絞る</b><small>レビューに約11年分の注文、分析にカード番号と暗証番号、のように「とりあえず全部」を送っていないか</small></li>
+<li>連携用の<b>APIキー・アカウントを棚卸しして作り直す</b><small>使っていないものは止め、権限は読み取りだけなど最小に。applogの件では連携先の鍵が対象になった</small></li>
+<li>連携用システムの<b>大量取得・抽出の操作に警報</b>を付ける<small>ヨドバシは約3週間、入られた状態が続いた。ふだんと違う量や時間帯の取り出しを見る</small></li>
+<li>事業者から<b>侵害の報告を受けたときの窓口と手順</b>を決めておく<small>ドスパラは事業者の報告で知った。契約で報告の期限と、渡したデータの削除を決めておく</small></li>
+</ul>
+<p style="margin:8px 0 0;font-size:.85rem">利用者の人は: 各社を名乗るメール・SMS・電話のリンクは開かず、公式サイトやアプリで確かめる。KFCは電話・SMS・メールで暗証番号やパスワードを聞くことはないとしている。</p>
+</section>
+
+<section class="card">
+<h2><span class="no">6</span>確かなこと／まだ分からないこと</h2>
+<div class="know">
+<div class="ok"><h3>✅ 当事者が公表済み</h3><ul>
+<li>KFC: 外部事業者のクラウド型データ分析サービスへの不正アクセス。12/18発生・12/19判明（12/23）</li>
+<li>ドスパラ: 商品レビューサービスYotpo社の内部データシステムへの不正アクセス（12/16）</li>
+<li>ヨドバシ: 外部サービスとの連携に使用しているシステムへの不正アクセス。11/18〜12/6（12/14）</li>
+<li>ゴールドウイン: ECシステムと外部システムのデータ連携に使用するシステムへの不正アクセス（12/16 第3報）</li></ul></div>
+<div class="ng"><h3>❓ 公表されていない・調査中</h3><ul>
+<li>どの事例も、侵入の手口（どの穴か・どの認証情報か）と侵入した第三者</li>
+<li>KFCが使っていた分析サービスの事業者名と、実際に流出した人数</li>
+<li>ヨドバシ・ゴールドウインの連携先がどの外部サービスか</li></ul></div>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="no">7</span>出典</h2>
+<ol class="src">
+<li>日本ケンタッキー・フライド・チキン 公式のお知らせ（外部事業者のサービスへの不正アクセス）2026-12-23 https://www.kfc.co.jp/notices/5fVyQ8CSOOJSgO4T7r2qVP</li>
+<li>サードウェーブ（ドスパラ）公式のお知らせ（Yotpo社への不正アクセス）2026-12-16 https://www.dospara.co.jp/event/info-261216.html</li>
+<li>ヨドバシカメラ「不正アクセスによるメールアドレス漏えいに関するお詫びとお知らせ」2026-12-14 https://global.yodobashi/announcement/2382/</li>
+<li>ゴールドウイン「不正アクセスに関するお知らせ（第3報）」2026-12-16 https://about.goldwin.co.jp/news/page-41201</li>
+<li>ORICON NEWS「ケンタッキー、不正アクセスで最大1745万人分の会員情報流出の可能性」2026-12-23 https://www.oricon.co.jp/news/2501911/full/</li>
+<li>ビジネス+IT「日本KFC、アプリ会員情報の流出可能性は最大約1,745万人分 カード暗証番号も対象」2026-12-23 https://www.sbbit.jp/article/cont1/189612</li>
+<li>セキュリティ対策Lab「ドスパラ、90万7,217件のメールアドレスが漏洩した恐れ」2026-12-16 https://rocket-boys.co.jp/security-measures-lab/dospara-yotpo-data-breach-907217-20261216/</li>
+<li>セキュリティ対策Lab「ヨドバシカメラにサイバー攻撃、1,043万2,119件のメールアドレスが漏洩」 https://rocket-boys.co.jp/security-measures-lab/yodobashi-camera-email-data-breach-10432119/</li>
+<li>セキュリティ対策Lab「ゴールドウインの通販に不正アクセス、最大744万3,198件」2026-12-16 https://rocket-boys.co.jp/security-measures-lab/goldwin-ec-data-breach-7443198-20261216/</li>
+</ol>
+<p class="cert">確実性の基準: 原因は当事者または公的機関の公表文にあるものだけを書いています。推測は書きません（2026-12-25 14:30 時点）。</p>
+</section>
