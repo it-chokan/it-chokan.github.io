@@ -1,0 +1,97 @@
+<!--meta {"date":"2026-12-29","title":"1,062万人分など漏えい5件／イオンのネットスーパー停止／T:Windows Server 2016、あと15日","summary":"1,062万人分など漏えい5件。イオンのネットスーパーは不正アクセスで停止中。SonicWallの装置の穴がKEV入り。GROWIに穴。Windows Server 2016はあと15日。","window":"12/28 05:30 〜 12/29 05:30 JST","sns":{"hook":"1,062万人分など漏えい5件","hook_yomi":"1,062万人分など漏えい5件","items":[{"voice":"知らない会社から、私の情報が漏れたの…？","fix":"カード明細となりすましに注意","say":"業務を受ける会社のシステムなどから、1,062万人分が漏えい。不審な連絡とカード明細に注意。"},{"voice":"年末の買い物、ネットスーパーで頼めない…","fix":"店舗や別の宅配で買い物する","say":"イオンのネットスーパーが不正アクセスで停止中。再開は未定なので、店舗などで買い物を。"},{"voice":"古いサーバー、年明けも使って大丈夫？","fix":"古いサーバーの移行を決める","say":"ウィンドウズサーバー2016のサポートが、あと15日で終了。移行の計画を急いで。"}]},"scores":[{"id":"prestige-gss-leaks","P":15,"F":24,"S":26,"U":10,"bonus":0,"total":75},{"id":"aeon-netsuper-stop","P":20,"F":16,"S":18,"U":10,"bonus":0,"total":64},{"id":"sonicwall-sma1000-kev","P":10,"F":16,"S":35,"U":0,"bonus":0,"total":61},{"id":"growi-auth-bypass","P":0,"F":16,"S":18,"U":0,"bonus":10,"total":44},{"id":"winserver2016-eol","P":0,"F":0,"S":18,"U":0,"bonus":0,"total":18}],"score_max":75,"tag":"不正アクセス","tags":["不正アクセス","ネットスーパー","WindowsServer"],"candidates":[{"id":"rocket-terminal-kev","title":"Rocket Terminal Emulatorに認証なしの穴、KEV入り","P":0,"F":16,"S":35,"U":0,"bonus":0,"total":51,"why":"枠"},{"id":"movabletype-kev-139968","title":"Movable Typeの穴（12/23号で掲載）がKEV入り","P":0,"F":16,"S":35,"U":0,"bonus":0,"total":51,"why":"既出"},{"id":"teraterm-jvn-update","title":"Tera Termの穴8件、JVNが更新（12/9に採点済み）","P":0,"F":16,"S":18,"U":0,"bonus":10,"total":44,"why":"その他"}],"yomi":{"Windows Server":"ウィンドウズサーバー","SonicWall":"ソニックウォール","SMA1000":"エスエムエーセン","Microsoft":"マイクロソフト","WikiGROWI":"ウィキグローウィ"}} -->
+<h2 class="part" id="cat-incident"><span>#</span>インシデント</h2>
+
+<article class="topic" data-id="prestige-gss-leaks" data-sev="high" data-tag="漏洩" data-short="漏えいまとめ 5件">
+<header><span class="sev">ヤバい</span><h3>受託業務のシステムから約1,062万人分。政府のファイル共有やジェトロの調査も。個人情報の漏えい公表まとめ（5件）</h3></header>
+<p class="what">コールセンターなどの業務受託大手<span class="pn">プレステージ・インターナショナル</span>は12/28、業務システムへの不正アクセスで漏えいした人を約1,062万人分と確定しました。今日の漏えい公表は5件で、委託先のサーバーやサービスを経由した事案が目立ちます。</p>
+<ul class="leaks">
+<li><b>PN2（プレステージ・インターナショナルの業務システム）</b><span class="n">約1,062万人</span>契約者の氏名・住所・電話など。カード番号3件も。公開サーバーの不備を悪用 → 該当したら: カード明細を確認</li>
+<li><b>ジェトロ（日本貿易振興機構）の海外進出企業調査</b><span class="n">29,122人</span>氏名・メール・電話と調査サイトのパスワード。委託先のサーバーに侵入 → 該当したら: 同じパスワードを変更</li>
+<li><b>GSSのファイル共有（政府職員の業務基盤、デジタル庁）</b><span class="n">約6.1万件</span>職員などの氏名・メール・電話・住所。非公表の行政文書も → 該当したら: 不審な連絡に注意</li>
+<li><b>ニチイケアパレス（介護）の採用管理MyTalent CRM（TalentX）</b><span class="n">2,149件</span>応募者などの氏名・連絡先・生年月日。委託先のサービスに侵入 → 該当したら: 不審なメールに注意</li>
+<li><b>日本ロイヤルガストロ倶楽部（グルメ通販、アイオンライン）</b><span class="n">1,004人</span>お届け先の氏名・会社名、一部は住所・電話。プログラムの不備 → 該当したら: なりすまし電話に注意</li>
+</ul>
+<p class="ex"><b>たとえると</b>荷物を預けた先の倉庫が、あちこちで裏口の鍵を壊されたような状況です。</p>
+<p class="act"><b>やること</b>利用者: 各社や役所を名乗るメール・SMS・電話のリンクは開かない。同じパスワードを使い回している所は変えて、カードの明細も確かめる。管理者: 【計画】委託先に預けているデータと、外から届くサーバーの修正状況を棚卸しする。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>プレステージ・インターナショナルに業務を任せている会社の契約者や、ジェトロの2026年度の海外進出企業調査に答えた企業の担当者、ニチイケアパレスに応募・登録した人の一部などが対象になり得ます。対象者には各社がメールや郵送で順に連絡しています。</p>
+<ul class="todo"><li>プレステージ・インターナショナルの問い合わせは広報・IR部（03-5213-0826、平日10〜18時、12/30〜1/3は休み）</li><li>ジェトロの調査の問い合わせは調査事務局（ORA@jetro.go.jp、03-3582-5544）。ジェトロはパスワードや口座番号、カード番号を個別の連絡で聞かない</li><li>ニチイケアパレスの件で不正アクセスの問い合わせは、TalentX（privacy-support@talentx.co.jp）</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="aeon-netsuper-stop" data-sev="mid" data-tag="身近" data-short="イオンのネットスーパー停止">
+<header><span class="sev">注意</span><h3>イオンのネットスーパー、不正アクセスで注文を停止。再開は未定</h3></header>
+<p class="what"><span class="pn">イオンリテール</span>は12/28、宅配の<span class="pn">おうちでイオン イオンネットスーパー</span>への不正アクセスを確認し、サイトを停止したと公表しました。イオンのネットスーパーは新しい注文ができず、再開の時期は決まっていません。</p>
+<p class="what">影響の範囲は調査中です。サイトではカード情報を持っていないため、カード情報は対象外としています。</p>
+<p class="ex"><b>たとえると</b>いつもの配達店に泥棒が入り、点検のためにしばらく店を閉めているようなものです。</p>
+<p class="act"><b>やること</b>利用者: 年末の買い物は、店舗や別の宅配で手配する。届く予定の注文は、注文完了メールで確かめる。イオンを名乗る不審なメールやSMSのリンクは開かない。</p>
+</article>
+
+<article class="topic" data-id="sonicwall-sma1000-kev" data-sev="high" data-tag="重大" data-short="SonicWall装置に攻撃">
+<header><span class="sev">ヤバい</span><h3>SonicWallのリモート接続装置SMA1000に、ログインなしで設定を変えられる穴。攻撃が確認されKEV入り</h3></header>
+<p class="what">米セキュリティ企業<span class="pn">SonicWall</span>の、社外から社内につなぐ装置<span class="pn">SMA1000</span>に、ログインなしで管理の機能を使える穴があります。米政府の「悪用確認済みリスト」KEVに12/28（米国時間）登録されました。</p>
+<p class="what">穴は管理用の窓口REST APIの認証をすり抜けるもので、深刻度はCVSS 9.8です。SSHが外から届くと、装置のOSを乗っ取られる恐れもあります。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-152654（CVSS 9.8）</dd>
+<dt>対象</dt><dd>SMA 1000（6210・7210・8200v）の12.4.3-03670以前の12.4系</dd>
+<dt>対象外</dt><dd>12.5系、SMA 100シリーズ、ファイアウォールのSSL-VPN</dd>
+<dt>直った版</dt><dd>12.4.3-04052以降（SNWLID-2026-0024、12/17公開）</dd>
+<dt>EPSS</dt><dd>0.020（上位18%）</dd>
+</dl>
+<p class="ex"><b>たとえると</b>ビルの管理人室に、合言葉なしで入れる裏通路が見つかったようなものです。</p>
+<p class="act"><b>やること</b>利用者: 特になし（会社のIT担当の対応を待つ）。管理者: 【今日中】12.4.3-04052以降に更新し、管理用の8443番と22番のポート番号への通信を、手前のファイアウォールで社内からだけに絞る。</p>
+<section class="deep">
+<p class="chk"><b>あなたは対象？</b>SonicWallのSMA 1000（6210・7210・8200v）で、12.4系のファームウェアを使う会社が対象です。12.5系やSMA 100シリーズは対象外です。</p>
+<ul class="todo"><li>装置の管理画面で、ファームウェアの版が12.4.3-04052以降か確かめる</li><li>ログで、ログインなしのAPI呼び出し、設定の書き出し、SSH設定の変更、知らない鍵やアカウントがないか探す</li><li>ポート番号の制限は装置の上ではなく手前のファイアウォールで行う（穴で装置の設定を書き換えられるため）</li></ul>
+</section>
+</article>
+
+<article class="topic" data-id="growi-auth-bypass" data-sev="mid" data-tag="盲点" data-short="社内WikiのGROWIに穴">
+<header><span class="sev">注意</span><h3>社内Wiki「GROWI」に、制限された利用者が自分で制限を外せる穴。更新後も設定の確認を</h3></header>
+<p class="what">国産の社内Wiki<span class="pn">GROWI</span>に、ログインできる利用者が、管理者に付けられた制限を自分で外せる穴が見つかりました。日本の脆弱性情報サイト<span class="pn">JVN</span>が12/28に公表し、注意度は「緊急」です。</p>
+<p class="what">原因は、招待した利用者を有効にするAPIで権限の確認が抜けていたことです。悪用は確認されていませんが、悪用が疑われる事象が報告されています。更新しても、すでに外された制限は元に戻りません。</p>
+<dl class="facts">
+<dt>CVE</dt><dd>CVE-2026-158844（CVSS v3.1 8.1／v4.0 8.6）</dd>
+<dt>対象</dt><dd>GROWI v1.0.0〜v8.0.11</dd>
+<dt>直った版</dt><dd>v8.0.12</dd>
+</dl>
+<p class="ex"><b>たとえると</b>社員証の入れる部屋を、本人が勝手に書き換えられてしまうようなものです。</p>
+<p class="act"><b>やること</b>利用者: 特になし（社内のIT担当の対応を待つ）。管理者: 【今週中】v8.0.12に更新し、すぐできなければ招待した利用者を有効にするAPIへの通信を止める。更新後、利用者の制限が外れていないか確かめる。</p>
+</article>
+
+<h2 class="part" id="cat-tech"><span>#</span>新技術</h2>
+
+<article class="topic" data-id="winserver2016-eol" data-sev="low" data-tag="期限" data-short="WinServer2016あと15日">
+<header><span class="sev">期限</span><h3>Windows Server 2016、あと15日でサポート終了。年明けから修正が届かなくなる</h3></header>
+<p class="what"><span class="pn">Microsoft</span>の公式ページによると、企業向けの基本ソフト<span class="pn">Windows Server 2016</span>の延長サポートは、2027年1月13日（日本時間）に終わります。あと15日で、それ以降は穴が見つかっても修正が届きません。</p>
+<p class="what">2026年2月の報道では、国内でまだ約25万台が動いていました。</p>
+<p class="ex"><b>たとえると</b>車検が切れる車のようなもので、期限を過ぎると整備を受けられなくなります。</p>
+<p class="act"><b>やること</b>利用者: 特になし。管理者: 【計画】社内に残るWindows Server 2016を洗い出し、新しい版への移行か、ネットから切り離すかを決める。</p>
+</article>
+
+<script type="application/json" id="post-terms">[{"term": "業務システム", "aliases": ["基幹システム"], "full": "", "short": "会社の仕事を回すための仕組み", "long": "顧客や契約、受付の記録など、会社の日々の仕事を管理するシステム。多くの人の情報が一か所に集まるため、外から届く部分に不備があると、まとめて盗まれる恐れがある。"}, {"term": "PN2", "aliases": ["PremierNet2"], "full": "PremierNet2", "short": "プレステージの業務システム", "long": "プレステージ・インターナショナルのグループが運用する業務システム。取引先から預かった契約者の情報を扱う。公開していたサーバーのプログラムの不備を突かれ、約1,062万人分が持ち出された。"}, {"term": "ファイル共有", "aliases": ["ファイル共有サービス"], "full": "", "short": "ファイルを人と受け渡す仕組み", "long": "ネット上の保管場所にファイルを置き、決めた相手だけが見られるようにする仕組み。仕事の資料がまとまって置かれるため、共有の設定や認証を突破されると、大量の資料が一度に漏れる。"}, {"term": "行政文書", "aliases": [], "full": "", "short": "役所が仕事で作る文書", "long": "国や自治体の職員が仕事で作ったり受け取ったりした文書。公開されていないものには内部の検討や個人の情報が含まれることがあり、漏れると悪用や混乱につながる恐れがある。"}, {"term": "MyTalent CRM", "aliases": ["採用管理システム", "採用管理"], "full": "", "short": "TalentXの採用管理サービス", "long": "企業が応募者や登録者の情報を管理し、メールを送るのに使うTalentXのクラウドサービス。多くの企業が共同で使うため、侵入されると複数の会社の応募者の情報が一度に漏れる恐れがある。"}, {"term": "リモート接続装置", "aliases": ["リモートアクセス装置"], "full": "", "short": "社外から社内につなぐ装置", "long": "在宅や出張先から社内のシステムに安全につなぐための専用の機器。会社の入口にあたるため、穴があると、攻撃者が社内のネットワークに入り込む足がかりにされやすい。"}, {"term": "SMA1000", "aliases": ["SMA 1000"], "full": "Secure Mobile Access 1000", "short": "SonicWallのリモート接続装置", "long": "米SonicWallの、社外から社内のシステムにつなぐための装置のシリーズ。企業の入口に置かれるため、管理機能の穴は社内への侵入や装置の乗っ取りに直結しやすい。"}, {"term": "REST API", "aliases": [], "full": "Representational State Transfer Application Programming Interface", "short": "Web経由で機能を呼び出す窓口", "long": "決まった書式の通信で、別のプログラムから機能やデータを使えるようにする窓口。管理用のものは強い権限を持つため、認証をすり抜けられると設定を書き換えられる。"}, {"term": "SSL-VPN", "aliases": [], "full": "Secure Sockets Layer Virtual Private Network", "short": "ブラウザーの暗号で社内につなぐVPN", "long": "Webで使う暗号の仕組みを利用して、社外から社内のネットワークに安全につなぐ方式。会社の入口になるため、穴が見つかると集中的に狙われやすい。"}, {"term": "ポート番号", "aliases": [], "full": "", "short": "通信の入口ごとの番号", "long": "1台の機器の中で、どのサービスあての通信かを見分けるための番号。管理用の番号への通信を社内からだけに絞ると、外からの攻撃の入口を減らせる。"}, {"term": "GROWI", "aliases": [], "full": "", "short": "国産の社内Wikiソフト", "long": "社内の情報をみんなで書いて共有できる、国産のWikiソフト。会社や大学で自前のサーバーに置いて使われることが多く、権限の穴があると、見せたくないページを読まれたり書き換えられたりする。"}, {"term": "社内Wiki", "aliases": ["Wiki"], "full": "", "short": "みんなで書く社内の情報置き場", "long": "社員が誰でもページを作ったり直したりできる、社内向けの情報共有サイト。手順書や議事録など大事な情報が集まるため、閲覧の制限が破られると情報が漏れる。"}, {"term": "注意度", "aliases": [], "full": "", "short": "JVNが示す対応の急ぎ具合", "long": "日本の脆弱性情報サイトJVNが、利用者がどれだけ急いで対応すべきかを示す目安。「緊急」は、悪用の恐れが高いなどの理由で、早めの更新や対策が勧められる。"}, {"term": "基本ソフト", "aliases": ["サーバーOS"], "full": "", "short": "コンピューターを動かす土台のソフト", "long": "WindowsやLinuxのように、機器全体を動かし、ほかのソフトの土台になるソフト。サポートが終わると穴が直らなくなり、その上で動く全部のシステムが危険になる。"}, {"term": "ログ", "aliases": ["ログデータ"], "full": "", "short": "システムの動きの記録", "long": "いつ、誰が、何をしたかをシステムが自動で残す記録。不正の調査に欠かせない一方で、ログイン用の情報などが混じることがあり、盗まれると悪用される恐れがある。"}]</script>
+
+<p class="notice"><b>【お知らせ】</b>12/30（水）〜1/3（日）は年末年始のお休みです。次号は1/4（月）朝7:00にお届けします。</p>
+<section class="words">
+<h2>今日のキーワード</h2>
+<p><b>延長サポート：</b>製品の作り手が、新しい機能は足さずに、穴の修正だけを続ける期間です。これが終わると、穴が見つかっても直りません。Windows Server 2016は1/13（日本時間）に終わるので、使い続けるなら移行か、ネットから切り離す準備が要ります。</p>
+</section>
+
+<section class="src">
+<h2>出典</h2>
+<ul>
+<li><a href="https://www.prestigein.com/Portals/0/pdf/NEWS/news_20261228_01.pdf">プレステージ・インターナショナル: 当社グループの業務システムへの不正アクセスについて（第3報、12/28）</a></li>
+<li><a href="https://www.jetro.go.jp/news/announcement/2026/91f00e0185a5b19a.html">ジェトロ: 委託先サーバーへの不正アクセスによる個人情報の漏えいについて（12/28）</a></li>
+<li><a href="https://news.ksb.co.jp/ann/article/17170687">KSB（ANN）: 政府システムの個人情報6.1万件漏洩か ファイル共有サービスに不正アクセス（12/28）</a></li>
+<li><a href="https://digital.go.jp/press/a966ee61-478c-4194-8f13-f97599fae986">デジタル庁: ガバメントソリューションサービスで提供しているファイル共有サービス上のファイルの漏えいの可能性について（11/20）</a></li>
+<li><a href="https://www.nichii-carepalace.co.jp/news/20261228-48229.html">ニチイケアパレス: 当社が利用する外部システムへの不正アクセスによる個人情報漏えいに関するお詫びとお知らせ（12/28）</a></li>
+<li><a href="https://www.aionline-japan.com/guide/news-archives/49136">アイオンライン: 不正アクセスによる会員様の個人情報の漏えいに関するお詫びとお知らせ（12/28）</a></li>
+<li><a href="https://www.aeonretail.jp/pdf/261228R_0.pdf">イオンリテール: 不正アクセスに関するお知らせ（12/28）</a></li>
+<li><a href="https://www.techno-edge.net/article/2026/12/28/6190.html">テクノエッジ: イオンネットスーパーが不正アクセスで12月26日から停止、影響範囲は調査中（12/28）</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA: Known Exploited Vulnerabilities Catalog（CVE-2026-152654、12/28追加）</a></li>
+<li><a href="https://brandefense.io/security-news/sonicwall-sma-1000-cve-2026-152654-rest-api-bypass/">Brandefense: SonicWall SMA 1000 CVE-2026-152654 Patch</a></li>
+<li><a href="https://jvn.jp/vu/JVNVU91629745/">JVN: GROWIにおける権限チェックの欠如の脆弱性（JVNVU#91629745、12/28）</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/lifecycle/products/windows-server-2016">Microsoft: Windows Server 2016 のライフサイクル</a></li>
+<li><a href="https://atmarkit.itmedia.co.jp/ait/articles/2602/10/news003.html">＠IT: 「Windows Server 2016」延長サポート終了迫るも「約25万台が稼働」（2026/2）</a></li>
+</ul>
+</section>
