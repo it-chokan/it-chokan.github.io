@@ -1,7 +1,7 @@
 {
  "v": 1,
  "look": {
-  "body": "yellow",
+  "body": "mint",
   "rays": "red",
   "legs": 1.0,
   "head": "earmuffs",
@@ -53,41 +53,84 @@
     }
    ],
    "img": "h_001.png"
+  },
+  {
+   "round": 2,
+   "poll": "w20261222",
+   "date": "2026-12-29",
+   "theme": "体の色",
+   "winner": "b",
+   "label": "ミント",
+   "how": "votes",
+   "total": 1,
+   "votes": {
+    "a": {
+     "site": 0,
+     "bsky": 0,
+     "threads": 0,
+     "total": 0
+    },
+    "b": {
+     "site": 1,
+     "bsky": 0,
+     "threads": 0,
+     "total": 1
+    },
+    "c": {
+     "site": 0,
+     "bsky": 0,
+     "threads": 0,
+     "total": 0
+    }
+   },
+   "options": [
+    {
+     "key": "a",
+     "label": "空色"
+    },
+    {
+     "key": "b",
+     "label": "ミント"
+    },
+    {
+     "key": "c",
+     "label": "ピンク"
+    }
+   ],
+   "img": "h_002.png"
   }
  ],
- "theme_i": 2,
- "round": 2,
+ "theme_i": 3,
+ "round": 3,
  "poll": {
-  "id": "w20261222",
-  "round": 2,
-  "theme": "体の色",
-  "q": "ぼくの紙の色、変えてみるよむ？",
-  "start": "2026-12-22T06:02+09:00",
-  "end": "2026-12-28T06:00+09:00",
+  "id": "w20261229",
+  "round": 3,
+  "theme": "手に持つもの",
+  "q": "取材に何を持っていくよむ？",
+  "start": "2026-12-29T06:02+09:00",
+  "end": "2027-01-04T06:00+09:00",
   "options": [
    {
     "key": "a",
-    "label": "空色",
+    "label": "コーヒー",
     "set": {
-     "body": "sky"
+     "hand": "coffee"
     }
    },
    {
     "key": "b",
-    "label": "ミント",
+    "label": "スマホ",
     "set": {
-     "body": "mint"
+     "hand": "phone"
     }
    },
    {
     "key": "c",
-    "label": "ピンク",
+    "label": "セキュリティの盾",
     "set": {
-     "body": "pink"
+     "hand": "shield"
     }
    }
-  ],
-  "bsky_uri": "at://did:plc:65qvibyyc3b5qpekofqvpl7g/app.bsky.feed.post/3n57gsjmcna2r",
-  "threads_id": "17920251162585444"
+  ]
  }
 }
