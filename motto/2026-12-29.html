@@ -1,0 +1,160 @@
+<!--meta {"date": "2026-12-29", "no": 5, "title": "ログイン画面は固くても、「パスワードを忘れた」から入られる 再設定の仕組みが漏えいの入口になる", "short": "パスワード再設定が入口に（クロスプラス・NHK ONE）", "desc": "クロスプラスは顧客宛てメールを読まれてパスワードを再発行され、NHK ONEは本人の操作なしに1,937件が再設定された。12月の3件から、パスワード再設定の仕組みが漏えいの入口になる仕組みと、今日やる5つの確認を図で解説。", "path": "パスワード再設定の仕組み"} -->
+<section class="card">
+<p class="lead"><span class="mbadge">もっとIT朝刊 #5</span> 12月29日(火) 18:30 ／ 中級者向け ／ 約5分</p>
+<h1>ログイン画面は固くても、「パスワードを忘れた」から入られる<br>パスワード再設定の仕組みが、漏えいの入口になる</h1>
+<p class="lead">今回の経路: <b>パスワード再設定の仕組み</b>（パスワードを当てるのではなく、<mark>本人のふりをして新しいパスワードを作り直す</mark>ことでアカウントに入られる）</p>
+</section>
+
+<section class="card">
+<h2><span class="no">0</span>30秒でわかる</h2>
+<ol class="three">
+<li>クロスプラスは12月15日、通販サイトの脆弱性で<mark>顧客宛てメールの内容を読まれ</mark>、その情報で<b>パスワードの再発行を不正に行われ</b>、一部の顧客のマイページに入られたと公表。対象は89,040名</li>
+<li>NHKは12月22日、「NHK ONE」で<mark>本人の操作なしに1,937件のパスワードが再設定</mark>され、1,871件から個人情報が漏えいしたと公表。再設定とメールアドレス変更の機能を止めた。手口は調査中</li>
+<li>ゴルフ・ドゥ（12/15公表）は、問い合わせ機能の穴を突かれた件に関連して<b>本人が申請していない再設定メール</b>が送られた。パスワードの変更は確認されていない。どの件も、経路は当事者が公表している</li>
+</ol>
+</section>
+
+<section class="card">
+<h2><span class="no">1</span>経路図: 2つの「入られ方」</h2>
+<figure>
+<svg viewBox="0 0 400 1270" role="img" aria-label="顧客宛てメールを読まれてパスワードを再発行された型と、本人の操作なしにパスワードを再設定された型の図">
+<defs>
+<marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e11d48"/></marker>
+</defs>
+<style>
+.bx{stroke:#14213d;stroke-width:3}
+.pr{fill:#dbe7ff}.st{fill:#fff6c2}.at{fill:#ffe3ee}
+.t{font:800 21px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#14213d}
+.s{font:500 17px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#14213d}
+.r{font:800 17px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#e11d48}
+.lr{stroke:#e11d48;stroke-width:4.5;fill:none}
+.hd{font:900 18px "M PLUS Rounded 1c","Noto Sans CJK JP",sans-serif;fill:#ffe14d}
+</style>
+<rect x="0" y="0" width="400" height="56" rx="10" fill="#14213d"/>
+<text x="14" y="24" class="hd">型A 届いたメールを読まれて</text>
+<text x="14" y="47" class="hd">再発行された（クロスプラス）</text>
+<rect x="20" y="76" width="360" height="66" rx="14" class="bx at"/>
+<text x="38" y="105" class="t">第三者</text>
+<text x="38" y="130" class="s">12/8 1時ごろ〜12/9 10時ごろ</text>
+<path d="M120 142 V198" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="176" class="r">① サイトの脆弱性を突く</text>
+<rect x="20" y="206" width="360" height="104" rx="14" class="bx pr"/>
+<text x="38" y="236" class="t">顧客宛てのメール</text>
+<text x="38" y="264" class="s">本人だけが読めるはずの通知</text>
+<text x="38" y="294" class="r">⚠ 内容を第三者に読まれた</text>
+<path d="M120 310 V366" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="344" class="r">② その情報で再発行する</text>
+<rect x="20" y="374" width="360" height="104" rx="14" class="bx pr"/>
+<text x="38" y="404" class="t">パスワードの再発行</text>
+<text x="38" y="432" class="s">手続きを不正に行われた</text>
+<text x="38" y="462" class="r">⚠ 一部はパスワードを変更</text>
+<path d="M120 478 V534" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="512" class="r">③ マイページに入る</text>
+<rect x="20" y="542" width="360" height="132" rx="14" class="bx pr"/>
+<text x="38" y="572" class="t">マイページ（一部の顧客）</text>
+<text x="38" y="600" class="s">氏名・住所・電話・注文履歴など</text>
+<text x="38" y="628" class="s">カードの名義・有効期限・下4桁</text>
+<text x="38" y="656" class="s">対象は全体で89,040名</text>
+
+<rect x="0" y="714" width="400" height="56" rx="10" fill="#14213d"/>
+<text x="14" y="738" class="hd">型B 本人の操作なしに</text>
+<text x="14" y="761" class="hd">再設定された（NHK ONE）</text>
+<rect x="20" y="790" width="360" height="66" rx="14" class="bx at"/>
+<text x="38" y="819" class="t">第三者</text>
+<text x="38" y="844" class="s">12/21深夜 特定IPからアクセス急増</text>
+<path d="M120 856 V912" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="890" class="r">① アカウント管理の仕組みへ</text>
+<rect x="20" y="920" width="360" height="132" rx="14" class="bx pr"/>
+<text x="38" y="950" class="t">パスワードの再設定</text>
+<text x="38" y="978" class="s">本人の操作なしに1,937件</text>
+<text x="38" y="1006" class="s">完了のメールは自動で届いた</text>
+<text x="38" y="1036" class="r">⚠ どう再設定したかは調査中</text>
+<path d="M120 1052 V1108" class="lr" marker-end="url(#ahr)"/>
+<text x="134" y="1086" class="r">② アカウントの情報が漏れる</text>
+<rect x="20" y="1116" width="360" height="132" rx="14" class="bx pr"/>
+<text x="38" y="1146" class="t">漏えいを確認 1,871件</text>
+<text x="38" y="1174" class="s">メールアドレス・視聴した番組</text>
+<text x="38" y="1202" class="s">設定した人はログインID・電話</text>
+<text x="38" y="1230" class="s">受信料の氏名・住所は確認なし</text>
+</svg>
+<figcaption>出典の公表文と報道をもとに IT朝刊が作図。番号は攻撃の順番。クロスプラスの「どの画面の穴か」と、NHK ONEの再設定の手口は公表されていない。</figcaption>
+</figure>
+</section>
+
+<section class="card">
+<h2><span class="no">2</span>何が起きたか（時系列）</h2>
+<ul class="tl">
+<li class="red"><b>12/8 1時4分ごろ〜12/9 10時ごろ</b> クロスプラスの通販サイトに不正アクセス。顧客宛てメールの内容を読まれ、パスワードの再発行を不正に行われた</li>
+<li><b>12/9</b> クロスプラスが判明。問題のページを遮断し、攻撃元のIPアドレスを止め、不正に変えられたパスワードを無効に。サイトを一時止め、原因の画面と<b>顧客宛てメールの送信履歴データを削除</b>した</li>
+<li><b>12/14</b> ゴルフ・ドゥに、利用者から「身に覚えのないパスワード再設定メールが届いた」と連絡。調査で問い合わせ機能のプログラムの穴を突いた不正アクセスを確認し、同じ日に修正</li>
+<li><b>12/15</b> クロスプラスとゴルフ・ドゥが公表（ゴルフ・ドゥは29,750人、パスワードの変更や不正利用は確認されていない）</li>
+<li class="red"><b>12/21 深夜</b> NHK ONEのアカウントを管理するシステムに、特定のIPアドレスからのアクセスが急増。不正アクセスを検知</li>
+<li><b>12/22 13時まで</b> NHKが不正な再設定が起きないようシステムで対応。「パスワードをお忘れの方」からの再設定と、メールアドレスの変更を一時停止</li>
+<li class="red"><b>12/22</b> NHKが公表（再設定1,937件、漏えい1,871件）。再設定されたアカウントは削除し、作り直してもらう方針。原因は調査中</li>
+</ul>
+<p style="margin:8px 0 0;font-size:.9rem">気づいたきっかけは、ゴルフ・ドゥは<b>利用者からの連絡</b>、NHKは<b>アクセスの急増</b>。どちらも「再設定メールが届いた」という利用者側の目印が、対象かどうかを見分ける手がかりになっている。</p>
+</section>
+
+<section class="card">
+<h2><span class="no">3</span>なぜ起きる: 「ログイン画面」と「再設定の入口」の差</h2>
+<table class="cmp">
+<tr><th></th><th>想定しがちなこと</th><th>今回わかったこと</th></tr>
+<tr><td>守る場所</td><td>ログイン画面（ID とパスワード）</td><td><b>「パスワードを忘れた」の入口</b>から1,937件（NHK ONE）</td></tr>
+<tr><td>本人確認</td><td>メールは本人にしか届かない</td><td>サイトの穴で<b>顧客宛てメールの中身を読まれた</b>（クロスプラス）</td></tr>
+<tr><td>送ったメール</td><td>送れば終わり</td><td>クロスプラスは対策として<b>送信履歴データを削除</b></td></tr>
+<tr><td>気づき方</td><td>自社の監視で気づく</td><td>ゴルフ・ドゥは<b>利用者からの連絡</b>で把握</td></tr>
+</table>
+<p style="margin:8px 0 0;font-size:.9rem">パスワード再設定は、<b>今のパスワードを知らなくてもアカウントに入れる、もう1つのログイン口</b>。その本人確認が「メールが届くこと」だけなら、メールの中身が読めた時点で入られる。</p>
+</section>
+
+<section class="card">
+<h2><span class="no">4</span>同じ経路の事例（IT朝刊 漏えい年表より）</h2>
+<ul class="same">
+<li><b>クロスプラス</b>（<a href="../posts/2026-12-16.html">12/16号</a>）サイトの穴からパスワードを再発行され不正ログイン。89,040名</li>
+<li><b>ゴルフ・ドゥ</b>（<a href="../posts/2026-12-16.html">12/16号</a>）問い合わせ機能の穴。本人が申請していない再設定メールが送られた。29,750人</li>
+<li><b>NHK ONE</b>（<a href="../posts/2026-12-23.html">12/23号</a>）パスワードを勝手に再設定。1,871件</li>
+</ul>
+<p style="margin:6px 0 0;font-size:.85rem">近い経路（アカウントの乗っ取り）: 無印良品（<a href="../posts/2026-11-10.html">11/10号</a>、リスト型攻撃で不正ログイン）、はてなブログ（<a href="../posts/2026-12-23.html">12/23号</a>、ログイン状態の情報が漏れ129名がなりすまし利用）。<a href="../leaks/">漏えい年表で全件を見る</a></p>
+</section>
+
+<section class="card">
+<h2><span class="no">5</span>今日やる5つの確認（開発・運用の人向け）</h2>
+<ul class="check">
+<li>再設定のリンク・コードを<b>推測できない・1回で使い切り・短い期限</b>にする<small>OWASPの推奨。リンクがアカウントと正しく結び付いているか、使ったあと無効になるかを実際に試す</small></li>
+<li>再設定の申し込みに<b>回数の制限と、急増の警報</b>を付ける<small>NHK ONEは特定のIPアドレスからのアクセス急増で検知した。1つのIP・1つのアカウントあたりの回数を見る</small></li>
+<li>送ったメールの<b>本文や送信履歴を、画面やAPIから読めないか</b>確かめる<small>クロスプラスは顧客宛てメールの内容を読まれた。送信履歴を残すなら、再設定のリンクやコードは残さない</small></li>
+<li>再設定・メールアドレス変更のあとは<b>通知を送り、ほかのログインを切る</b><small>NHK ONEは完了メールが自動で届き、対象の見分けに使えた。変更前のアドレスにも知らせる</small></li>
+<li>再設定と<b>メールアドレス変更を止める手順</b>を決めておく<small>NHKは両方を一時停止した。止めたときの利用者への案内文と、問い合わせ窓口も用意する</small></li>
+</ul>
+<p style="margin:8px 0 0;font-size:.85rem">利用者の人は: 身に覚えのない「パスワード再設定」メールが届いたら、リンクを開かず、公式サイトやアプリから自分でログインして確かめる。同じパスワードをほかで使っていれば変える。</p>
+</section>
+
+<section class="card">
+<h2><span class="no">6</span>確かなこと／まだ分からないこと</h2>
+<div class="know">
+<div class="ok"><h3>✅ 当事者が公表済み</h3><ul>
+<li>クロスプラス: システムの脆弱性で顧客宛てメールの内容を閲覧され、その情報でパスワード再発行を不正に行われ、一部顧客のマイページに不正ログイン（12/15）</li>
+<li>NHK ONE: 本人の操作なしに1,937件のパスワードが再設定、1,871件から漏えい。再設定とメールアドレス変更を停止（12/22）</li>
+<li>ゴルフ・ドゥ: 問い合わせ機能のプログラムの脆弱性。本人が申請していない再設定メールが送信。パスワード変更や不正利用は確認されていない（12/15）</li></ul></div>
+<div class="ng"><h3>❓ 公表されていない・調査中</h3><ul>
+<li>NHK ONEで、どうやって本人の操作なしに再設定できたのか（原因は調査中）</li>
+<li>クロスプラスで穴があった画面の名前と、マイページに入られた人数</li>
+<li>どの事例も、攻撃した第三者</li></ul></div>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="no">7</span>出典</h2>
+<ol class="src">
+<li>クロスプラス「当社ECサイトへの不正アクセスによる個人情報漏えいに関するお詫びとお知らせ」2026-12-15 https://www.crossplus.co.jp/ir/</li>
+<li>ゴルフ・ドゥ「不正アクセスによる個人情報漏えいに関するお詫びとお知らせ」2026-12-15 https://www.golfdo.co.jp/_file/ja/article/827/pdf/0/</li>
+<li>NHK「『NHK ONE』システムに不正アクセス 1800件余の個人情報漏えい」2026-12-22 https://news.web.nhk/newsweb/na/nd-20261222de95967</li>
+<li>ITmedia NEWS「NHK ONEに不正アクセス、個人情報1871件流出 パスワードが不正に再設定される」2026-12-23 https://www.itmedia.co.jp/news/article/2612/23/2000004318/</li>
+<li>ビジネス+IT「NHK ONEで1937件のパスワードが不正に再設定 視聴した番組URLなど1871件が漏えい」2026-12-22 https://www.sbbit.jp/article/cont1/189568</li>
+<li>日本経済新聞「『NHK ONE』個人情報漏洩1871件」 https://www.nikkei.com/article/DGXZQOUC228VS0S6A221C2000000/</li>
+<li>ネットショップ担当者フォーラム「顧客宛てメール内容が閲覧されパスワード不正変更。クロスプラスのECサイトで発生した不正アクセス手口と遮断対応」2026-12-17 https://netshop.impress.co.jp/n/2026/12/17/17217</li>
+<li>セキュリティ対策Lab「クロスプラスのECサイト、約8.9万名分の個人情報漏洩の恐れ」2026-12-15 https://rocket-boys.co.jp/security-measures-lab/crossplus-ec-cyberattack-data-breach-89040-20261215/</li>
+<li>OWASP Cheat Sheet Series「Forgot Password Cheat Sheet」（確認の項目の根拠） https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html</li>
+</ol>
+<p class="cert">確実性の基準: 原因は当事者または公的機関の公表文にあるものだけを書いています。推測は書きません（2026-12-29 14:30 時点）。</p>
+</section>
